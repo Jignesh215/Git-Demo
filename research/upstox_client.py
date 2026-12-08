@@ -10,6 +10,7 @@ import os
 import time
 import json
 import hashlib
+from collections import deque
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import quote
@@ -32,6 +33,9 @@ class Upstox:
         self.min_interval_s = min_interval_s  # stay well under ~10 req/s
         self._last = 0.0
         self.n_requests = 0
+        # Upstox limits: 50/s, 500/min, 2000/30min -> stay safely under the minute and 30-minute windows
+        self._hist = deque()
+        self.limits = [(60.0, 450), (1800.0, 1900)]
 
     # ------------------------------------------------------------------ http
     def _get(self, path: str, params: dict | None = None, retries: int = 5) -> dict:
@@ -40,7 +44,15 @@ class Upstox:
             wait = self.min_interval_s - (time.time() - self._last)
             if wait > 0:
                 time.sleep(wait)
+            for window, cap in self.limits:          # sliding-window throttle
+                now = time.time()
+                while self._hist and now - self._hist[0] > max(w for w, _ in self.limits):
+                    self._hist.popleft()
+                recent = [t for t in self._hist if now - t <= window]
+                if len(recent) >= cap:
+                    time.sleep(window - (now - recent[0]) + 0.5)
             self._last = time.time()
+            self._hist.append(self._last)
             self.n_requests += 1
             try:
                 r = self.s.get(url, params=params, timeout=60)
