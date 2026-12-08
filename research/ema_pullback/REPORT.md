@@ -2,6 +2,8 @@
 
 *Research date: 2026-12-08 · Data: Upstox Plus (read-only Analytics token) · Spec frozen before testing: [PREREGISTRATION.md](PREREGISTRATION.md)*
 
+> **Follow-up:** 15-minute, intraday-only re-test (2022–2026) → [REPORT_15M_INTRADAY.md](REPORT_15M_INTRADAY.md). Result: fails all criteria, loses in every variant and year.
+
 ## Verdict
 
 **Not validated. Do not trade it as drawn.** The pre-registered primary version (buy a touch of any of the three EMAs
