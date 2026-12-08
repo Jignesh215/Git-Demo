@@ -1,0 +1,21 @@
+=== Daily stocks: split-half and per-stock sign test (null = random entries in same uptrend, same exits/costs) ===
+T20xX1 2011-2018: pooled 3.35% vs null median 2.91% -> pctile 0.93 | stocks above own-null median 23/40 (sign-test p=0.215)
+T20xX1 2019-2026: pooled 3.35% vs null median 2.56% -> pctile 1.00 | stocks above own-null median 26/40 (sign-test p=0.040)
+T20xX1 full: pooled 3.39% vs null median 2.86% -> pctile 0.99 | stocks above own-null median 27/40 (sign-test p=0.019)
+T20xX2 2011-2018: pooled 0.75% vs null median 0.48% -> pctile 1.00 | stocks above own-null median 23/40 (sign-test p=0.215)
+T20xX2 2019-2026: pooled 0.86% vs null median 0.39% -> pctile 1.00 | stocks above own-null median 30/40 (sign-test p=0.001)
+T20xX2 full: pooled 0.81% vs null median 0.44% -> pctile 1.00 | stocks above own-null median 30/40 (sign-test p=0.001)
+ANYxX2 2011-2018: pooled 0.63% vs null median 0.48% -> pctile 0.97 | stocks above own-null median 21/40 (sign-test p=0.437)
+ANYxX2 2019-2026: pooled 0.66% vs null median 0.39% -> pctile 1.00 | stocks above own-null median 29/40 (sign-test p=0.003)
+ANYxX2 full: pooled 0.65% vs null median 0.45% -> pctile 1.00 | stocks above own-null median 27/40 (sign-test p=0.019)
+T100xX1 2011-2018: pooled 1.01% vs null median 2.64% -> pctile 0.00 | stocks above own-null median 14/40 (sign-test p=0.981)
+T100xX1 2019-2026: pooled 1.54% vs null median 2.57% -> pctile 0.01 | stocks above own-null median 18/40 (sign-test p=0.785)
+T100xX1 full: pooled 1.27% vs null median 2.86% -> pctile 0.00 | stocks above own-null median 10/40 (sign-test p=1.000)
+
+=== NIFTY 50 alone: headline metrics ===
+1D 1996-04-03->2026-12-04 Buy & hold           CAGR=11.3% Vol=22.3% Sharpe=0.59 MaxDD=-59.9% Exposure=100% Trades=1
+1D 1996-04-03->2026-12-04 Trend filter only    CAGR=10.3% Vol=14.5% Sharpe=0.75 MaxDD=-24.3% Exposure=57% Trades=47
+1D 1996-04-03->2026-12-04 EMA pullback ANYxX1  CAGR=5.1% Vol=12.9% Sharpe=0.45 MaxDD=-33.5% Exposure=46% Trades=69
+1H 2022-03-04->2026-12-04 Buy & hold           CAGR=10.4% Vol=13.2% Sharpe=0.81 MaxDD=-15.7% Exposure=100% Trades=1
+1H 2022-03-04->2026-12-04 Trend filter only    CAGR=5.2% Vol=8.2% Sharpe=0.66 MaxDD=-13.8% Exposure=48% Trades=60
+1H 2022-03-04->2026-12-04 EMA pullback ANYxX1  CAGR=1.5% Vol=6.4% Sharpe=0.26 MaxDD=-15.0% Exposure=36% Trades=72

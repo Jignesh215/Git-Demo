@@ -163,3 +163,4 @@ cython_debug/
 research/data_cache/
 secrets/
 *.env
+research/ema_pullback/panel/
