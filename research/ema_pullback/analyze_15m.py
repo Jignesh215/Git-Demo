@@ -1,5 +1,5 @@
 """Diagnostics, pass/fail and charts for the 15-minute intraday study."""
-import warnings
+import sys, warnings
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -10,10 +10,12 @@ import matplotlib.dates
 
 warnings.filterwarnings("ignore")
 pd.set_option("display.width", 250); pd.set_option("display.max_columns", 40); pd.set_option("display.max_rows", 200)
-HERE = Path(__file__).resolve().parent; RES = HERE / "results_15m"
+TF = sys.argv[sys.argv.index("--tf") + 1] if "--tf" in sys.argv else "15m"
+TFL = {"15m": "15-minute", "5m": "5-minute"}[TF]
+HERE = Path(__file__).resolve().parent; RES = HERE / f"results_{TF}"
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 C1, C2, C3 = "#257de0", "#f47230", "#00b894"
-g = pd.read_csv(RES / "grid_15m.csv"); dr = pd.read_pickle(RES / "daily_returns_15m.pkl"); nulls = pd.read_pickle(RES / "nulls_15m.pkl")
+g = pd.read_csv(RES / f"grid_{TF}.csv"); dr = pd.read_pickle(RES / f"daily_returns_{TF}.pkl"); nulls = pd.read_pickle(RES / f"nulls_{TF}.pkl")
 P = lambda x: f"{x:.3%}"
 
 cols = ["univ", "entry", "exit", "N", "TradesPerDay", "WinRate", "AvgWin", "AvgLoss", "Expectancy", "CI_lo", "CI_hi", "PF",
@@ -83,8 +85,8 @@ for ax, u, title in [(axes[0], "IDX", "Nifty + Bank Nifty (index futures costs 0
     span = idx[-1] - idx[0]; ax.set_xlim(idx[0] - span * 0.02, idx[-1] + span * 0.42)
     ax.set_title(title, loc="left", fontsize=11, color=INK); ax.set_ylabel("Growth of ₹1, after costs", color=INK2, fontsize=9)
     style(ax)
-fig.suptitle("15-minute EMA 20/50/100 pullback, intraday only (flat by 15:15), Jan-2022 → Dec-2026", x=0.01, ha="left", fontsize=12.5, color=INK)
-fig.tight_layout(); fig.savefig(RES / "equity_15m.png", facecolor="white"); plt.close(fig)
+fig.suptitle(f"{TFL} EMA 20/50/100 pullback, intraday only (flat by 15:15), Jan-2022 → Dec-2026", x=0.01, ha="left", fontsize=12.5, color=INK)
+fig.tight_layout(); fig.savefig(RES / f"equity_{TF}.png", facecolor="white"); plt.close(fig)
 
 fig, axes = plt.subplots(1, 4, figsize=(14, 4.0), dpi=200)
 for ax, (u, e, lab) in zip(axes, [("IDX", "ANY", "Indices · long"), ("STK", "ANY", "40 stocks · long"),
@@ -95,7 +97,7 @@ for ax, (u, e, lab) in zip(axes, [("IDX", "ANY", "Indices · long"), ("STK", "AN
     ax.set_title(lab, loc="left", fontsize=10.5, color=INK, pad=20); ax.set_xlabel("Mean net return per trade, %", color=INK2, fontsize=8.5)
     style(ax)
 axes[0].set_ylabel("Random-entry runs (of 1,000)", color=INK2, fontsize=8.5)
-fig.suptitle("15-minute intraday: does touching the EMA beat random entries in the same trend, same exits and costs?\n"
+fig.suptitle(f"{TFL} intraday: does touching the EMA beat random entries in the same trend, same exits and costs?\n"
              "Blue bars: 1,000 random-entry runs · orange line: the EMA-pullback rule (ANY touch, trend exit)", x=0.01, ha="left", fontsize=11.5, color=INK)
-fig.tight_layout(); fig.savefig(RES / "null_15m.png", facecolor="white"); plt.close(fig)
+fig.tight_layout(); fig.savefig(RES / f"null_{TF}.png", facecolor="white"); plt.close(fig)
 print("\ncharts written")

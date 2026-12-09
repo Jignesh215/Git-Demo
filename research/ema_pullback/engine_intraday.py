@@ -16,11 +16,19 @@ X1, X2, XTREND, XDRIFT = 1, 2, 3, 4
 
 
 def load15(path: str) -> pd.DataFrame:
+    return load_intraday(path, last_bar=1515, min_bars=20)
+
+
+def load5(path: str) -> pd.DataFrame:
+    return load_intraday(path, last_bar=1525, min_bars=60)
+
+
+def load_intraday(path: str, last_bar: int, min_bars: int) -> pd.DataFrame:
     d = pd.read_parquet(path)
     hm = d.ts.dt.hour * 100 + d.ts.dt.minute
-    d = d[hm <= 1515].reset_index(drop=True)                     # drop post-close prints (15:30 / 15:45 bars)
+    d = d[hm <= last_bar].reset_index(drop=True)                 # drop post-close prints
     per = d.groupby(d.ts.dt.date).ts.transform("size")
-    d = d[per >= 20].reset_index(drop=True)                      # drop Muhurat / special sessions
+    d = d[per >= min_bars].reset_index(drop=True)                # drop Muhurat / special sessions
     d["high"] = d[["high", "open", "close"]].max(axis=1)
     d["low"] = d[["low", "open", "close"]].min(axis=1)
     for s in (20, 50, 100):

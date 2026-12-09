@@ -1,14 +1,16 @@
 """Pre-registered 15-minute intraday study (see PREREGISTRATION_15M_INTRADAY.md)."""
-import json, time, warnings
+import json, sys, time, warnings
 from pathlib import Path
 import numpy as np
 import pandas as pd
-from engine_intraday import load15, signals15, run15, _run_id, X1, X2, XTREND, XDRIFT
+from engine_intraday import load15, load5, signals15, run15, _run_id, X1, X2, XTREND, XDRIFT
 from engine import daily, perf, trade_stats, cluster_boot_ci
 
 warnings.filterwarnings("ignore")
 HERE = Path(__file__).resolve().parent
-RES = HERE / "results_15m"; RES.mkdir(exist_ok=True)
+TF = sys.argv[sys.argv.index("--tf") + 1] if "--tf" in sys.argv else "15m"      # "15m" (default) or "5m"
+LOADER = {"15m": load15, "5m": load5}[TF]
+RES = HERE / f"results_{TF}"; RES.mkdir(exist_ok=True)
 STOCKS = [s.replace("&", "_") for s in json.load(open(HERE / "stock_keys.json"))]
 UNIV = {"IDX": ["NIFTY", "BANKNIFTY"], "STK": STOCKS}
 COST = {"IDX": (0.0005, 0.0010), "STK": (0.0010, 0.0020)}
@@ -17,7 +19,7 @@ N_NULL = 1000
 
 
 def load_u(u):
-    return {s: load15(str(HERE / "panel" / f"{s}_15m.parquet")) for s in UNIV[u]}
+    return {s: LOADER(str(HERE / "panel" / f"{s}_{TF}.parquet")) for s in UNIV[u]}
 
 
 def args(d, sg, sig):
@@ -86,6 +88,6 @@ if __name__ == "__main__":
                     keep[(u, entry + dname + "@stress", x)] = ports
                     print(f"{u} {entry}{dname} {x}: N={r['N']} exp={r['Expectancy']:.4%} CI=({r['CI_lo']:.4%},{r['CI_hi']:.4%}) "
                           f"pct_vs_null={r['Pctile_vs_null']:.2f} stress_exp={rs['Expectancy']:.4%} Sharpe={r['Sharpe']:.2f} [{time.time()-t0:.0f}s]", flush=True)
-    pd.DataFrame(rows).to_csv(RES / "grid_15m.csv", index=False)
-    pd.to_pickle(keep, RES / "daily_returns_15m.pkl"); pd.to_pickle(nulls, RES / "nulls_15m.pkl")
-    print("STUDY15 DONE in", round(time.time() - t0), "s")
+    pd.DataFrame(rows).to_csv(RES / f"grid_{TF}.csv", index=False)
+    pd.to_pickle(keep, RES / f"daily_returns_{TF}.pkl"); pd.to_pickle(nulls, RES / f"nulls_{TF}.pkl")
+    print(f"STUDY {TF} DONE in", round(time.time() - t0), "s")
