@@ -168,6 +168,8 @@ def null_sums(d, tr, cfg, period, rng, n_null=1000):
     o = d.open.to_numpy(float)
     idx_pool = np.flatnonzero(pool)
     idx_pool = idx_pool[idx_pool + 1 + h.max() < len(o)]
+    if len(idx_pool) == 0:
+        return np.zeros(n_null), 0
     idx = rng.choice(idx_pool, size=(n_null, len(h)))
     hs = rng.permuted(np.tile(h, (n_null, 1)), axis=1)
     return (o[idx + 1 + hs] / o[idx + 1] - 1).sum(axis=1), len(h)
@@ -183,7 +185,7 @@ def _matrix(data, cal, fn):
 
 
 def portfolio(data, cfg, period, cost=COST_BASE, slots=SLOTS, max_new=MAX_NEW, weight=WEIGHT, thr=THR, rf=RF,
-              time_stop=None):
+              time_stop=None, order="low_rsi", seed=0):
     """Event-driven slot portfolio on the Nifty calendar. Exits, then entries, at the open; signals and exit
     conditions at the close. Cash earns rf. Positions still open at the period end are sold at the last close."""
     e, m, x = cfg
@@ -197,6 +199,7 @@ def portfolio(data, cfg, period, cost=COST_BASE, slots=SLOTS, max_new=MAX_NEW, w
     R = _matrix(data, cal, lambda d: d.rsi5)
     S = _matrix(data, cal, lambda d: signal(d, e, m, thr) & d.ok.to_numpy()) == 1
     Cf = pd.DataFrame(C).ffill().to_numpy()
+    VC = np.cumsum(~np.isnan(C), axis=0)                          # the stock's own sessions, for the time stop
     last_valid = np.array([np.flatnonzero(~np.isnan(C[:, j])).max() if (~np.isnan(C[:, j])).any() else -1
                            for j in range(len(syms))])
     ns = len(syms)
@@ -212,6 +215,7 @@ def portfolio(data, cfg, period, cost=COST_BASE, slots=SLOTS, max_new=MAX_NEW, w
     expo = np.zeros(len(cal))
     npos = np.zeros(len(cal), int)
     rows, cand, skipped = [], [], 0
+    rng_o = np.random.default_rng(seed)
 
     def close_out(j, i, px, why):
         nonlocal cash
@@ -227,7 +231,11 @@ def portfolio(data, cfg, period, cost=COST_BASE, slots=SLOTS, max_new=MAX_NEW, w
             if not np.isnan(O[i, j]):
                 close_out(j, i, O[i, j], "exit")
         n_new = 0
-        for r, j, t_sig in sorted(cand):                           # entries at the open, lowest RSI first
+        if order == "low_rsi":                                     # pre-registered: lowest RSI first
+            cand = sorted(cand)
+        elif order == "random":                                    # post-hoc variant
+            cand = [cand[k] for k in rng_o.permutation(len(cand))]
+        for r, j, t_sig in cand:                                   # entries at the open
             if held[j] or np.isnan(O[i, j]):
                 continue
             if n_new >= max_new or held.sum() >= slots:
@@ -245,7 +253,7 @@ def portfolio(data, cfg, period, cost=COST_BASE, slots=SLOTS, max_new=MAX_NEW, w
             if last_valid[j] == i and i < len(cal) - 1:
                 close_out(j, i, C[i, j], "data_end")
                 continue
-            if not np.isnan(C[i, j]) and (R[i, j] > 50 or (time_stop and i - sig_i[j] >= time_stop)):
+            if not np.isnan(C[i, j]) and (R[i, j] > 50 or (time_stop and VC[i, j] - VC[sig_i[j], j] >= time_stop)):
                 pend_exit[j] = True
         mv = float(np.nansum(units * Cf[i]))
         equity = cash + mv

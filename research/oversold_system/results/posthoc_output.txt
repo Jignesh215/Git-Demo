@@ -1,0 +1,122 @@
+
+== P1: validation set split by when the stock became liquid (selected version)
+                   trades per_year stocks       win    gross      net    net_x    ci_lo    ci_hi net_x_stress hold_med     worst      best       p5 null_mean null_p95 pctile n_null port_ExcessCAGR port_ExSharpe port_MaxDD series
+liquid by end-2018   1209   152.59     84  +68.156%  +1.112%  +1.012%  +0.859%  +0.212%  +1.435%      +0.759%     6.00  -55.541%  +20.803%  -8.457%   +0.550%  +0.817%  99.90   1209         +3.151%          0.31   -33.292%     88
+liquid only later     967   122.04     95  +69.390%  +1.539%  +1.439%  +1.289%  +0.562%  +1.948%      +1.189%     6.00  -46.957%  +21.224%  -9.154%   +0.813%  +1.139%  99.90    967         +9.969%          0.92   -15.082%    103
+
+== P2: daily excess returns of the validation portfolio regressed on (HAC, 5 lags)
+                                                alpha_pa  t_alpha  beta    r2
+equal-weight index of the same eligible stocks    -0.012   -0.271 0.526 0.464
+Nifty                                              0.037    0.794 0.527 0.336
+E1_M1_X2 on the equal-weight index                 0.047    1.307 0.282 0.246
+E2_M1_X2 on the equal-weight index                 0.052    1.602 0.242 0.220
+equal-weight index of the eligible stocks, 2019-2026: CAGR +21.4%, excess Sharpe 0.78, max drawdown -43.7%
+
+== P3a: validation per-stock trades by signal year (null: 200 runs per stock-year)
+      trades  gross  net_x win null_mean timing_excess
+yr                                                    
+2019      98 +0.39% +0.13% 64%    -0.18%        +0.56%
+2020     119 -1.19% -1.42% 70%    +0.48%        -1.66%
+2021     389 +2.14% +1.89% 73%    +0.78%        +1.36%
+2022     219 +1.62% +1.36% 67%    -0.09%        +1.71%
+2023     280 +1.55% +1.30% 74%    +1.06%        +0.48%
+2024     522 +1.94% +1.69% 70%    +0.74%        +1.20%
+2025     305 +0.16% -0.09% 63%    -0.30%        +0.46%
+2026     244 +1.04% +0.79% 64%    -0.09%        +1.13%
+
+== P3b: concentration: 177 stocks; total net excess +22.9 (sum of per-trade %, x100)
+top 5 stocks contribute 15% of the total; without them the mean per trade is +0.93%
+top 10 stocks contribute 26% of the total; without them the mean per trade is +0.84%
+top 20 stocks contribute 47% of the total; without them the mean per trade is +0.66%
+top 10: KEI (20.0 trades, +0.83), JSWENERGY (17.0 trades, +0.73), KPITTECH (18.0 trades, +0.64), APLAPOLLO (16.0 trades, +0.59), NATIONALUM (16.0 trades, +0.56), NAVINFLUOR (15.0 trades, +0.53), MAZDOCK (13.0 trades, +0.53), GODREJPROP (15.0 trades, +0.52), RVNL (9.0 trades, +0.51), INDHOTEL (18.0 trades, +0.51)
+stocks with positive total: 69%
+
+== P4: market filter M1 vs none (X2 exit, E1 signal): per-stock trades
+                             trades    net_x    ci_lo    ci_hi     worst
+DEV 40, 2005-2018 | E1_M0_X2    805  +0.894%  +0.373%  +1.442%  -19.484%
+DEV 40, 2005-2018 | E1_M1_X2    660  +0.867%  +0.310%  +1.458%  -19.484%
+S1 178, 2005-2018 | E1_M0_X2    948  +0.702%  +0.044%  +1.329%  -34.169%
+S1 178, 2005-2018 | E1_M1_X2    786  +0.550%  -0.205%  +1.301%  -34.169%
+S2 40, 2019-2026 | E1_M0_X2     665  +0.235%  -0.384%  +0.801%  -33.303%
+S2 40, 2019-2026 | E1_M1_X2     547  +0.717%  +0.256%  +1.210%  -14.015%
+VAL 2019-2022 | E1_M0_X2        825  +1.061%  +0.003%  +1.936%  -55.541%
+VAL 2019-2022 | E1_M1_X2        730  +1.629%  +0.990%  +2.266%  -22.897%
+VAL 2023-2026 | E1_M0_X2       1353  +1.040%  +0.362%  +1.661%  -46.957%
+VAL 2023-2026 | E1_M1_X2       1039  +1.387%  +0.760%  +2.010%  -46.957%
+VAL 2019-2026 | E1_M0_X2       2176  +1.051%  +0.488%  +1.564%  -55.541%
+VAL 2019-2026 | E1_M1_X2       1767  +1.491%  +1.044%  +1.945%  -46.957%
+
+== P4: market filter M1 vs none: slot portfolio
+                             ExcessCAGR ExSharpe     MaxDD WorstMonth  Exposure
+DEV 40, 2005-2018 | E1_M0_X2    +4.588%     0.62  -14.342%    -8.032%  +13.189%
+DEV 40, 2005-2018 | E1_M1_X2    +3.598%     0.54  -14.342%    -8.032%  +10.731%
+S1 178, 2005-2018 | E1_M0_X2    +1.808%     0.24  -18.244%   -12.929%  +14.615%
+S1 178, 2005-2018 | E1_M1_X2    +0.640%     0.12  -18.244%   -12.929%  +12.231%
+S2 40, 2019-2026 | E1_M0_X2     +0.609%     0.12  -18.352%   -14.174%  +20.174%
+S2 40, 2019-2026 | E1_M1_X2     +3.864%     0.76   -5.532%    -4.337%  +16.089%
+VAL 2019-2022 | E1_M0_X2        +0.233%     0.10  -36.676%   -30.470%  +34.486%
+VAL 2019-2022 | E1_M1_X2        +8.691%     0.82   -7.990%    -3.856%  +29.317%
+VAL 2023-2026 | E1_M0_X2       +12.040%     0.84  -15.673%    -6.930%  +52.289%
+VAL 2023-2026 | E1_M1_X2        +8.789%     0.77  -12.077%    -6.930%  +38.002%
+VAL 2019-2026 | E1_M0_X2        +5.944%     0.45  -36.676%   -30.470%  +43.332%
+VAL 2019-2026 | E1_M1_X2        +8.763%     0.79  -13.930%    -6.930%  +33.650%
+
+== P5a: per-stock trades of the selected version, taken by the 10-slot portfolio or not
+       trades   gross   net_x   worst
+taken                                
+False    1146 +0.0201 +0.0177 -0.5554
+True     1030 +0.0051 +0.0025 -0.4696
+
+== P5b: per-stock trades by the number of signals on the same day (all stocks)
+           trades   gross   net_x   worst
+crowd_bin                                
+1             432 +0.0039 +0.0013 -0.3535
+2-3           534 +0.0038 +0.0012 -0.5554
+4-10          827 +0.0139 +0.0114 -0.4696
+>10           383 +0.0343 +0.0320 -0.2162
+
+== P5c: portfolio construction variants on the validation set (exploratory)
+                                                       CAGR ExcessCAGR ExSharpe     MaxDD WorstMonth  Exposure trades mean_gross skipped
+10 slots x 10%, lowest RSI first (pre-registered)  +12.307%    +5.944%     0.45  -36.676%   -30.470%  +43.332%   1328    +0.681%    1793
+10 slots x 10%, random order                       +11.905%    +5.564%     0.43  -36.055%   -30.836%  +42.962%   1325    +0.661%    1810
+20 slots x 5%, lowest RSI first                    +13.181%    +6.768%     0.64  -21.954%   -17.739%  +29.685%   1840    +0.869%     637
+40 slots x 2.5%, lowest RSI first                  +13.106%    +6.697%     0.99  -10.922%    -8.624%  +16.912%   2143    +1.245%      56
+40 slots x 2.5%, market filter                     +14.429%    +7.946%     1.37   -3.537%    -1.375%  +13.512%   1734    +1.679%      56
+
+== P6: concentration in time: 823 signal days
+top 1 signal days: 10% of the total net excess; mean per trade without them +0.96%
+top 5 signal days: 29% of the total net excess; mean per trade without them +0.78%
+top 10 signal days: 45% of the total net excess; mean per trade without them +0.63%
+top 20 signal days: 69% of the total net excess; mean per trade without them +0.37%
+best days: 2024-03-13 (37 trades, +6.4%), 2022-12-23 (23 trades, +7.8%), 2024-10-07 (16 trades, +5.5%), 2020-12-21 (10 trades, +8.0%), 2023-10-25 (17 trades, +4.6%), 2022-01-24 (12 trades, +6.2%), 2026-10-23 (9 trades, +8.1%), 2024-07-19 (16 trades, +4.5%)
+worst days: 2020-03-09 (3 trades, -36.6%), 2025-01-13 (20 trades, -4.9%), 2020-02-28 (4 trades, -19.5%), 2020-03-06 (2 trades, -33.9%), 2025-01-09 (6 trades, -9.1%)
+
+== P7: 10 slots x 10 % vs 40 slots x 2.5 % (exploratory)
+                                                      CAGR ExcessCAGR ExSharpe     MaxDD WorstMonth  Exposure trades skipped
+DEV 40, 2005-2018 | E1_M0_X2 | 10x10.0%           +10.869%    +4.588%     0.62  -14.342%    -8.032%  +13.189%    762      84
+DEV 40, 2005-2018 | E1_M0_X2 | 40x2.5%             +7.365%    +1.282%     0.62   -3.219%    -1.411%   +3.488%    805       0
+DEV 40, 2005-2018 | E1_M1_X2 | 10x10.0%            +9.820%    +3.598%     0.54  -14.342%    -8.032%  +10.731%    620      78
+DEV 40, 2005-2018 | E1_M1_X2 | 40x2.5%             +7.087%    +1.020%     0.52   -3.219%    -1.403%   +2.872%    660       0
+S1 178, 2005-2018 | E1_M0_X2 | 10x10.0%            +7.922%    +1.808%     0.24  -18.244%   -12.929%  +14.615%    809     283
+S1 178, 2005-2018 | E1_M0_X2 | 40x2.5%             +7.274%    +1.196%     0.41   -5.266%    -1.684%   +4.187%    949       0
+S1 178, 2005-2018 | E1_M1_X2 | 10x10.0%            +6.683%    +0.640%     0.12  -18.244%   -12.929%  +12.231%    668     245
+S1 178, 2005-2018 | E1_M1_X2 | 40x2.5%             +6.834%    +0.782%     0.29   -5.266%    -1.803%   +3.506%    787       0
+S2 40, 2019-2026 | E1_M0_X2 | 10x10.0%             +6.652%    +0.609%     0.12  -18.352%   -14.174%  +20.174%    610      89
+S2 40, 2019-2026 | E1_M0_X2 | 40x2.5%              +6.519%    +0.484%     0.27   -4.407%    -3.187%   +5.456%    665       0
+S2 40, 2019-2026 | E1_M1_X2 | 10x10.0%            +10.102%    +3.864%     0.76   -5.532%    -4.337%  +16.089%    498      82
+S2 40, 2019-2026 | E1_M1_X2 | 40x2.5%              +7.320%    +1.239%     0.86   -1.196%    -0.638%   +4.411%    547       0
+VAL 178, 2019-2026 | E1_M0_X2 | 10x10.0%          +12.307%    +5.944%     0.45  -36.676%   -30.470%  +43.332%   1328    1793
+VAL 178, 2019-2026 | E1_M0_X2 | 40x2.5%           +13.106%    +6.697%     0.99  -10.922%    -8.624%  +16.912%   2143      56
+VAL 178, 2019-2026 | E1_M1_X2 | 10x10.0%          +15.296%    +8.763%     0.79  -13.930%    -6.930%  +33.650%   1038    1479
+VAL 178, 2019-2026 | E1_M1_X2 | 40x2.5%           +14.429%    +7.946%     1.37   -3.537%    -1.375%  +13.512%   1734      56
+VAL 178, 2019-2026 | E1_M0_X2 | 40x2.5% at 0.20%  +12.343%    +5.977%     0.90  -10.969%    -8.675%  +16.908%   2143      56
+VAL 178, 2019-2026 | E1_M0_X2 | 40x2.5% at 0.30%  +11.584%    +5.262%     0.80  -11.016%    -8.726%  +16.904%   2143      56
+VAL 178, 2019-2026 | E1_M1_X2 | 40x2.5% at 0.20%  +13.803%    +7.355%     1.27   -3.613%    -1.474%  +13.509%   1734      56
+VAL 178, 2019-2026 | E1_M1_X2 | 40x2.5% at 0.30%  +13.180%    +6.767%     1.18   -3.690%    -1.573%  +13.505%   1734      56
+
+== P7b: oversold uptrend entries (RSI5<20, stock above SMA200), next-10-session return by market state
+                   days Nifty below mean Nifty below mean Nifty above <=-10% Nifty below <=-10% Nifty above years below worse
+DEV 40, 2005-2018               329           +1.15%           +1.42%             +2.74%             +3.81%           3 of 10
+S1 178, 2005-2018               348           +2.75%           +0.84%             +2.59%             +7.63%            2 of 9
+S2 40, 2019-2026                274           -2.51%           +1.46%            +11.31%             +1.07%            5 of 7
+VAL 178, 2019-2026              979           -1.43%           +2.10%            +11.13%             +3.09%            7 of 7
