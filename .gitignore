@@ -177,3 +177,6 @@ research/triple_rsi/results/*.npy
 research/oversold_system/results/*.pkl
 research/oversold_system/results/*.parquet
 research/oversold_system/results/*.npy
+research/vwap_profile/results/*.pkl
+research/vwap_profile/results/*.parquet
+research/vwap_profile/results/*.npy
