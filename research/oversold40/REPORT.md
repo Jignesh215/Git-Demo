@@ -39,7 +39,7 @@ What was built:
 
 **Paper test status:**
 - **Start:** the ledger starts at the 9 December 2026 close.
-- **Waiting for data:** that day's official candle was not yet on Upstox at 17:12 IST.
+- **Waiting for data:** that day's official candle was still not on Upstox at 01:24 IST on 10 December.
 - **Pipeline test:** a test run on live data to 8 December worked end to end. It found no signals.
 
 ## 2. What was built, and the checks
@@ -159,8 +159,8 @@ registered; see the note in `DESIGN.md` section 11.
 **Paper ledger:**
 - It starts flat, with ₹10 lakh per track, at the 9 December 2026 close (`config.json`, `paper.start`).
 - The first fills would be at the open of 10 December.
-- At 17:12 IST on 9 December, Upstox's historical endpoint did not yet have the 9 December candle. The runner
-  therefore wrote nothing; it does not use provisional data.
+- Upstox's historical endpoint did not have the 9 December candle at 16:49, 17:12, 18:36 or 23:23 IST that day, nor
+  at 01:24 IST on 10 December. The runner therefore wrote nothing; it does not use provisional data.
 - The first real order sheet will be `paper/orders/after_2026-12-09.md`, produced by the first run after that candle
   is published.
 
@@ -177,8 +177,9 @@ registered; see the note in `DESIGN.md` section 11.
   trade (1333.3).
 - **The intraday endpoint is not used.** It serves a same-day daily candle, but its close was the last trade
   (RELIANCE on 9 December: 1324.9), not the official close.
-- **Timing is not yet known.** A session's official candle was missing at 16:49 and 17:12 IST the same day, and
-  present by the next afternoon. If it regularly arrives after 09:00 the next day, a real trader could not act at that
+- **Timing is not yet known.** The 9 December candle was still missing at 01:24 IST the next morning (checks at
+  16:49, 17:12, 18:36 and 23:23 IST on 9 December, and at 01:24 on 10 December). The 8 December candle was there by
+  the afternoon of 9 December. If it regularly arrives after 09:00 the next day, a real trader could not act at that
   open. The paper ledger would be unaffected, because its decisions are mechanical, but live use would need another
   close source. Each run that processes a session is logged in `runs.csv` with its time and a late flag, so the
   paper record will show whether the data was ready before 09:00. A run that finds no new candle writes nothing.
