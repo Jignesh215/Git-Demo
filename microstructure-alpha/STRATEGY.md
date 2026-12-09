@@ -302,7 +302,7 @@ process and do not rely on published results.
    recovers the planted impact (±15%), that the structural and Cholesky IRFs are equivalent,
    that the backtest does not look ahead, and that the **placebo** market (efficient quotes)
    gives IC ≈ 0 and no trades.
-2. **Historical NSE tick-by-tick data, ≥ 12 months, NIFTY 50**, walk-forward only. Report IC
+2. **Historical NSE tick-by-tick data, ≥ 12 months, NIFTY 50**, walk-forward only. (A 1-minute-bar proxy of this step has been run: see 12b. It failed.) Report IC
    by stock, time of day and regime, plus decile calibration.
 3. **Acceptance:** mean daily IC > 0.03 with t > 3 over ≥ 120 days; net ≥ 1 bp per trade
    after costs *and* latency haircut; ≥ 500 trades; P&L not concentrated in < 3 stocks or < 5
@@ -336,6 +336,27 @@ signs, duration-dependent impact, inventory shading, tick rounding and 3 stress 
 
 **None of this is evidence of live profitability.** The simulator builds in predictability on
 purpose. Real NSE order flow will show a much smaller IC.
+
+### 12b. First real-data test: NIFTY 50, Dec 2025 to Nov 2026 (`reports/nse_proxy_results.md`)
+
+Tick-by-tick data was not available, so this ran on **1-minute candles** (Upstox public API)
+with order flow estimated by bulk volume classification and spreads set at 1 tick
+(optimistic) or estimated (Abdi-Ranaldo, conservative). It covers 50 stocks, 246 days and
+4.56 million one-minute events, walk-forward with a 20-day estimation window.
+
+| Question | Answer on real NSE data |
+|---|---|
+| Is there out-of-sample forecasting power? | Yes, small: IC 0.039 / 0.023 / 0.019 at 1 / 5 / 15 min; positive in 48 of 50 stocks and in both halves of the year |
+| Does it come from order flow (the paper's mechanism)? | **No.** Shuffling the order-flow series within each day leaves the IC unchanged (0.0225 vs 0.0234). The edge comes from short-term return patterns, most likely partly bid-ask bounce |
+| Do flow-driven moves continue (PAPER xli-xlii)? | At 1-minute resolution they slightly **reverse** (median −0.11 bps in the 12 min after a 1-s.d. shock; 40 of 50 stocks) |
+| Paper-faithful specification (duration terms)? | Worse than nothing out-of-sample: IC −0.012 |
+| Tradeable after Indian costs? | **No.** Every scenario loses: −0.5 bps/trade even with zero fees, −4.4 to −6.2 bps/trade with prop costs. Forecasts (~0.5 bps typical, ~1.5 bps in the top decile and about 3× too large) are an order of magnitude below the ~4–5 bp cost hurdle |
+| Go-live criteria (section 11) | **3 of 6 fail** (IC < 0.03, no gain over placebo, negative net bps). **Do not trade.** |
+
+What this does **not** settle: the paper's effect lives within seconds, between individual
+trades, and 1-minute candles cannot see it. Only tick-by-tick data (section 3) can test
+Layer A as specified. Given the cost wall, even a positive tick result is likely to be
+tradeable only for a co-located desk or a maker (passive) variant.
 
 ---
 
