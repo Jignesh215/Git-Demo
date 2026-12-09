@@ -201,6 +201,7 @@ def main():
       "(liquidity/overreaction).\n")
     desc = full[["impact_1sd_bps", "post_shock_drift_bps", "info_share"]].describe(
         percentiles=[0.1, 0.5, 0.9]).T[["mean", "10%", "50%", "90%"]]
+    desc.index.name = "across stocks"
     w(md(desc, "{:.3f}"))
     w(f"\nStocks with positive post-shock drift: **{int((full['post_shock_drift_bps'] > 0).sum())} of "
       f"{len(full)}**.\n")
@@ -237,7 +238,8 @@ def main():
     w(md(ic5.groupby("month")["ic"].agg(["mean", "count"]).rename(columns={"mean": "mean_IC", "count": "stock_days"}), "{:.4f}"))
     by_sym = ic5.groupby("symbol", observed=True)["ic"].mean().sort_values()
     w("\n**By stock (H = 5): five weakest and five strongest mean IC**\n")
-    w(md(pd.concat([by_sym.head(5), by_sym.tail(5)]).rename("mean_IC").to_frame(), "{:.4f}"))
+    pick = by_sym if len(by_sym) <= 10 else pd.concat([by_sym.head(5), by_sym.tail(5)])
+    w(md(pick.rename("mean_IC").to_frame(), "{:.4f}"))
     w(f"\nStocks with positive mean IC: **{int((by_sym > 0).sum())} of {len(by_sym)}**.\n")
 
     w("## 4. Trading results under Indian costs (regime overlay on)\n")
