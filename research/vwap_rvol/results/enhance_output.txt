@@ -1,0 +1,42 @@
+pass 1: 192 configs ranked on IS [31s]
+
+Top 5 IS configs, Long:
+             config  IS_N  IS_gross   IS_net     IS_t
+E1+E2+E3+E4+E5 | X1  1233   0.00031 -0.00069 -3.45858
+   E1+E2+E4+E5 | X1  1766   0.00034 -0.00066 -3.90599
+E1+E2+E3+E4+E5 | X2  1565   0.00024 -0.00076 -4.89866
+      E1+E2+E4 | X1  2337   0.00024 -0.00076 -5.06072
+   E1+E2+E3+E5 | X1  1890   0.00025 -0.00075 -5.08866
+
+Top 5 IS configs, Short:
+             config  IS_N  IS_gross   IS_net     IS_t
+E1+E2+E3+E4+E5 | X1  1021   0.00119  0.00019  0.56598
+E1+E2+E3+E4+E5 | X2  1297   0.00107  0.00007  0.24706
+   E1+E2+E4+E5 | X1  1669   0.00093 -0.00007 -0.32350
+   E1+E2+E3+E4 | X1  1430   0.00088 -0.00012 -0.44876
+   E1+E2+E3+E4 | X2  1753   0.00081 -0.00019 -0.80992
+
+=== Selected configurations, out-of-sample 2025-01-01 -> 2026-12-04 ===
+                                   0                    1
+side                            Long                Short
+config           E1+E2+E3+E4+E5 | X1  E1+E2+E3+E4+E5 | X1
+IS_N                            1233                 1021
+IS_net                     -0.000695             0.000189
+IS_t                       -3.458575             0.565977
+OOS_N                            999                  799
+OOS_win                     0.187187             0.197747
+OOS_gross                   0.000328             0.000078
+OOS_net                    -0.000672            -0.000922
+OOS_CI_lo                   -0.00119            -0.001364
+OOS_CI_hi                   -0.00013            -0.000507
+OOS_stress                 -0.001672            -0.001922
+OOS_2025                   -0.000582            -0.001078
+OOS_2026                   -0.000752            -0.000763
+OOS_null_mean              -0.000784            -0.000688
+OOS_pct_vs_null                 0.74                0.116
+VERDICT                         FAIL                 FAIL
+
+IS vs OOS net expectancy across 192 configs: Spearman rho=0.729 (p=0.000); configs positive IS: 2, positive OOS: 0; positive gross IS: 2 beat cost
+  Long: rho=0.753 (p=0.000), best OOS config E1+E3+E4 | X1 -0.0631%
+  Short: rho=0.742 (p=0.000), best OOS config E1+E2+E4 | X1 -0.0690%
+ENHANCE DONE in 60 s
