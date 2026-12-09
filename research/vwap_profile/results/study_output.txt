@@ -1,0 +1,145 @@
+40 stocks loaded, 3,641,938 bars [7s]
+
+=== 1. Primary and ablation ladder (exit X1 unless stated; costs 0.10 % base, 0.20 % stress)
+Long A0 X1       N=46016 win=0.179 gross=+0.0083% net=-0.0917% CI=(-0.0988%,-0.0845%) yrs+=0/5 avgwin=+0.614% avgloss=-0.245% bars=12.8 stress=-0.1917% Sharpe=-11.00 MaxDD=-65.2% [8s]
+Long A1 X1       N=36409 win=0.199 gross=+0.0069% net=-0.0931% CI=(-0.1015%,-0.0846%) yrs+=0/5 avgwin=+0.611% avgloss=-0.268% bars=14.3 stress=-0.1931% Sharpe=-9.69 MaxDD=-57.2% | null mean=-0.0801% p95=-0.0777% pct=0.000 [28s]
+Long A2 X1       N=24937 win=0.193 gross=+0.0075% net=-0.0925% CI=(-0.1013%,-0.0836%) yrs+=0/5 avgwin=+0.603% avgloss=-0.259% bars=14.2 stress=-0.1925% Sharpe=-8.98 MaxDD=-43.8% | null mean=-0.0798% p95=-0.0761% pct=0.000 [47s]
+Long A2c X1      N=15887 win=0.213 gross=+0.0066% net=-0.0934% CI=(-0.1044%,-0.0819%) yrs+=0/5 avgwin=+0.609% avgloss=-0.283% bars=14.4 stress=-0.1934% Sharpe=-7.73 MaxDD=-31.3% [47s]
+Long B1 X1       N=31204 win=0.304 gross=+0.0208% net=-0.0792% CI=(-0.0939%,-0.0645%) yrs+=0/5 avgwin=+0.665% avgloss=-0.404% bars=23.6 stress=-0.1792% Sharpe=-4.57 MaxDD=-46.8% [48s]
+Short A0 X1      N=46804 win=0.188 gross=+0.0096% net=-0.0904% CI=(-0.0967%,-0.0839%) yrs+=0/5 avgwin=+0.573% avgloss=-0.244% bars=13.2 stress=-0.1904% Sharpe=-10.44 MaxDD=-65.3% [48s]
+Short A1 X1      N=36044 win=0.209 gross=+0.0091% net=-0.0909% CI=(-0.0986%,-0.0831%) yrs+=0/5 avgwin=+0.575% avgloss=-0.267% bars=14.9 stress=-0.1909% Sharpe=-9.04 MaxDD=-56.0% | null mean=-0.0805% p95=-0.0779% pct=0.000 [70s]
+Short A2 X1      N=24734 win=0.206 gross=+0.0101% net=-0.0899% CI=(-0.0978%,-0.0819%) yrs+=0/5 avgwin=+0.561% avgloss=-0.259% bars=14.8 stress=-0.1899% Sharpe=-8.87 MaxDD=-42.7% | null mean=-0.0813% p95=-0.0772% pct=0.001 [89s]
+Short A2c X1     N=15380 win=0.213 gross=+0.0048% net=-0.0952% CI=(-0.1050%,-0.0851%) yrs+=0/5 avgwin=+0.579% avgloss=-0.278% bars=14.7 stress=-0.1952% Sharpe=-7.54 MaxDD=-30.8% [90s]
+Short B1 X1      N=33510 win=0.315 gross=+0.0228% net=-0.0772% CI=(-0.0904%,-0.0639%) yrs+=0/5 avgwin=+0.625% avgloss=-0.401% bars=24.5 stress=-0.1772% Sharpe=-4.33 MaxDD=-48.0% [90s]
+Long A2 X2       N=33531 win=0.141 gross=-0.0051% net=-0.1051% CI=(-0.1121%,-0.0982%) yrs+=0/5 avgwin=+0.652% avgloss=-0.229% bars=10.5 stress=-0.2051% Sharpe=-13.09 MaxDD=-58.6% [90s]
+Short A2 X2      N=32220 win=0.155 gross=+0.0018% net=-0.0982% CI=(-0.1042%,-0.0920%) yrs+=0/5 avgwin=+0.602% avgloss=-0.227% bars=11.3 stress=-0.1982% Sharpe=-11.98 MaxDD=-54.6% [91s]
+
+--- Pre-registered criteria, primary cell (Long A2 X1) and its mirror
+Long A2 X1: C1 net>0 & CI>0: FAIL (-0.0925%, CI -0.1013%..-0.0836%) | C2 >=95th pct of null: FAIL (0.000) | C3 stress>0: FAIL (-0.1925%) | C4 >=3/5 years: FAIL (0/5) => FAIL
+Short A2 X1: C1 net>0 & CI>0: FAIL (-0.0899%, CI -0.0978%..-0.0819%) | C2 >=95th pct of null: FAIL (0.001) | C3 stress>0: FAIL (-0.1899%) | C4 >=3/5 years: FAIL (0/5) => FAIL
+
+=== 2. HVN information test: every VWAP rejection (A1) event, HVN at VWAP vs not (gross, no blocking)
+Long  (i) to X1 exit : events=82,710 share at HVN=64.2% | HVN +0.0017% vs non-HVN +0.0011% | diff +0.0006% CI (-0.0101%, +0.0112%) -> no difference
+Long  (ii) to 15:15  : events=82,710 share at HVN=64.2% | HVN +0.0010% vs non-HVN +0.0012% | diff -0.0002% CI (-0.0175%, +0.0172%) -> no difference
+Long  Spearman(ratio, outcome ii) = +0.0066 (p=0.058, n=82,710)
+             n    out_i   out_ii
+bucket                          
+0-0.2     1524 -0.0328% -0.0115%
+0.2-0.4   6492 -0.0076% -0.0115%
+0.4-0.6  12685 +0.0007% +0.0075%
+0.6-0.7   8885 +0.0138% +0.0035%
+0.7-0.8  10219 +0.0007% -0.0039%
+0.8-<1   19593 -0.0019% -0.0017%
+1 (POC)  23312 +0.0051% +0.0054%
+Short (i) to X1 exit : events=76,901 share at HVN=64.4% | HVN +0.0111% vs non-HVN +0.0055% | diff +0.0056% CI (-0.0041%, +0.0152%) -> no difference
+Short (ii) to 15:15  : events=76,901 share at HVN=64.4% | HVN +0.0078% vs non-HVN -0.0060% | diff +0.0138% CI (-0.0056%, +0.0321%) -> no difference
+Short Spearman(ratio, outcome ii) = +0.0109 (p=0.002, n=76,901)
+             n    out_i   out_ii
+bucket                          
+0-0.2     1388 -0.0146% -0.0326%
+0.2-0.4   6005 +0.0154% +0.0029%
+0.4-0.6  11897 +0.0021% -0.0171%
+0.6-0.7   8112 +0.0064% +0.0083%
+0.7-0.8   9437 +0.0143% +0.0033%
+0.8-<1   18377 +0.0103% +0.0137%
+1 (POC)  21685 +0.0103% +0.0048%
+
+=== 3. IS/OOS search: profile {S,P,C} x HVN rule {H70,POC1} x exit {X1,X2} x side (24 configurations)
+            cfg  side prof rule exit  IS_N  IS_net  IS_gross     IS_t  OOS_N  OOS_net  OOS_gross
+  Long S H70 X1     1    S  H70   X1 14763 -0.0009   +0.0001 -23.1413  10174  -0.0010    +0.0000
+  Long S H70 X2     1    S  H70   X2 19972 -0.0010   -0.0000 -34.9267  13559  -0.0011    -0.0001
+ Long S POC1 X1     1    S POC1   X1 14781 -0.0009   +0.0001 -22.9925  10414  -0.0010    -0.0000
+ Long S POC1 X2     1    S POC1   X2 20250 -0.0010   -0.0000 -36.0224  14055  -0.0011    -0.0001
+  Long P H70 X1     1    P  H70   X1  3267 -0.0009   +0.0001  -9.8542   2323  -0.0010    +0.0000
+  Long P H70 X2     1    P  H70   X2  4456 -0.0010   +0.0000 -15.2163   3165  -0.0011    -0.0001
+ Long P POC1 X1     1    P POC1   X1  3231 -0.0010   +0.0000 -12.8126   2460  -0.0009    +0.0001
+ Long P POC1 X2     1    P POC1   X2  4451 -0.0011   -0.0001 -19.3886   3381  -0.0011    -0.0001
+  Long C H70 X1     1    C  H70   X1  3025 -0.0008   +0.0002  -8.9127   2133  -0.0011    -0.0001
+  Long C H70 X2     1    C  H70   X2  4119 -0.0010   +0.0000 -14.8217   2885  -0.0012    -0.0002
+ Long C POC1 X1     1    C POC1   X1  1871 -0.0008   +0.0002  -8.1021   1340  -0.0010    +0.0000
+ Long C POC1 X2     1    C POC1   X2  2577 -0.0010   +0.0000 -12.3831   1779  -0.0011    -0.0001
+ Short S H70 X1    -1    S  H70   X1 14523 -0.0009   +0.0001 -22.9931  10211  -0.0009    +0.0001
+ Short S H70 X2    -1    S  H70   X2 19001 -0.0010   +0.0000 -33.0314  13219  -0.0010    -0.0000
+Short S POC1 X1    -1    S POC1   X1 14608 -0.0009   +0.0001 -24.2066  10394  -0.0009    +0.0001
+Short S POC1 X2    -1    S POC1   X2 19392 -0.0010   +0.0000 -35.3572  13610  -0.0010    -0.0000
+ Short P H70 X1    -1    P  H70   X1  3333 -0.0009   +0.0001 -11.0869   2213  -0.0009    +0.0001
+ Short P H70 X2    -1    P  H70   X2  4472 -0.0010   +0.0000 -16.8923   2881  -0.0010    +0.0000
+Short P POC1 X1    -1    P POC1   X1  3338 -0.0009   +0.0001 -12.7310   2345  -0.0009    +0.0001
+Short P POC1 X2    -1    P POC1   X2  4467 -0.0010   -0.0000 -18.5745   3038  -0.0009    +0.0001
+ Short C H70 X1    -1    C  H70   X1  3115 -0.0009   +0.0001 -11.5525   2109  -0.0009    +0.0001
+ Short C H70 X2    -1    C  H70   X2  4162 -0.0010   -0.0000 -17.1475   2742  -0.0009    +0.0001
+Short C POC1 X1    -1    C POC1   X1  1892 -0.0009   +0.0001  -9.3566   1338  -0.0009    +0.0001
+Short C POC1 X2    -1    C POC1   X2  2524 -0.0009   +0.0001 -12.8418   1741  -0.0009    +0.0001
+Persistence: Spearman(IS net, OOS net) across 24 = +0.332 (p=0.113)
+Selected Long: Long C POC1 X1 (IS t=-8.10, IS net=-0.0837%) -> OOS N=1340 net=-0.0980% CI=(-0.1166%,-0.0785%) stress=-0.1980% 2025=-0.0918% 2026=-0.1056% => FAIL
+Selected Short: Short C POC1 X1 (IS t=-9.36, IS net=-0.0894%) -> OOS N=1338 net=-0.0866% CI=(-0.1035%,-0.0677%) stress=-0.1866% 2025=-0.0929% 2026=-0.0787% => FAIL
+
+=== 4. Diagnostics (descriptive)
+
+-- Long A2 X1
+per year:
+               N    gross      net
+entry_date                        
+2022        4403 +0.0167% -0.0833%
+2023        5333 +0.0095% -0.0905%
+2024        5027 +0.0065% -0.0935%
+2025        5388 +0.0073% -0.0927%
+2026        4786 -0.0018% -0.1018%
+per stock: 0 of 40 net positive; gross positive in 25
+time of day:
+                 N    gross      net
+sig_hhmm                            
+10:15-11:25  10630 +0.0117% -0.0883%
+11:30-12:55   7419 +0.0003% -0.0997%
+13:00-14:40   6888 +0.0090% -0.0910%
+Nifty aligned:
+              N    gross      net
+nifty_al                         
+False     11626 +0.0039% -0.0961%
+True      13311 +0.0107% -0.0893%
+exit reasons:
+                       N  share_pct  gross_pct   bars
+why                                                  
+close beyond VWAP  20037     80.350     -0.149  9.901
+15:15 square-off    4900     19.650      0.648 31.813
+
+-- Short A2 X1
+per year:
+               N    gross      net
+entry_date                        
+2022        4259 +0.0187% -0.0813%
+2023        5111 +0.0080% -0.0920%
+2024        5153 +0.0126% -0.0874%
+2025        5282 -0.0079% -0.1079%
+2026        4929 +0.0213% -0.0787%
+per stock: 0 of 40 net positive; gross positive in 28
+time of day:
+                 N    gross      net
+sig_hhmm                            
+10:15-11:25  10866 +0.0103% -0.0897%
+11:30-12:55   7090 +0.0132% -0.0868%
+13:00-14:40   6778 +0.0064% -0.0936%
+Nifty aligned:
+              N    gross      net
+nifty_al                         
+False     10988 +0.0018% -0.0982%
+True      13746 +0.0167% -0.0833%
+exit reasons:
+                       N  share_pct  gross_pct   bars
+why                                                  
+close beyond VWAP  19452     78.645     -0.151 10.005
+15:15 square-off    5282     21.355      0.602 32.625
+
+-- Sensitivity of the primary (A2, X1): bin width and HVN threshold
+bin 0.05%            Long  N= 22489 gross=+0.0084% net=-0.0916% CI=(-0.1003%,-0.0825%)
+bin 0.05%            Short N= 22212 gross=+0.0100% net=-0.0900% CI=(-0.0977%,-0.0822%)
+bin 0.10% (primary)  Long  N= 24937 gross=+0.0075% net=-0.0925% CI=(-0.1013%,-0.0836%)
+bin 0.10% (primary)  Short N= 24734 gross=+0.0101% net=-0.0899% CI=(-0.0980%,-0.0818%)
+bin 0.20%            Long  N= 28627 gross=+0.0076% net=-0.0924% CI=(-0.1006%,-0.0836%)
+bin 0.20%            Short N= 28340 gross=+0.0096% net=-0.0904% CI=(-0.0980%,-0.0826%)
+thr 0.6              Long  N= 28450 gross=+0.0083% net=-0.0917% CI=(-0.1002%,-0.0828%)
+thr 0.6              Short N= 28128 gross=+0.0094% net=-0.0906% CI=(-0.0980%,-0.0829%)
+thr 0.8              Long  N= 20758 gross=+0.0051% net=-0.0949% CI=(-0.1040%,-0.0855%)
+thr 0.8              Short N= 20574 gross=+0.0108% net=-0.0892% CI=(-0.0967%,-0.0815%)
+
+STUDY VP DONE in 100 s

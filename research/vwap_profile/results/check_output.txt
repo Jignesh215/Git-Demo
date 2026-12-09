@@ -1,0 +1,58 @@
+== RELIANCE
+  volume conservation: PASS max rel err 1.69e-15 over 1214 sessions
+  brute-force profiles: PASS mismatches {'S': 0, 'P': 0, 'C': 0, 'hvn': np.int64(0)}, POC distances compared {'S': 300, 'P': 300, 'C': 300}
+  brute-force HVN-only flags: PASS 200 flagged bars checked, 0 mismatches
+  truncation (3 cuts): PASS 
+  trades dir=+1 X1: PASS N=706 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=+1 X2: PASS N=891 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X1: PASS N=623 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X2: PASS N=793 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  hand check (signal bar is the second-last row; entry at the last row's open):
+                             ts      open      high       low     close  volume      vwap    atr     rS  dS  vwap_bin
+45596 2024-06-24 09:45:00+05:30 1439.2500 1441.9000 1438.2500 1440.7500   67742 1440.9124 4.2037 1.0000   0      7276
+45597 2024-06-24 09:50:00+05:30 1440.5000 1440.7000 1439.5000 1440.4500   72772 1440.8766 3.9927 1.0000   0      7276
+45598 2024-06-24 09:55:00+05:30 1440.4500 1444.4500 1440.4500 1443.0000  145106 1441.0401 3.9933 1.0000   0      7276
+45599 2024-06-24 10:00:00+05:30 1442.6000 1443.0000 1440.0000 1441.6000   71472 1441.0617 3.9223 1.0000   0      7276
+45600 2024-06-24 10:05:00+05:30 1441.5000 1443.0000 1441.0000 1442.0000   71470 1441.1010 3.7850 1.0000   0      7276
+45601 2024-06-24 10:10:00+05:30 1442.5000 1442.5000 1441.5500 1442.0000   44990 1441.1246 3.5825 1.0000   0      7276
+45602 2024-06-24 10:15:00+05:30 1442.0500 1444.0000 1441.7000 1443.6000   60180 1441.1904 3.4909 1.0000   0      7276
+45603 2024-06-24 10:20:00+05:30 1443.6000 1443.6000 1442.0000 1443.0000   50420 1441.2359 3.3558 1.0000   0      7276
+== TATASTEEL
+  volume conservation: PASS max rel err 1.68e-15 over 1214 sessions
+  brute-force profiles: PASS mismatches {'S': 0, 'P': 0, 'C': 0, 'hvn': np.int64(0)}, POC distances compared {'S': 298, 'P': 300, 'C': 300}
+  brute-force HVN-only flags: PASS 200 flagged bars checked, 0 mismatches
+  truncation (3 cuts): PASS 
+  trades dir=+1 X1: PASS N=587 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=+1 X2: PASS N=847 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X1: PASS N=627 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X2: PASS N=827 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  hand check (signal bar is the second-last row; entry at the last row's open):
+                             ts     open     high      low    close  volume     vwap    atr     rS  dS  vwap_bin
+36765 2023-12-28 10:35:00+05:30 134.1000 134.1000 133.8000 133.9000  140128 134.0385 0.3798 0.9183   4      4900
+36766 2023-12-28 10:40:00+05:30 133.8000 134.1500 133.8000 134.0500  450096 134.0372 0.3777 0.9585   4      4900
+36767 2023-12-28 10:45:00+05:30 134.0500 134.1000 133.9500 134.1000  160839 134.0374 0.3614 0.9928   1      4900
+36768 2023-12-28 10:50:00+05:30 134.1000 134.3500 134.0500 134.1500  398021 134.0416 0.3570 1.0000   0      4900
+36769 2023-12-28 10:55:00+05:30 134.1500 134.3000 134.0500 134.1000  158231 134.0428 0.3494 1.0000   0      4900
+36770 2023-12-28 11:00:00+05:30 134.0500 134.1000 133.9500 134.1000  149126 134.0429 0.3352 1.0000   0      4900
+36771 2023-12-28 11:05:00+05:30 134.1000 134.7500 134.1000 134.5000  893785 134.0671 0.3576 1.0000   0      4900
+36772 2023-12-28 11:10:00+05:30 134.5000 134.6500 134.4000 134.5500  257718 134.0750 0.3500 1.0000   0      4900
+== HINDUNILVR
+  volume conservation: PASS max rel err 1.10e-15 over 1214 sessions
+  brute-force profiles: PASS mismatches {'S': 0, 'P': 0, 'C': 0, 'hvn': np.int64(0)}, POC distances compared {'S': 300, 'P': 299, 'C': 298}
+  brute-force HVN-only flags: PASS 200 flagged bars checked, 0 mismatches
+  truncation (3 cuts): PASS 
+  trades dir=+1 X1: PASS N=653 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=+1 X2: PASS N=882 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X1: PASS N=685 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  trades dir=-1 X2: PASS N=871 same_day=True window=True squareoff=True signal=True pnl=True no_overlap=True stop=True line=True no_early_exit=True events=True
+  hand check (signal bar is the second-last row; entry at the last row's open):
+                             ts      open      high       low     close  volume      vwap    atr     rS  dS  vwap_bin
+49590 2024-09-09 10:35:00+05:30 2863.9500 2869.2000 2862.2000 2867.4500    9071 2862.5875 7.1639 1.0000   0      7963
+49591 2024-09-09 10:40:00+05:30 2867.4000 2869.0000 2865.1000 2865.8500    5720 2862.6330 6.9308 1.0000   0      7963
+49592 2024-09-09 10:45:00+05:30 2865.8500 2866.8000 2863.2000 2864.9500    5568 2862.6583 6.6929 1.0000   0      7963
+49593 2024-09-09 10:50:00+05:30 2864.9000 2865.5500 2860.5000 2864.3500    9538 2862.6730 6.5755 1.0000   0      7963
+49594 2024-09-09 10:55:00+05:30 2864.3500 2865.8000 2863.4500 2865.4500    6926 2862.7019 6.2737 1.0000   0      7963
+49595 2024-09-09 11:00:00+05:30 2865.4500 2866.3000 2863.4500 2864.4000    5724 2862.7233 6.0291 1.0000   0      7963
+49596 2024-09-09 11:05:00+05:30 2863.6000 2866.4500 2863.6000 2865.4500    7036 2862.7548 5.8021 1.0000   0      7963
+49597 2024-09-09 11:10:00+05:30 2865.2000 2866.0000 2861.0500 2862.0500    7320 2862.7585 5.7412 1.0000   0      7963
+ALL CHECKS PASS

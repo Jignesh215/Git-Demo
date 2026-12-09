@@ -1,0 +1,65 @@
+=== P1. 15-minute bars (post-hoc). Same rules; slope over 2 bars (30 min); signal at or after 10:15
+15m Long A0 X1               N= 30225 win=0.259 gross=+0.0124% net=-0.0876% CI=(-0.0993%,-0.0754%) yrs+=0/5 bars=7.1
+15m Long A1 X1               N= 24045 win=0.282 gross=+0.0098% net=-0.0902% CI=(-0.1035%,-0.0762%) yrs+=0/5 bars=7.7
+15m Long A2 X1               N= 17651 win=0.279 gross=+0.0133% net=-0.0867% CI=(-0.1010%,-0.0718%) yrs+=0/5 bars=7.7
+15m Long A2c X1              N= 10106 win=0.292 gross=+0.0004% net=-0.0996% CI=(-0.1152%,-0.0831%) yrs+=0/5 bars=7.5
+15m Long information test: 48,175 A1 events, 67.1% at HVN; HVN - non-HVN +0.0177% CI (+0.0050%, +0.0303%)
+15m Short A0 X1              N= 31706 win=0.266 gross=+0.0123% net=-0.0877% CI=(-0.0974%,-0.0781%) yrs+=0/5 bars=7.3
+15m Short A1 X1              N= 24869 win=0.288 gross=+0.0109% net=-0.0891% CI=(-0.1001%,-0.0783%) yrs+=0/5 bars=7.9
+15m Short A2 X1              N= 18577 win=0.286 gross=+0.0102% net=-0.0898% CI=(-0.1014%,-0.0783%) yrs+=0/5 bars=7.9
+15m Short A2c X1             N=  9972 win=0.300 gross=+0.0100% net=-0.0900% CI=(-0.1028%,-0.0776%) yrs+=0/5 bars=7.7
+15m Short information test: 48,403 A1 events, 68.3% at HVN; HVN - non-HVN +0.0008% CI (-0.0116%, +0.0130%)
+
+=== P2. Only the first A2 setup per stock per day (5-minute, exit X1; post-hoc)
+Long A2 first-of-day         N= 19286 win=0.187 gross=+0.0066% net=-0.0934% CI=(-0.1034%,-0.0836%) yrs+=0/5 bars=15.0
+   gross by signal time: 10:15-11:25 +0.0105% (n=10138), 11:30-12:55 +0.0009% (n=5339), 13:00-14:40 +0.0041% (n=3809)
+Short A2 first-of-day        N= 19193 win=0.202 gross=+0.0096% net=-0.0904% CI=(-0.0986%,-0.0819%) yrs+=0/5 bars=15.6
+   gross by signal time: 10:15-11:25 +0.0099% (n=10382), 11:30-12:55 +0.0134% (n=5021), 13:00-14:40 +0.0040% (n=3790)
+
+=== P3. Why random entries in the same trend beat the setup (one matched random run per stock, 20 seeds)
+Long rule (A2)           n=  24937 gross=+0.0075% dist from VWAP at signal=0.59 ATR (median) bars=14.2 exit on VWAP close=80.4% out within 3 bars=25.0%
+Long random in trend     n= 501454 gross=+0.0202% dist from VWAP at signal=1.45 ATR (median) bars=20.7 exit on VWAP close=60.4% out within 3 bars=9.8%
+   random entries by distance from VWAP at entry (quintiles):
+            dist   gross     bars
+dq                               
+closest  +0.4007 +0.0001 +12.2891
+2        +0.9360 +0.0001 +17.9739
+3        +1.4502 +0.0002 +22.1643
+4        +2.0953 +0.0002 +25.2530
+furthest +3.2693 +0.0004 +25.8477
+Short rule (A2)          n=  24734 gross=+0.0101% dist from VWAP at signal=0.59 ATR (median) bars=14.8 exit on VWAP close=78.6% out within 3 bars=24.1%
+Short random in trend    n= 496713 gross=+0.0185% dist from VWAP at signal=1.55 ATR (median) bars=21.6 exit on VWAP close=57.5% out within 3 bars=9.0%
+   random entries by distance from VWAP at entry (quintiles):
+            dist   gross     bars
+dq                               
+closest  +0.4318 +0.0001 +13.2170
+2        +0.9993 +0.0002 +19.4397
+3        +1.5483 +0.0002 +23.2309
+4        +2.2343 +0.0002 +26.1203
+furthest +3.4924 +0.0001 +26.1746
+
+=== P4. Break-even round-trip cost = gross return per trade (pre-registered arms, exit X1)
+Long A0 X1       break-even cost +0.0083% per round trip (sell-side STT alone is 0.025%)
+Long A1 X1       break-even cost +0.0069% per round trip (sell-side STT alone is 0.025%)
+Long A2 X1       break-even cost +0.0075% per round trip (sell-side STT alone is 0.025%)
+Long A2c X1      break-even cost +0.0066% per round trip (sell-side STT alone is 0.025%)
+Long B1 X1       break-even cost +0.0208% per round trip (sell-side STT alone is 0.025%)
+Short A0 X1      break-even cost +0.0096% per round trip (sell-side STT alone is 0.025%)
+Short A1 X1      break-even cost +0.0091% per round trip (sell-side STT alone is 0.025%)
+Short A2 X1      break-even cost +0.0101% per round trip (sell-side STT alone is 0.025%)
+Short A2c X1     break-even cost +0.0048% per round trip (sell-side STT alone is 0.025%)
+Short B1 X1      break-even cost +0.0228% per round trip (sell-side STT alone is 0.025%)
+Long A2 X2       break-even cost -0.0051% per round trip (sell-side STT alone is 0.025%)
+Short A2 X2      break-even cost +0.0018% per round trip (sell-side STT alone is 0.025%)
+
+=== P5. Strict trend days only (>= 90% of closes so far beyond VWAP, VWAP moving the trade's way over 60 min)
+strict Long A1 X1            N=  6818 win=0.207 gross=+0.0140% net=-0.0860% CI=(-0.0999%,-0.0715%) yrs+=0/5 bars=15.5
+strict Long A2 X1            N=  3061 win=0.202 gross=+0.0141% net=-0.0859% CI=(-0.1033%,-0.0675%) yrs+=0/5 bars=15.7
+strict Long A2c X1           N=  4710 win=0.213 gross=+0.0147% net=-0.0853% CI=(-0.1019%,-0.0672%) yrs+=0/5 bars=15.2
+strict Long information test: 15,557 events, 41.2% at HVN; HVN - non-HVN -0.0011% CI (-0.0201%, +0.0187%)
+strict Short A1 X1           N=  8186 win=0.213 gross=+0.0149% net=-0.0851% CI=(-0.0988%,-0.0712%) yrs+=0/5 bars=15.8
+strict Short A2 X1           N=  3898 win=0.199 gross=+0.0062% net=-0.0938% CI=(-0.1087%,-0.0783%) yrs+=0/5 bars=15.9
+strict Short A2c X1          N=  5372 win=0.218 gross=+0.0160% net=-0.0840% CI=(-0.1000%,-0.0676%) yrs+=0/5 bars=15.5
+strict Short information test: 17,739 events, 43.5% at HVN; HVN - non-HVN -0.0027% CI (-0.0229%, +0.0172%)
+
+POSTHOC VP DONE
