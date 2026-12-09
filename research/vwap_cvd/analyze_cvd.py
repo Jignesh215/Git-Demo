@@ -80,11 +80,13 @@ fig.tight_layout(); fig.savefig(RES / "ablation_cvd.png", facecolor="white"); pl
 # 2. information test
 fig, axes = plt.subplots(1, 2, figsize=(12.5, 4.5), dpi=200, sharey=True)
 for ax, side in zip(axes, ["Long", "Short"]):
+    ends = {pr: Q[(Q.period == "all") & (Q.side == side) & (Q.proxy == pr)].sort_values("quintile").fwd_close.iloc[-1] for pr in ("bvc", "clv")}
     for proxy, col, lab in [("bvc", C1, "BVC delta"), ("clv", C3, "close-location delta")]:
         x = Q[(Q.period == "all") & (Q.side == side) & (Q.proxy == proxy)].sort_values("quintile")
         ax.errorbar(x.quintile + (-0.06 if proxy == "bvc" else 0.06), x.fwd_close * 1e4, yerr=1.96 * x.se_close * 1e4, fmt="o-",
                     color=col, ms=6, lw=2, capsize=0, mec="white", mew=1.2)
-        ax.annotate(lab, (5.15, x.fwd_close.iloc[-1] * 1e4), fontsize=8.5, color=col, va="center")
+        ax.annotate(lab, (5.1, x.fwd_close.iloc[-1] * 1e4), xytext=(4, 8 if ends[proxy] >= max(ends.values()) else -8), textcoords="offset points",
+                    fontsize=8.5, color=col, va="center")
     ax.axhline(0, color=AXIS, lw=0.8)
     ax.axhline(10, color=C2, lw=1.2, ls=(0, (4, 3)))
     ax.annotate("0.10% round-trip cost to beat", (0.85, 10), xytext=(0, 4), textcoords="offset points", fontsize=8, color=C2)
