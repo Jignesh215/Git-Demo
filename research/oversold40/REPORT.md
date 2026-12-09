@@ -180,7 +180,8 @@ registered; see the note in `DESIGN.md` section 11.
 - **Timing is not yet known.** A session's official candle was missing at 16:49 and 17:12 IST the same day, and
   present by the next afternoon. If it regularly arrives after 09:00 the next day, a real trader could not act at that
   open. The paper ledger would be unaffected, because its decisions are mechanical, but live use would need another
-  close source. `runs.csv` will record when data actually arrives.
+  close source. Each run that processes a session is logged in `runs.csv` with its time and a late flag, so the
+  paper record will show whether the data was ready before 09:00. A run that finds no new candle writes nothing.
 - **Stored history matches live data.** The live data equal the stored research data exactly over three years (V8).
 
 ## 7. Assumptions and limits

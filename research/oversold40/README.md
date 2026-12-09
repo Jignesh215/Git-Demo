@@ -139,7 +139,7 @@ This needs only the stored data. Adding `--live` also compares live data with th
 | `events_<track>.csv` | Skipped signals and corporate-action exits. |
 | `inputs/<date>.csv` | Each stock's decision inputs at that close. |
 | `orders/after_<date>.md` and `.csv` | The order sheet. |
-| `runs.csv` | One row per run, with its data checks. |
+| `runs.csv` | One row per run that processed a session or failed its data check. A run that finds no new candle writes nothing. |
 | `revisions.csv` | Changes the vendor made to already-processed data. |
 
 The tracks are `main` (Oversold-40F, with the market filter) and `shadow` (Oversold-40, without it).
