@@ -22,7 +22,14 @@ export UPSTOX_ACCESS_TOKEN='your token'
 All commands below run from the repository root.
 
 ## Every trading day
-Run the cycle once, ideally before 09:00 IST:
+First get the latest ledger, in case the cycle was run from another machine or session. A run on a copy without the
+latest ledger would start a second, conflicting one:
+
+```bash
+git pull
+```
+
+Then run the cycle once, ideally before 09:00 IST:
 
 ```bash
 python research/oversold40/run_daily.py
