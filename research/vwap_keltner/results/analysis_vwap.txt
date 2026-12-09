@@ -1,0 +1,162 @@
+                          cell     N  TradesPerStockDay  WinRate  AvgWin  AvgLoss   Gross  Expectancy   CI_lo   CI_hi     PF  Pctile_vs_null  Null_mean  YearsPositive    CAGR   Sharpe   MaxDD  AvgBars   Worst
+        AlwaysLong 09:30-15:15 47677                NaN   0.4476  0.0086  -0.0089 -0.0001     -0.0011 -0.0014 -0.0008 0.7842             NaN        NaN            NaN -0.2382  -2.6679 -0.7328  57.0000 -0.1934
+        AlwaysLong 09:30-15:15 47677                NaN   0.4070  0.0084  -0.0092 -0.0001     -0.0021 -0.0024 -0.0018 0.6244             NaN        NaN            NaN -0.4080  -5.1845 -0.9166  57.0000 -0.1944
+                 Long A0_touch 22038             0.4618   0.3788  0.0059  -0.0053 -0.0000     -0.0010 -0.0012 -0.0008 0.6857          0.0000    -0.0008         0.0000 -0.1132  -4.6155 -0.4336  34.1328 -0.0484
+         Long A0_touch @stress 22038             0.4618   0.3247  0.0058  -0.0058 -0.0000     -0.0020 -0.0022 -0.0018 0.4827             NaN        NaN         0.0000 -0.2107  -9.0255 -0.6736  34.1328 -0.0494
+                Long A1_lowvol 14016             0.2937   0.3838  0.0056  -0.0050  0.0001     -0.0009 -0.0011 -0.0007 0.6983          0.0040    -0.0008         0.0000 -0.0666  -3.9887 -0.2782  34.1291 -0.0422
+        Long A1_lowvol @stress 14016             0.2937   0.3226  0.0056  -0.0055  0.0001     -0.0019 -0.0021 -0.0017 0.4823             NaN        NaN         0.0000 -0.1332  -8.1959 -0.4915  34.1291 -0.0432
+              Long A2_reversal  9342             0.1958   0.3854  0.0058  -0.0052  0.0000     -0.0010 -0.0012 -0.0007 0.7008          0.0030    -0.0008         0.0000 -0.0464  -3.5842 -0.2013  36.0437 -0.0431
+      Long A2_reversal @stress  9342             0.1958   0.3289  0.0058  -0.0057  0.0000     -0.0020 -0.0022 -0.0017 0.4914             NaN        NaN         0.0000 -0.0923  -7.2594 -0.3677  36.0437 -0.0441
+                  Long A3_full  6854             0.1436   0.3865  0.0059  -0.0052  0.0001     -0.0009 -0.0012 -0.0007 0.7098          0.0390    -0.0008         0.0000 -0.0332  -3.1747 -0.1480  35.7759 -0.0431
+          Long A3_full @stress  6854             0.1436   0.3303  0.0058  -0.0058  0.0001     -0.0019 -0.0022 -0.0017 0.4985             NaN        NaN         0.0000 -0.0676  -6.5435 -0.2820  35.7759 -0.0441
+                Short A0_touch 23152             0.4852   0.3909  0.0059  -0.0053  0.0001     -0.0009 -0.0011 -0.0008 0.7124          0.0010    -0.0008         0.0000 -0.1080  -4.2537 -0.4202  35.1047 -0.0407
+        Short A0_touch @stress 23152             0.4852   0.3382  0.0058  -0.0059  0.0001     -0.0019 -0.0021 -0.0018 0.5017             NaN        NaN         0.0000 -0.2108  -8.7460 -0.6746  35.1047 -0.0417
+               Short A1_lowvol 14398             0.3017   0.3903  0.0055  -0.0051  0.0001     -0.0009 -0.0011 -0.0007 0.6960          0.0130    -0.0008         0.0000 -0.0693  -4.3108 -0.2908  35.3744 -0.0407
+       Short A1_lowvol @stress 14398             0.3017   0.3328  0.0054  -0.0056  0.0001     -0.0019 -0.0021 -0.0017 0.4806             NaN        NaN         0.0000 -0.1375  -8.7052 -0.5046  35.3744 -0.0417
+             Short A2_reversal  9954             0.2086   0.3971  0.0058  -0.0054  0.0000     -0.0010 -0.0012 -0.0007 0.7065          0.0190    -0.0008         0.0000 -0.0490  -3.6958 -0.2133  38.0011 -0.0394
+     Short A2_reversal @stress  9954             0.2086   0.3395  0.0057  -0.0059  0.0000     -0.0020 -0.0022 -0.0017 0.4968             NaN        NaN         0.0000 -0.0977  -7.4813 -0.3861  38.0011 -0.0404
+                 Short A3_full  7194             0.1508   0.3995  0.0059  -0.0053  0.0001     -0.0009 -0.0011 -0.0006 0.7292          0.3400    -0.0008         0.0000 -0.0326  -3.0795 -0.1462  38.0398 -0.0248
+         Short A3_full @stress  7194             0.1508   0.3438  0.0057  -0.0059  0.0001     -0.0019 -0.0021 -0.0016 0.5132             NaN        NaN         0.0000 -0.0686  -6.5530 -0.2860  38.0398 -0.0258
+            Long A3_full +Stop  7491             0.1570   0.2599  0.0065  -0.0036  0.0000     -0.0010 -0.0012 -0.0008 0.6297             NaN        NaN         0.0000 -0.0386  -4.8543 -0.1697  21.2357 -0.0195
+    Long A3_full +Stop @stress  7491             0.1570   0.2293  0.0063  -0.0045  0.0000     -0.0020 -0.0022 -0.0018 0.4201             NaN        NaN         0.0000 -0.0759  -9.4754 -0.3115  21.2357 -0.0205
+        Long A2_reversal +Stop 11101             0.2326   0.2313  0.0065  -0.0033 -0.0000     -0.0010 -0.0012 -0.0009 0.5947             NaN        NaN         0.0000 -0.0582  -6.0416 -0.2468  18.8180 -0.0195
+Long A2_reversal +Stop @stress 11101             0.2326   0.2037  0.0063  -0.0041 -0.0000     -0.0020 -0.0022 -0.0019 0.3879             NaN        NaN         0.0000 -0.1118 -11.4080 -0.4293  18.8180 -0.0205
+           Short A3_full +Stop  7819             0.1639   0.2761  0.0063  -0.0037  0.0001     -0.0009 -0.0011 -0.0007 0.6565             NaN        NaN         0.0000 -0.0370  -4.5360 -0.1639  23.5438 -0.0160
+   Short A3_full +Stop @stress  7819             0.1639   0.2425  0.0061  -0.0045  0.0001     -0.0019 -0.0021 -0.0017 0.4371             NaN        NaN         0.0000 -0.0760  -9.2043 -0.3120  23.5438 -0.0170
+
+=== Pre-registered pass criteria: Long A3_full, line exit ===
+C1 CI>0: (-0.120%, -0.067%) -> False
+C2 percentile vs null: 0.039 (null mean -0.080%) -> False
+C3 stress expectancy -0.193% -> False
+C4 positive years 0/5 -> False
+VERDICT: FAIL
+per-year expectancy:
+            count     mean
+entry_date                
+2022         1163 -0.0438%
+2023         1332 -0.0886%
+2024         1497 -0.0790%
+2025         1549 -0.1046%
+2026         1313 -0.1443%
+
+=== Ablation ladder (base cost, line exit) ===
+ side        step     N    Win   Gross     Net   CI_lo   CI_hi  NullNet    Pct   AvgMin
+ Long    A0_touch 22038 0.3788 -0.0000 -0.0010 -0.0012 -0.0008  -0.0008 0.0000 170.6639
+ Long   A1_lowvol 14016 0.3838  0.0001 -0.0009 -0.0011 -0.0007  -0.0008 0.0040 170.6453
+ Long A2_reversal  9342 0.3854  0.0000 -0.0010 -0.0012 -0.0007  -0.0008 0.0030 180.2184
+ Long     A3_full  6854 0.3865  0.0001 -0.0009 -0.0012 -0.0007  -0.0008 0.0390 178.8795
+Short    A0_touch 23152 0.3909  0.0001 -0.0009 -0.0011 -0.0008  -0.0008 0.0010 175.5235
+Short   A1_lowvol 14398 0.3903  0.0001 -0.0009 -0.0011 -0.0007  -0.0008 0.0130 176.8718
+Short A2_reversal  9954 0.3971  0.0000 -0.0010 -0.0012 -0.0007  -0.0008 0.0190 190.0055
+Short     A3_full  7194 0.3995  0.0001 -0.0009 -0.0011 -0.0006  -0.0008 0.3400 190.1988
+
+=== Per-stock test vs each stock's own random-entry null (base cost) ===
+Long A0_touch: stocks beating own null median 8/40 (sign test p=0.000); stocks with positive net expectancy 0/40; best POWERGRID -0.035%, worst TATASTEEL -0.174%
+Long A3_full: stocks beating own null median 14/40 (sign test p=0.081); stocks with positive net expectancy 1/40; best BRITANNIA 0.056%, worst ITC -0.172%
+Short A0_touch: stocks beating own null median 10/40 (sign test p=0.002); stocks with positive net expectancy 2/40; best COALINDIA 0.003%, worst BHARTIARTL -0.159%
+Short A3_full: stocks beating own null median 16/40 (sign test p=0.268); stocks with positive net expectancy 5/40; best ADANIPORTS 0.070%, worst ICICIBANK -0.197%
+
+=== Primary: exit mix, entry time, holding time, cost burden ===
+
+Long A3_full exit mix:
+                  count     net   gross  share
+exit_type                                     
+15:15 square-off   4647  0.0019  0.0029 0.6780
+close below line   2207 -0.0068 -0.0058 0.3220
+by entry time:
+             count   gross     net   t_net
+bucket                                    
+09:30-10:30   1651 -0.0002 -0.0012 -5.3684
+10:30-12:00   2207  0.0001 -0.0009 -5.3276
+12:00-13:30   1857  0.0001 -0.0009 -6.0048
+13:30-14:45   1139  0.0002 -0.0008 -5.9267
+gross 0.007%; median hold 175 min, mean 179 min; cost as share of avg |gross move| 19%; win rate 38.6%; avg win 0.590% avg loss -0.523%; worst -4.314%; 5% CVaR -1.314%
+
+Long A3_full +Stop exit mix:
+                     count     net   gross  share
+exit_type                                        
+15:15 square-off      2417  0.0048  0.0058 0.3227
+close below line       371 -0.0025 -0.0015 0.0495
+stop (pullback low)   4703 -0.0038 -0.0028 0.6278
+by entry time:
+             count   gross     net   t_net
+bucket                                    
+09:30-10:30   1672 -0.0002 -0.0012 -6.1827
+10:30-12:00   2349  0.0001 -0.0009 -7.5222
+12:00-13:30   2094  0.0000 -0.0010 -9.0447
+13:30-14:45   1376  0.0000 -0.0010 -9.7673
+gross 0.001%; median hold 65 min, mean 106 min; cost as share of avg |gross move| 25%; win rate 26.0%; avg win 0.650% avg loss -0.362%; worst -1.950%; 5% CVaR -0.818%
+
+Short A3_full exit mix:
+                  count     net   gross  share
+exit_type                                     
+15:15 square-off   4789  0.0021  0.0031 0.6657
+close below line   2405 -0.0068 -0.0058 0.3343
+by entry time:
+             count   gross     net   t_net
+bucket                                    
+09:30-10:30   2269  0.0002 -0.0008 -4.3088
+10:30-12:00   2299  0.0001 -0.0009 -6.3990
+12:00-13:30   1601  0.0003 -0.0007 -4.5651
+13:30-14:45   1025 -0.0001 -0.0011 -8.3242
+gross 0.013%; median hold 185 min, mean 190 min; cost as share of avg |gross move| 18%; win rate 39.9%; avg win 0.586% avg loss -0.535%; worst -2.483%; 5% CVaR -1.337%
+
+=== Calendar-year sleeve return (equal capital per stock, compounded) ===
+      Long full rule  Long full +stop  Short full rule  Always long 09:30-15:15
+2022           -1.3%            -2.3%            -2.5%                   -24.2%
+2023           -2.9%            -3.5%            -3.7%                   -18.7%
+2024           -2.9%            -3.3%            -2.5%                   -27.2%
+2025           -4.0%            -4.5%            -4.5%                   -17.1%
+2026           -4.6%            -4.7%            -2.2%                   -25.8%
+
+=== EXPLORATORY: gross expectancy by conditions at the signal bar (in-sample slicing, not a rule) ===
+Long by EMA20 minus VWAP, in ATRs (trend strength):
+           count    mean       t        edges
+trend_atr                                    
+Q1 low      1371 -0.0002 -0.8375  -1.85..0.09
+Q2          1371 -0.0000 -0.0436   0.09..0.19
+Q3          1370 -0.0001 -0.7926   0.19..0.29
+Q4          1371  0.0006  3.2003   0.29..0.47
+Q5 high     1371  0.0001  0.3212   0.47..1.86
+Short by EMA20 minus VWAP, in ATRs (trend strength):
+           count    mean       t        edges
+trend_atr                                    
+Q1 low      1439  0.0004  1.6245  -1.73..0.09
+Q2          1439 -0.0003 -1.6836   0.09..0.19
+Q3          1438  0.0003  1.6140   0.19..0.31
+Q4          1439 -0.0001 -0.3675   0.31..0.47
+Q5 high     1439  0.0004  2.0325   0.47..2.05
+Long by relative volume of the reversal candle:
+          count    mean       t        edges
+rvol_rev                                    
+Q1 low     1371  0.0001  0.6008   0.08..0.69
+Q2         1371  0.0002  0.9713   0.69..0.95
+Q3         1370  0.0001  0.7022   0.95..1.23
+Q4         1371 -0.0000 -0.0781   1.23..1.77
+Q5 high    1371 -0.0001 -0.3511  1.77..65.81
+Short by relative volume of the reversal candle:
+          count    mean       t        edges
+rvol_rev                                    
+Q1 low     1439 -0.0000 -0.2495   0.08..0.67
+Q2         1439  0.0002  1.0795   0.67..0.92
+Q3         1438  0.0003  1.2946   0.92..1.17
+Q4         1439  0.0001  0.6377   1.17..1.65
+Q5 high    1439  0.0001  0.5506  1.65..46.20
+Long by entry distance above the exit line, in ATRs:
+          count    mean       t       edges
+dist_atr                                   
+Q1 low     1371  0.0002  0.8384  0.66..2.21
+Q2         1371  0.0002  1.1061  2.21..2.53
+Q3         1370 -0.0002 -0.9861  2.53..2.80
+Q4         1371  0.0003  1.6410  2.80..3.15
+Q5 high    1371 -0.0002 -0.7660  3.15..5.93
+Short by entry distance above the exit line, in ATRs:
+          count    mean       t       edges
+dist_atr                                   
+Q1 low     1439  0.0005  2.3645  0.60..2.20
+Q2         1439  0.0000  0.1050  2.20..2.53
+Q3         1438  0.0001  0.4355  2.53..2.82
+Q4         1439 -0.0002 -0.8463  2.82..3.16
+Q5 high    1439  0.0003  1.2431  3.16..5.59
+
+charts written

@@ -163,4 +163,7 @@ cython_debug/
 research/data_cache/
 secrets/
 *.env
-research/ema_pullback/panel/
+research/ema_pullback/panel
+# Research: regenerable bulk outputs (trade logs, null arrays, daily returns) - rebuilt by the study scripts
+research/vwap_keltner/results/*.pkl
+research/vwap_keltner/results/*.parquet
