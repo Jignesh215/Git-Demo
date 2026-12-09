@@ -8,11 +8,16 @@ liquidity regimes and liquidity-aware risk. Adapted for NSE (India) and US equit
   India notes, validation protocol, limitations).
 * **[reports/demo_results.md](reports/demo_results.md)**: output of the end-to-end demo on
   synthetic data with a known answer.
+* **[reports/nse_proxy_results.md](reports/nse_proxy_results.md)**: 12-month walk-forward on
+  real NIFTY 50 data (Dec 2025 to Nov 2026) using 1-minute candles from Upstox's public API.
+  It is a *proxy*: order flow and spreads are estimated from bars, because tick-by-tick data
+  was not available (`microalpha/bars.py`, `run_nse_proxy.py`).
 
 ```bash
 pip install -r requirements.txt
-python -m pytest -q          # 35 tests, ~15 s
+python -m pytest -q          # 39 tests, ~15 s
 python run_demo.py           # ~45 s, rewrites reports/demo_results.md
+python run_nse_proxy.py      # downloads ~92k bars x 50 stocks (cached in data/), 20-30 min
 ```
 
 Minimal use on your own data (exchange local time):

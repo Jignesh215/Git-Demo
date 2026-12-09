@@ -13,6 +13,7 @@ For every symbol and test day d:
 """
 from __future__ import annotations
 
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 
 import numpy as np
@@ -31,6 +32,7 @@ class BacktestResult:
     deciles: pd.DataFrame
     fits: dict
     summary: dict
+    pairs: pd.DataFrame | None = None   # per-event forecast vs realized (keep_pairs=True)
 
 
 def _hms(s: str) -> float:
@@ -116,55 +118,73 @@ def _run_day(test: pd.DataFrame, fit: VARFit, model: HasbrouckVAR, cfg: Strategy
     return fc, realized, hurdle, trades
 
 
+def _walk_symbol(sym, evs: pd.DataFrame, cfg: StrategyConfig, cost: CostModel, mult_by_day: dict):
+    model = HasbrouckVAR(cfg.var)
+    trades_out, ic_rows, fits, pairs, test_days = [], [], {}, [], set()
+    sdays = sorted(evs["day"].unique())
+    prev_ic = np.nan
+    for k in range(cfg.signal.train_days, len(sdays)):
+        day = sdays[k]
+        train = evs[evs["day"].isin(sdays[k - cfg.signal.train_days:k])]
+        if len(train) < cfg.signal.min_train_events:
+            continue
+        fit = model.fit(train)
+        fits[(sym, day)] = fit
+        test = evs[evs["day"] == day]
+        mult = float(mult_by_day.get(day, 1.0))
+        # STRATEGY.md 5.4: model acceptance + yesterday's out-of-sample IC > 0
+        accept = fit.acceptance()
+        tradeable = accept["passed"] and not (np.isfinite(prev_ic) and prev_ic <= 0)
+        if not tradeable:
+            mult = 0.0
+        med_spread = float(np.median(1e4 * (train["ask"] - train["bid"]) / train["mid"]))
+        med_value = float(np.median(train["value"]))
+        fc, realized, hurdle, trades = _run_day(test, fit, model, cfg, cost, mult,
+                                                med_spread, med_value)
+        test_days.add(day)
+        okm = np.isfinite(fc) & np.isfinite(realized)
+        ic = float(np.corrcoef(fc[okm], realized[okm])[0, 1]) if okm.sum() > 50 else np.nan
+        prev_ic = ic
+        ic_rows.append({
+            "symbol": sym, "day": day, "ic": ic, "n_events": int(okm.sum()),
+            "model_accepted": bool(accept["passed"]), "tradeable": bool(tradeable),
+            "pct_events_above_hurdle": float(np.mean(np.abs(fc[okm]) > hurdle[okm])),
+            "mean_abs_forecast_bps": float(np.mean(np.abs(fc[okm]))),
+            "multiplier": mult, "n_trades": len(trades),
+        })
+        tod = (test["ts"] - test["ts"].dt.normalize()).dt.total_seconds().to_numpy() / 60.0
+        pairs.append(pd.DataFrame({"symbol": sym, "day": day, "minute": tod[okm],
+                                   "forecast": fc[okm], "realized": realized[okm]}))
+        for tr in trades:
+            tr.update(symbol=sym, day=day)
+        trades_out.extend(trades)
+    return trades_out, ic_rows, fits, pairs, test_days
+
+
 def walk_forward(events: pd.DataFrame, cfg: StrategyConfig | None = None,
-                 cost: CostModel | None = None, regime: pd.DataFrame | None = None
+                 cost: CostModel | None = None, regime: pd.DataFrame | None = None,
+                 n_jobs: int = 1, keep_fits: bool = True, keep_pairs: bool = False
                  ) -> BacktestResult:
     from .config import FRICTIONLESS
 
     cfg = cfg or StrategyConfig()
     cost = cost or FRICTIONLESS
     ev = events.sort_values(["symbol", "day", "ts"], kind="stable").reset_index(drop=True)
-    model = HasbrouckVAR(cfg.var)
-    all_trades, ic_rows, fits, pairs = [], [], {}, []
-    test_days = set()
-    for sym, evs in ev.groupby("symbol", sort=True):
-        sdays = sorted(evs["day"].unique())
-        prev_ic = np.nan
-        for k in range(cfg.signal.train_days, len(sdays)):
-            day = sdays[k]
-            train = evs[evs["day"].isin(sdays[k - cfg.signal.train_days:k])]
-            if len(train) < cfg.signal.min_train_events:
-                continue
-            fit = model.fit(train)
-            fits[(sym, day)] = fit
-            test = evs[evs["day"] == day]
-            mult = 1.0
-            if regime is not None and day in regime.index:
-                mult = float(regime.loc[day, "multiplier"])
-            # STRATEGY.md 5.4: model acceptance + yesterday's out-of-sample IC > 0
-            accept = fit.acceptance()
-            tradeable = accept["passed"] and not (np.isfinite(prev_ic) and prev_ic <= 0)
-            if not tradeable:
-                mult = 0.0
-            med_spread = float(np.median(1e4 * (train["ask"] - train["bid"]) / train["mid"]))
-            med_value = float(np.median(train["value"]))
-            fc, realized, hurdle, trades = _run_day(test, fit, model, cfg, cost, mult,
-                                                    med_spread, med_value)
-            test_days.add(day)
-            okm = np.isfinite(fc) & np.isfinite(realized)
-            ic = float(np.corrcoef(fc[okm], realized[okm])[0, 1]) if okm.sum() > 50 else np.nan
-            prev_ic = ic
-            ic_rows.append({
-                "symbol": sym, "day": day, "ic": ic, "n_events": int(okm.sum()),
-                "model_accepted": bool(accept["passed"]), "tradeable": bool(tradeable),
-                "pct_events_above_hurdle": float(np.mean(np.abs(fc[okm]) > hurdle[okm])),
-                "mean_abs_forecast_bps": float(np.mean(np.abs(fc[okm]))),
-                "multiplier": mult, "n_trades": len(trades),
-            })
-            pairs.append(pd.DataFrame({"forecast": fc[okm], "realized": realized[okm]}))
-            for tr in trades:
-                tr.update(symbol=sym, day=day)
-            all_trades.extend(trades)
+    mult_by_day = {} if regime is None else regime["multiplier"].to_dict()
+    jobs = [(sym, evs, cfg, cost, mult_by_day) for sym, evs in ev.groupby("symbol", sort=True)]
+    if n_jobs > 1 and len(jobs) > 1:
+        with ProcessPoolExecutor(max_workers=n_jobs) as pool:
+            outs = list(pool.map(_walk_symbol, *zip(*jobs)))
+    else:
+        outs = [_walk_symbol(*j) for j in jobs]
+    all_trades, ic_rows, fits, pairs, test_days = [], [], {}, [], set()
+    for tr, ic, ft, pr, td in outs:
+        all_trades.extend(tr)
+        ic_rows.extend(ic)
+        if keep_fits:
+            fits.update(ft)
+        pairs.extend(pr)
+        test_days |= td
 
     trades_df = pd.DataFrame(all_trades)
     ic_df = pd.DataFrame(ic_rows)
@@ -198,7 +218,12 @@ def walk_forward(events: pd.DataFrame, cfg: StrategyConfig | None = None,
     summary["mean_daily_ic"] = float(ic_df["ic"].mean()) if len(ic_df) else np.nan
     summary["pct_symbol_days_tradeable"] = float(ic_df["tradeable"].mean()) if len(ic_df) else np.nan
     if len(ic_df) > 1:
-        summary["ic_t_stat"] = float(ic_df["ic"].mean() / (ic_df["ic"].std(ddof=1) / np.sqrt(len(ic_df))))
+        # t-stat on the time series of daily mean IC (symbols on the same day are
+        # correlated, so pooling symbol-days would overstate significance)
+        daily_ic = ic_df.groupby("day")["ic"].mean().dropna()
+        if len(daily_ic) > 1 and daily_ic.std(ddof=1) > 0:
+            summary["ic_t_stat"] = float(daily_ic.mean() / (daily_ic.std(ddof=1) / np.sqrt(len(daily_ic))))
         summary["pct_events_tradeable"] = float(ic_df["pct_events_above_hurdle"].mean())
     summary.update(performance_summary(daily["pnl"], cfg.risk.capital, cfg.risk.es_level))
-    return BacktestResult(trades_df, daily, ic_df, deciles, fits, summary)
+    return BacktestResult(trades_df, daily, ic_df, deciles, fits, summary,
+                          pf.drop(columns="decile", errors="ignore") if keep_pairs else None)
