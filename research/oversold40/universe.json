@@ -1,0 +1,1356 @@
+{
+ "note": "Frozen universe of Oversold-40F (DESIGN.md section 2): the 40 large caps of the earlier studies, then the 178 other current NSE F&O stocks, in the order used by the research engine. 'breaks' are unadjusted corporate actions and price artefacts: the series is split at each date (first session of the new segment). Add a confirmed demerger here before its ex-date (README, weekly check).",
+ "index": {
+  "sym": "NIFTY",
+  "name": "Nifty 50",
+  "key": "NSE_INDEX|Nifty 50"
+ },
+ "stocks": [
+  {
+   "sym": "RELIANCE",
+   "name": "RELIANCE",
+   "key": "NSE_EQ|INE002A01018",
+   "set": "large40"
+  },
+  {
+   "sym": "HDFCBANK",
+   "name": "HDFCBANK",
+   "key": "NSE_EQ|INE040A01034",
+   "set": "large40"
+  },
+  {
+   "sym": "ICICIBANK",
+   "name": "ICICIBANK",
+   "key": "NSE_EQ|INE090A01021",
+   "set": "large40"
+  },
+  {
+   "sym": "INFY",
+   "name": "INFY",
+   "key": "NSE_EQ|INE009A01021",
+   "set": "large40"
+  },
+  {
+   "sym": "TCS",
+   "name": "TCS",
+   "key": "NSE_EQ|INE467B01029",
+   "set": "large40"
+  },
+  {
+   "sym": "ITC",
+   "name": "ITC",
+   "key": "NSE_EQ|INE154A01025",
+   "set": "large40"
+  },
+  {
+   "sym": "LT",
+   "name": "LT",
+   "key": "NSE_EQ|INE018A01030",
+   "set": "large40"
+  },
+  {
+   "sym": "SBIN",
+   "name": "SBIN",
+   "key": "NSE_EQ|INE062A01020",
+   "set": "large40"
+  },
+  {
+   "sym": "AXISBANK",
+   "name": "AXISBANK",
+   "key": "NSE_EQ|INE238A01034",
+   "set": "large40"
+  },
+  {
+   "sym": "KOTAKBANK",
+   "name": "KOTAKBANK",
+   "key": "NSE_EQ|INE237A01036",
+   "set": "large40"
+  },
+  {
+   "sym": "BHARTIARTL",
+   "name": "BHARTIARTL",
+   "key": "NSE_EQ|INE397D01024",
+   "set": "large40"
+  },
+  {
+   "sym": "HINDUNILVR",
+   "name": "HINDUNILVR",
+   "key": "NSE_EQ|INE030A01027",
+   "set": "large40"
+  },
+  {
+   "sym": "BAJFINANCE",
+   "name": "BAJFINANCE",
+   "key": "NSE_EQ|INE296A01032",
+   "set": "large40"
+  },
+  {
+   "sym": "MARUTI",
+   "name": "MARUTI",
+   "key": "NSE_EQ|INE585B01010",
+   "set": "large40"
+  },
+  {
+   "sym": "SUNPHARMA",
+   "name": "SUNPHARMA",
+   "key": "NSE_EQ|INE044A01036",
+   "set": "large40"
+  },
+  {
+   "sym": "TITAN",
+   "name": "TITAN",
+   "key": "NSE_EQ|INE280A01028",
+   "set": "large40"
+  },
+  {
+   "sym": "ASIANPAINT",
+   "name": "ASIANPAINT",
+   "key": "NSE_EQ|INE021A01026",
+   "set": "large40"
+  },
+  {
+   "sym": "ULTRACEMCO",
+   "name": "ULTRACEMCO",
+   "key": "NSE_EQ|INE481G01011",
+   "set": "large40"
+  },
+  {
+   "sym": "NTPC",
+   "name": "NTPC",
+   "key": "NSE_EQ|INE733E01010",
+   "set": "large40"
+  },
+  {
+   "sym": "POWERGRID",
+   "name": "POWERGRID",
+   "key": "NSE_EQ|INE752E01010",
+   "set": "large40"
+  },
+  {
+   "sym": "M_M",
+   "name": "M&M",
+   "key": "NSE_EQ|INE101A01026",
+   "set": "large40"
+  },
+  {
+   "sym": "TATASTEEL",
+   "name": "TATASTEEL",
+   "key": "NSE_EQ|INE081A01020",
+   "set": "large40"
+  },
+  {
+   "sym": "HCLTECH",
+   "name": "HCLTECH",
+   "key": "NSE_EQ|INE860A01027",
+   "set": "large40"
+  },
+  {
+   "sym": "WIPRO",
+   "name": "WIPRO",
+   "key": "NSE_EQ|INE075A01022",
+   "set": "large40"
+  },
+  {
+   "sym": "NESTLEIND",
+   "name": "NESTLEIND",
+   "key": "NSE_EQ|INE239A01024",
+   "set": "large40"
+  },
+  {
+   "sym": "BAJAJFINSV",
+   "name": "BAJAJFINSV",
+   "key": "NSE_EQ|INE918I01026",
+   "set": "large40"
+  },
+  {
+   "sym": "TECHM",
+   "name": "TECHM",
+   "key": "NSE_EQ|INE669C01036",
+   "set": "large40"
+  },
+  {
+   "sym": "JSWSTEEL",
+   "name": "JSWSTEEL",
+   "key": "NSE_EQ|INE019A01038",
+   "set": "large40"
+  },
+  {
+   "sym": "GRASIM",
+   "name": "GRASIM",
+   "key": "NSE_EQ|INE047A01021",
+   "set": "large40"
+  },
+  {
+   "sym": "CIPLA",
+   "name": "CIPLA",
+   "key": "NSE_EQ|INE059A01026",
+   "set": "large40"
+  },
+  {
+   "sym": "DRREDDY",
+   "name": "DRREDDY",
+   "key": "NSE_EQ|INE089A01031",
+   "set": "large40"
+  },
+  {
+   "sym": "ONGC",
+   "name": "ONGC",
+   "key": "NSE_EQ|INE213A01029",
+   "set": "large40"
+  },
+  {
+   "sym": "COALINDIA",
+   "name": "COALINDIA",
+   "key": "NSE_EQ|INE522F01014",
+   "set": "large40"
+  },
+  {
+   "sym": "HINDALCO",
+   "name": "HINDALCO",
+   "key": "NSE_EQ|INE038A01020",
+   "set": "large40"
+  },
+  {
+   "sym": "ADANIPORTS",
+   "name": "ADANIPORTS",
+   "key": "NSE_EQ|INE742F01042",
+   "set": "large40"
+  },
+  {
+   "sym": "BRITANNIA",
+   "name": "BRITANNIA",
+   "key": "NSE_EQ|INE216A01030",
+   "set": "large40"
+  },
+  {
+   "sym": "EICHERMOT",
+   "name": "EICHERMOT",
+   "key": "NSE_EQ|INE066A01021",
+   "set": "large40"
+  },
+  {
+   "sym": "HEROMOTOCO",
+   "name": "HEROMOTOCO",
+   "key": "NSE_EQ|INE158A01026",
+   "set": "large40"
+  },
+  {
+   "sym": "INDUSINDBK",
+   "name": "INDUSINDBK",
+   "key": "NSE_EQ|INE095A01012",
+   "set": "large40"
+  },
+  {
+   "sym": "TATACONSUM",
+   "name": "TATACONSUM",
+   "key": "NSE_EQ|INE192A01025",
+   "set": "large40"
+  },
+  {
+   "sym": "VEDL",
+   "name": "VEDL",
+   "key": "NSE_EQ|INE205A01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "VMM",
+   "name": "VMM",
+   "key": "NSE_EQ|INE01EA01019",
+   "set": "fno178"
+  },
+  {
+   "sym": "VOLTAS",
+   "name": "VOLTAS",
+   "key": "NSE_EQ|INE226A01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "WAAREEENER",
+   "name": "WAAREEENER",
+   "key": "NSE_EQ|INE377N01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "YESBANK",
+   "name": "YESBANK",
+   "key": "NSE_EQ|INE528G01035",
+   "set": "fno178"
+  },
+  {
+   "sym": "ZYDUSLIFE",
+   "name": "ZYDUSLIFE",
+   "key": "NSE_EQ|INE010B01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "UJJIVANSFB",
+   "name": "UJJIVANSFB",
+   "key": "NSE_EQ|INE551W01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "UNOMINDA",
+   "name": "UNOMINDA",
+   "key": "NSE_EQ|INE405E01023",
+   "set": "fno178"
+  },
+  {
+   "sym": "UPL",
+   "name": "UPL",
+   "key": "NSE_EQ|INE628A01036",
+   "set": "fno178"
+  },
+  {
+   "sym": "VBL",
+   "name": "VBL",
+   "key": "NSE_EQ|INE200M01039",
+   "set": "fno178"
+  },
+  {
+   "sym": "UNIONBANK",
+   "name": "UNIONBANK",
+   "key": "NSE_EQ|INE692A01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "UNITDSPR",
+   "name": "UNITDSPR",
+   "key": "NSE_EQ|INE854D01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "SONACOMS",
+   "name": "SONACOMS",
+   "key": "NSE_EQ|INE073K01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "SRF",
+   "name": "SRF",
+   "key": "NSE_EQ|INE647A01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "SHREECEM",
+   "name": "SHREECEM",
+   "key": "NSE_EQ|INE070A01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "SHRIRAMFIN",
+   "name": "SHRIRAMFIN",
+   "key": "NSE_EQ|INE721A01047",
+   "set": "fno178"
+  },
+  {
+   "sym": "SIEMENS",
+   "name": "SIEMENS",
+   "key": "NSE_EQ|INE003A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "SOLARINDS",
+   "name": "SOLARINDS",
+   "key": "NSE_EQ|INE343H01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "SBICARD",
+   "name": "SBICARD",
+   "key": "NSE_EQ|INE018E01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "SBILIFE",
+   "name": "SBILIFE",
+   "key": "NSE_EQ|INE123W01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "SAIL",
+   "name": "SAIL",
+   "key": "NSE_EQ|INE114A01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "TMPV",
+   "name": "TMPV",
+   "key": "NSE_EQ|INE155A01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "TORNTPHARM",
+   "name": "TORNTPHARM",
+   "key": "NSE_EQ|INE685A01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "TRENT",
+   "name": "TRENT",
+   "key": "NSE_EQ|INE849A01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "TVSMOTOR",
+   "name": "TVSMOTOR",
+   "key": "NSE_EQ|INE494B01023",
+   "set": "fno178"
+  },
+  {
+   "sym": "TIINDIA",
+   "name": "TIINDIA",
+   "key": "NSE_EQ|INE974X01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "TATAELXSI",
+   "name": "TATAELXSI",
+   "key": "NSE_EQ|INE670A01012",
+   "set": "fno178"
+  },
+  {
+   "sym": "TATAPOWER",
+   "name": "TATAPOWER",
+   "key": "NSE_EQ|INE245A01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "SWIGGY",
+   "name": "SWIGGY",
+   "key": "NSE_EQ|INE00H001014",
+   "set": "fno178"
+  },
+  {
+   "sym": "SUPREMEIND",
+   "name": "SUPREMEIND",
+   "key": "NSE_EQ|INE195A01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "SUZLON",
+   "name": "SUZLON",
+   "key": "NSE_EQ|INE040H01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "MAHABANK",
+   "name": "MAHABANK",
+   "key": "NSE_EQ|INE457A01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "MANAPPURAM",
+   "name": "MANAPPURAM",
+   "key": "NSE_EQ|INE522D01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "MAXHEALTH",
+   "name": "MAXHEALTH",
+   "key": "NSE_EQ|INE027H01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "MAZDOCK",
+   "name": "MAZDOCK",
+   "key": "NSE_EQ|INE249Z01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "MCX",
+   "name": "MCX",
+   "key": "NSE_EQ|INE745G01043",
+   "set": "fno178"
+  },
+  {
+   "sym": "MANKIND",
+   "name": "MANKIND",
+   "key": "NSE_EQ|INE634S01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "MARICO",
+   "name": "MARICO",
+   "key": "NSE_EQ|INE196A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "LICI",
+   "name": "LICI",
+   "key": "NSE_EQ|INE0J1Y01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "LTM",
+   "name": "LTM",
+   "key": "NSE_EQ|INE214T01019",
+   "set": "fno178"
+  },
+  {
+   "sym": "LUPIN",
+   "name": "LUPIN",
+   "key": "NSE_EQ|INE326A01037",
+   "set": "fno178"
+  },
+  {
+   "sym": "LODHA",
+   "name": "LODHA",
+   "key": "NSE_EQ|INE670K01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "LTF",
+   "name": "LTF",
+   "key": "NSE_EQ|INE498L01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "NHPC",
+   "name": "NHPC",
+   "key": "NSE_EQ|INE848E01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "NMDC",
+   "name": "NMDC",
+   "key": "NSE_EQ|INE584A01023",
+   "set": "fno178"
+  },
+  {
+   "sym": "OIL",
+   "name": "OIL",
+   "key": "NSE_EQ|INE274J01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "NYKAA",
+   "name": "NYKAA",
+   "key": "NSE_EQ|INE388Y01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "OBEROIRLTY",
+   "name": "OBEROIRLTY",
+   "key": "NSE_EQ|INE093I01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "OFSS",
+   "name": "OFSS",
+   "key": "NSE_EQ|INE881D01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "MFSL",
+   "name": "MFSL",
+   "key": "NSE_EQ|INE180A01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "MOTHERSON",
+   "name": "MOTHERSON",
+   "key": "NSE_EQ|INE775A01035",
+   "set": "fno178"
+  },
+  {
+   "sym": "MOTILALOFS",
+   "name": "MOTILALOFS",
+   "key": "NSE_EQ|INE338I01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "MPHASIS",
+   "name": "MPHASIS",
+   "key": "NSE_EQ|INE356A01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "NAUKRI",
+   "name": "NAUKRI",
+   "key": "NSE_EQ|INE663F01032",
+   "set": "fno178"
+  },
+  {
+   "sym": "NBCC",
+   "name": "NBCC",
+   "key": "NSE_EQ|INE095N01031",
+   "set": "fno178"
+  },
+  {
+   "sym": "MUTHOOTFIN",
+   "name": "MUTHOOTFIN",
+   "key": "NSE_EQ|INE414G01012",
+   "set": "fno178"
+  },
+  {
+   "sym": "NAM_INDIA",
+   "name": "NAM_INDIA",
+   "key": "NSE_EQ|INE298J01013",
+   "set": "fno178"
+  },
+  {
+   "sym": "NATIONALUM",
+   "name": "NATIONALUM",
+   "key": "NSE_EQ|INE139A01034",
+   "set": "fno178"
+  },
+  {
+   "sym": "JUBLFOOD",
+   "name": "JUBLFOOD",
+   "key": "NSE_EQ|INE797F01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "KPITTECH",
+   "name": "KPITTECH",
+   "key": "NSE_EQ|INE04I401011",
+   "set": "fno178"
+  },
+  {
+   "sym": "LAURUSLABS",
+   "name": "LAURUSLABS",
+   "key": "NSE_EQ|INE947Q01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "LICHSGFIN",
+   "name": "LICHSGFIN",
+   "key": "NSE_EQ|INE115A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "KALYANKJIL",
+   "name": "KALYANKJIL",
+   "key": "NSE_EQ|INE303R01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "KAYNES",
+   "name": "KAYNES",
+   "key": "NSE_EQ|INE918Z01012",
+   "set": "fno178"
+  },
+  {
+   "sym": "KEI",
+   "name": "KEI",
+   "key": "NSE_EQ|INE878B01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "KFINTECH",
+   "name": "KFINTECH",
+   "key": "NSE_EQ|INE138Y01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "JSWENERGY",
+   "name": "JSWENERGY",
+   "key": "NSE_EQ|INE121E01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "IRFC",
+   "name": "IRFC",
+   "key": "NSE_EQ|INE053F01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "JINDALSTEL",
+   "name": "JINDALSTEL",
+   "key": "NSE_EQ|INE749A01030",
+   "set": "fno178"
+  },
+  {
+   "sym": "JIOFIN",
+   "name": "JIOFIN",
+   "key": "NSE_EQ|INE758E01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "INDUSTOWER",
+   "name": "INDUSTOWER",
+   "key": "NSE_EQ|INE121J01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "INOXWIND",
+   "name": "INOXWIND",
+   "key": "NSE_EQ|INE066P01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "IOC",
+   "name": "IOC",
+   "key": "NSE_EQ|INE242A01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "PATANJALI",
+   "name": "PATANJALI",
+   "key": "NSE_EQ|INE619A01035",
+   "set": "fno178"
+  },
+  {
+   "sym": "PAYTM",
+   "name": "PAYTM",
+   "key": "NSE_EQ|INE982J01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "PERSISTENT",
+   "name": "PERSISTENT",
+   "key": "NSE_EQ|INE262H01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "PETRONET",
+   "name": "PETRONET",
+   "key": "NSE_EQ|INE347G01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "PAGEIND",
+   "name": "PAGEIND",
+   "key": "NSE_EQ|INE761H01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "RBLBANK",
+   "name": "RBLBANK",
+   "key": "NSE_EQ|INE976G01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "RECLTD",
+   "name": "RECLTD",
+   "key": "NSE_EQ|INE020B01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "RVNL",
+   "name": "RVNL",
+   "key": "NSE_EQ|INE415G01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "POWERINDIA",
+   "name": "POWERINDIA",
+   "key": "NSE_EQ|INE07Y701011",
+   "set": "fno178"
+  },
+  {
+   "sym": "PREMIERENE",
+   "name": "PREMIERENE",
+   "key": "NSE_EQ|INE0BS701011",
+   "set": "fno178"
+  },
+  {
+   "sym": "PRESTIGE",
+   "name": "PRESTIGE",
+   "key": "NSE_EQ|INE811K01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "RADICO",
+   "name": "RADICO",
+   "key": "NSE_EQ|INE944F01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "SAGILITY",
+   "name": "SAGILITY",
+   "key": "NSE_EQ|INE0W2G01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "PIIND",
+   "name": "PIIND",
+   "key": "NSE_EQ|INE603J01030",
+   "set": "fno178"
+  },
+  {
+   "sym": "PNB",
+   "name": "PNB",
+   "key": "NSE_EQ|INE160A01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "PNBHOUSING",
+   "name": "PNBHOUSING",
+   "key": "NSE_EQ|INE572E01012",
+   "set": "fno178"
+  },
+  {
+   "sym": "PFC",
+   "name": "PFC",
+   "key": "NSE_EQ|INE134E01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "PGEL",
+   "name": "PGEL",
+   "key": "NSE_EQ|INE457L01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "PHOENIXLTD",
+   "name": "PHOENIXLTD",
+   "key": "NSE_EQ|INE211B01039",
+   "set": "fno178"
+  },
+  {
+   "sym": "PIDILITIND",
+   "name": "PIDILITIND",
+   "key": "NSE_EQ|INE318A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "POLICYBZR",
+   "name": "POLICYBZR",
+   "key": "NSE_EQ|INE417T01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "POLYCAB",
+   "name": "POLYCAB",
+   "key": "NSE_EQ|INE455K01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "HDFCAMC",
+   "name": "HDFCAMC",
+   "key": "NSE_EQ|INE127D01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "HDFCLIFE",
+   "name": "HDFCLIFE",
+   "key": "NSE_EQ|INE795G01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "HINDPETRO",
+   "name": "HINDPETRO",
+   "key": "NSE_EQ|INE094A01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "HINDZINC",
+   "name": "HINDZINC",
+   "key": "NSE_EQ|INE267A01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "HYUNDAI",
+   "name": "HYUNDAI",
+   "key": "NSE_EQ|INE0V6F01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "ICICILIFE",
+   "name": "ICICILIFE",
+   "key": "NSE_EQ|INE726G01019",
+   "set": "fno178"
+  },
+  {
+   "sym": "ICICIGI",
+   "name": "ICICIGI",
+   "key": "NSE_EQ|INE765G01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "IDFCFIRSTB",
+   "name": "IDFCFIRSTB",
+   "key": "NSE_EQ|INE092T01019",
+   "set": "fno178"
+  },
+  {
+   "sym": "IDEA",
+   "name": "IDEA",
+   "key": "NSE_EQ|INE669E01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "INDHOTEL",
+   "name": "INDHOTEL",
+   "key": "NSE_EQ|INE053A01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "INDIGO",
+   "name": "INDIGO",
+   "key": "NSE_EQ|INE646L01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "INDIANB",
+   "name": "INDIANB",
+   "key": "NSE_EQ|INE562A01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "DMART",
+   "name": "DMART",
+   "key": "NSE_EQ|INE192R01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "ENRIN",
+   "name": "ENRIN",
+   "key": "NSE_EQ|INE1NPP01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "FEDERALBNK",
+   "name": "FEDERALBNK",
+   "key": "NSE_EQ|INE171A01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "ETERNAL",
+   "name": "ETERNAL",
+   "key": "NSE_EQ|INE758T01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "FORTIS",
+   "name": "FORTIS",
+   "key": "NSE_EQ|INE061F01013",
+   "set": "fno178"
+  },
+  {
+   "sym": "FORCEMOT",
+   "name": "FORCEMOT",
+   "key": "NSE_EQ|INE451A01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "GLENMARK",
+   "name": "GLENMARK",
+   "key": "NSE_EQ|INE935A01035",
+   "set": "fno178"
+  },
+  {
+   "sym": "GAIL",
+   "name": "GAIL",
+   "key": "NSE_EQ|INE129A01019",
+   "set": "fno178"
+  },
+  {
+   "sym": "GODREJCP",
+   "name": "GODREJCP",
+   "key": "NSE_EQ|INE102D01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "GMRAIRPORT",
+   "name": "GMRAIRPORT",
+   "key": "NSE_EQ|INE776C01039",
+   "set": "fno178"
+  },
+  {
+   "sym": "GODREJPROP",
+   "name": "GODREJPROP",
+   "key": "NSE_EQ|INE484J01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "GVT_D",
+   "name": "GVT_D",
+   "key": "NSE_EQ|INE200A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "HAVELLS",
+   "name": "HAVELLS",
+   "key": "NSE_EQ|INE176B01034",
+   "set": "fno178"
+  },
+  {
+   "sym": "HAL",
+   "name": "HAL",
+   "key": "NSE_EQ|INE066F01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "DLF",
+   "name": "DLF",
+   "key": "NSE_EQ|INE271C01023",
+   "set": "fno178"
+  },
+  {
+   "sym": "DIXON",
+   "name": "DIXON",
+   "key": "NSE_EQ|INE935N01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "KARURVYSYA",
+   "name": "KARURVYSYA",
+   "key": "NSE_EQ|INE036D01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "BANDHANBNK",
+   "name": "BANDHANBNK",
+   "key": "NSE_EQ|INE545U01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "BANKBARODA",
+   "name": "BANKBARODA",
+   "key": "NSE_EQ|INE028A01039",
+   "set": "fno178"
+  },
+  {
+   "sym": "BANKINDIA",
+   "name": "BANKINDIA",
+   "key": "NSE_EQ|INE084A01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "BAJAJ_AUTO",
+   "name": "BAJAJ_AUTO",
+   "key": "NSE_EQ|INE917I01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "COCHINSHIP",
+   "name": "COCHINSHIP",
+   "key": "NSE_EQ|INE704P01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "COLPAL",
+   "name": "COLPAL",
+   "key": "NSE_EQ|INE259A01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "COFORGE",
+   "name": "COFORGE",
+   "key": "NSE_EQ|INE591G01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "CONCOR",
+   "name": "CONCOR",
+   "key": "NSE_EQ|INE111A01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "COROMANDEL",
+   "name": "COROMANDEL",
+   "key": "NSE_EQ|INE169A01031",
+   "set": "fno178"
+  },
+  {
+   "sym": "CROMPTON",
+   "name": "CROMPTON",
+   "key": "NSE_EQ|INE299U01018",
+   "set": "fno178"
+  },
+  {
+   "sym": "CUMMINSIND",
+   "name": "CUMMINSIND",
+   "key": "NSE_EQ|INE298A01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "CUB",
+   "name": "CUB",
+   "key": "NSE_EQ|INE491A01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "DATAPATTNS",
+   "name": "DATAPATTNS",
+   "key": "NSE_EQ|INE0IX101010",
+   "set": "fno178"
+  },
+  {
+   "sym": "DABUR",
+   "name": "DABUR",
+   "key": "NSE_EQ|INE016A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "DIVISLAB",
+   "name": "DIVISLAB",
+   "key": "NSE_EQ|INE361B01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "DELHIVERY",
+   "name": "DELHIVERY",
+   "key": "NSE_EQ|INE148O01028",
+   "set": "fno178"
+  },
+  {
+   "sym": "BIOCON",
+   "name": "BIOCON",
+   "key": "NSE_EQ|INE376G01013",
+   "set": "fno178"
+  },
+  {
+   "sym": "BHEL",
+   "name": "BHEL",
+   "key": "NSE_EQ|INE257A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "BLUESTARCO",
+   "name": "BLUESTARCO",
+   "key": "NSE_EQ|INE472A01039",
+   "set": "fno178"
+  },
+  {
+   "sym": "BPCL",
+   "name": "BPCL",
+   "key": "NSE_EQ|INE029A01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "BOSCHLTD",
+   "name": "BOSCHLTD",
+   "key": "NSE_EQ|INE323A01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "BSE",
+   "name": "BSE",
+   "key": "NSE_EQ|INE118H01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "CAMS",
+   "name": "CAMS",
+   "key": "NSE_EQ|INE596I01020",
+   "set": "fno178"
+  },
+  {
+   "sym": "CANBK",
+   "name": "CANBK",
+   "key": "NSE_EQ|INE476A01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "CGPOWER",
+   "name": "CGPOWER",
+   "key": "NSE_EQ|INE067A01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "CDSL",
+   "name": "CDSL",
+   "key": "NSE_EQ|INE736A01011",
+   "set": "fno178"
+  },
+  {
+   "sym": "CHOLAFIN",
+   "name": "CHOLAFIN",
+   "key": "NSE_EQ|INE121A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "BDL",
+   "name": "BDL",
+   "key": "NSE_EQ|INE171Z01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "BEL",
+   "name": "BEL",
+   "key": "NSE_EQ|INE263A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "BHARATFORG",
+   "name": "BHARATFORG",
+   "key": "NSE_EQ|INE465A01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "ATHERENERG",
+   "name": "ATHERENERG",
+   "key": "NSE_EQ|INE0LEZ01016",
+   "set": "fno178"
+  },
+  {
+   "sym": "AUBANK",
+   "name": "AUBANK",
+   "key": "NSE_EQ|INE949L01017",
+   "set": "fno178"
+  },
+  {
+   "sym": "AUROPHARMA",
+   "name": "AUROPHARMA",
+   "key": "NSE_EQ|INE406A01037",
+   "set": "fno178"
+  },
+  {
+   "sym": "ASHOKLEY",
+   "name": "ASHOKLEY",
+   "key": "NSE_EQ|INE208A01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "ASTRAL",
+   "name": "ASTRAL",
+   "key": "NSE_EQ|INE006I01046",
+   "set": "fno178"
+  },
+  {
+   "sym": "ADANIPOWER",
+   "name": "ADANIPOWER",
+   "key": "NSE_EQ|INE814H01029",
+   "set": "fno178"
+  },
+  {
+   "sym": "ALKEM",
+   "name": "ALKEM",
+   "key": "NSE_EQ|INE540L01014",
+   "set": "fno178"
+  },
+  {
+   "sym": "AMBUJACEM",
+   "name": "AMBUJACEM",
+   "key": "NSE_EQ|INE079A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "AMBER",
+   "name": "AMBER",
+   "key": "NSE_EQ|INE371P01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "ANGELONE",
+   "name": "ANGELONE",
+   "key": "NSE_EQ|INE732I01021",
+   "set": "fno178"
+  },
+  {
+   "sym": "ANANDRATHI",
+   "name": "ANANDRATHI",
+   "key": "NSE_EQ|INE463V01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "APARINDS",
+   "name": "APARINDS",
+   "key": "NSE_EQ|INE372A01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "APLAPOLLO",
+   "name": "APLAPOLLO",
+   "key": "NSE_EQ|INE702C01027",
+   "set": "fno178"
+  },
+  {
+   "sym": "APOLLOHOSP",
+   "name": "APOLLOHOSP",
+   "key": "NSE_EQ|INE437A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "ABB",
+   "name": "ABB",
+   "key": "NSE_EQ|INE117A01022",
+   "set": "fno178"
+  },
+  {
+   "sym": "360ONE",
+   "name": "360ONE",
+   "key": "NSE_EQ|INE466L01038",
+   "set": "fno178"
+  },
+  {
+   "sym": "ABCAPITAL",
+   "name": "ABCAPITAL",
+   "key": "NSE_EQ|INE674K01013",
+   "set": "fno178"
+  },
+  {
+   "sym": "ACUTAAS",
+   "name": "ACUTAAS",
+   "key": "NSE_EQ|INE00FF01025",
+   "set": "fno178"
+  },
+  {
+   "sym": "ADANIENSOL",
+   "name": "ADANIENSOL",
+   "key": "NSE_EQ|INE931S01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "ADANIGREEN",
+   "name": "ADANIGREEN",
+   "key": "NSE_EQ|INE364U01010",
+   "set": "fno178"
+  },
+  {
+   "sym": "ADANIENT",
+   "name": "ADANIENT",
+   "key": "NSE_EQ|INE423A01024",
+   "set": "fno178"
+  },
+  {
+   "sym": "SYRMA",
+   "name": "SYRMA",
+   "key": "NSE_EQ|INE0DYJ01015",
+   "set": "fno178"
+  },
+  {
+   "sym": "NAVINFLUOR",
+   "name": "NAVINFLUOR",
+   "key": "NSE_EQ|INE048G01026",
+   "set": "fno178"
+  },
+  {
+   "sym": "GODFRYPHLP",
+   "name": "GODFRYPHLP",
+   "key": "NSE_EQ|INE260B01028",
+   "set": "fno178"
+  }
+ ],
+ "breaks": {
+  "ABB": [
+   "2019-12-20"
+  ],
+  "ADANIENT": [
+   "2015-06-03",
+   "2018-09-06"
+  ],
+  "CGPOWER": [
+   "2015-01-01",
+   "2016-03-15"
+  ],
+  "CONCOR": [
+   "2015-01-01"
+  ],
+  "FORCEMOT": [
+   "2024-02-14"
+  ],
+  "MFSL": [
+   "2015-01-01",
+   "2016-01-27"
+  ],
+  "NMDC": [
+   "2022-10-27"
+  ],
+  "SIEMENS": [
+   "2025-04-07"
+  ],
+  "TMPV": [
+   "2025-10-14"
+  ],
+  "VEDL": [
+   "2026-04-30"
+  ]
+ },
+ "drop_before": {
+  "VEDL": "2005-02-01"
+ }
+}

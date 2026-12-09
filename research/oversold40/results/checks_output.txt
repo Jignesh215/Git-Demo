@@ -1,0 +1,20 @@
+Oversold-40F checks, config a4ca01704b1f
+
+PASS  V1 indicators, eligibility and signals vs engine_os, all series, full history: 231 series, 8,394 main-track signal days, max |RSI diff| 0.0e+00
+PASS  V2 replay vs engine_os.portfolio, 178 F&O stocks, 2019-2026, with filter: 1734 vs 1734 trades, identical=True, max equity rel diff 0.0e+00, skipped 56 vs 56
+PASS  V2 replay vs engine_os.portfolio, 178 F&O stocks, 2019-2026, without filter: 2143 vs 2143 trades, identical=True, max equity rel diff 0.0e+00, skipped 56 vs 56
+PASS  V2 replay vs engine_os.portfolio, 40 large caps, 2005-2018, with filter: 660 vs 660 trades, identical=True, max equity rel diff 0.0e+00, skipped 0 vs 0
+PASS  V2 replay vs engine_os.portfolio, 40 large caps, 2005-2018, without filter: 805 vs 805 trades, identical=True, max equity rel diff 0.0e+00, skipped 0 vs 0
+PASS  V2 replay vs engine_os.portfolio, all 218, 2019-2026, with filter: 2196 vs 2196 trades, identical=True, max equity rel diff 0.0e+00, skipped 209 vs 209
+PASS  V2 replay vs engine_os.portfolio, all 218, 2019-2026, without filter: 2723 vs 2723 trades, identical=True, max equity rel diff 0.0e+00, skipped 209 vs 209
+PASS  V3 truncation: data cut at the decision day gives the same decisions: 10 random days 2019-2026, all series
+PASS  V4 live 1,100-day window vs full history, last 200 sessions: 218 stocks, 13 signal days, max |RSI diff| 0.0e+00
+PASS  V5 state saved to JSON and reloaded after every session, 2022-2023, whole shares, no filter: 617 trades, equity identical=True, trades identical=True
+PASS  V6 whole-share accounting, all 218, 2019-2026, filter on, Rs 10 lakh, 0.30 %: 2193 trades, integer units=True, cash rebuilt from fills max diff Rs 5.8e-09, lowest cash Rs 29,538, equity identity max diff 2.3e-10, unaffordable 8
+PASS  V7 daily runner (3 catch-up runs on cut data) vs replay, research mode, main: 8 vs 8 fills, identical=True, max equity rel diff 2.2e-16
+PASS  V7 daily runner (3 catch-up runs on cut data) vs replay, research mode, shadow: 360 vs 360 fills, identical=True, max equity rel diff 8.9e-16
+PASS  V7 daily runner (3 catch-up runs on cut data) vs replay, whole shares, main: 8 vs 8 fills, identical=True, max equity rel diff 2.2e-16
+PASS  V7 daily runner (3 catch-up runs on cut data) vs replay, whole shares, shadow: 352 vs 352 fills, identical=True, max equity rel diff 2.2e-16
+PASS  V8 live fetch vs stored panel (overlap up to 2026-12-04) and decisions over the last 120 sessions: 218 stocks from 2023-12-05; price mismatches [], signal mismatches []; live data ends 2026-12-08
+
+16 of 16 checks passed (136s). ALL CHECKS PASS

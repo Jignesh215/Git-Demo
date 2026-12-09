@@ -293,6 +293,14 @@ which were chosen on part of this data.
 
 K1 or K2 ends the test with a "fail" verdict. K3 pauses the test until the cause is found and documented.
 
+**Note added 9 December 2026, after the backtest and before the first paper run:**
+- The full 218-stock backtest's worst drawdown with the filter was −8.8 % (9–22 January 2008). That is deeper than the
+  −3.5 % to −5.3 % of the separate stock lists quoted above.
+- So K1 sits only about 1.1 times beyond the worst historical drawdown, not 2–3 times.
+- K1 stays at −10 % as pre-registered. A loss of that size, on a strategy expected to earn a few percent a year over
+  cash, is reason enough to stop.
+- K2 was computed as planned: −3.24 %.
+
 **Changes during the test:**
 - A bug fix that does not change any rule is committed with a dated note in `README.md`, and the ledger keeps running.
 - A rule change restarts the clock under a new name.
