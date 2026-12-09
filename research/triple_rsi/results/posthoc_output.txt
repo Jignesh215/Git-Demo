@@ -1,0 +1,38 @@
+=== 1. Stocks: gross mean vs matched-holding null, by sub-period (1,000 runs each) ===
+2005-2011: N 731, gross +1.199%, null +0.701%, excess +0.498%, percentile 98.4, net +0.899%
+2012-2018: N 821, gross +0.722%, null +0.419%, excess +0.302%, percentile 97.1, net +0.422%
+2019-2026: N 915, gross +0.353%, null +0.391%, excess -0.038%, percentile 40.4, net +0.053%
+
+=== 2. Concurrency of open positions (E1, all 40 stocks) ===
+Days with any position: 74.4%; open positions on those days: median 3, 90th pct 9, max 25 on 2008-01-23
+Ten busiest days: 2008-01-23 (25), 2008-01-24 (24), 2008-01-25 (24), 2010-01-28 (23), 2010-01-29 (23), 2008-01-22 (22), 2024-10-28 (22), 2009-11-04 (21), 2010-02-01 (21), 2023-10-27 (21)
+Signals per signal day: median 1, max 11 on 2006-05-22
+
+=== 3. Slot portfolio: 10 positions x 10% of equity, base cost 0.30%, E1 ===
+Trades taken 2200 of 2467; CAGR 3.25%, Sharpe 0.36, MaxDD -28.2%, final x2.02, average exposure 27% | Nifty buy-and-hold: CAGR 12.15%, Sharpe 0.67, MaxDD -59.9%
+  2005-2011: slot portfolio CAGR 7.17%, MaxDD -22.7% | Nifty CAGR 12.11%, MaxDD -59.9%
+  2012-2018: slot portfolio CAGR 3.80%, MaxDD -13.3% | Nifty CAGR 12.98%, MaxDD -22.5%
+  2019-2026: slot portfolio CAGR -0.55%, MaxDD -28.2% | Nifty CAGR 11.48%, MaxDD -38.4%
+Worst drawdown trough 2020-03-23, from peak 2020-01-24
+
+=== 4. Ten worst stock trades (E1) ===
+       sym   sig_date  exit_date  hold  gross    mae
+BAJFINANCE 2020-03-02 2020-04-09    25 -41.51 -49.31
+ ICICIBANK 2020-02-28 2020-04-07    24 -34.42 -42.89
+ KOTAKBANK 2008-01-11 2008-02-15    25 -27.07 -35.33
+  HDFCBANK 2020-02-18 2020-03-26    25 -25.72 -36.73
+ULTRACEMCO 2020-02-24 2020-04-07    28 -25.38 -31.33
+TATACONSUM 2020-02-25 2020-03-25    20 -24.89 -38.62
+ASIANPAINT 2024-10-07 2025-01-01    59 -24.74 -26.12
+ BRITANNIA 2006-05-11 2006-06-16    26 -24.48 -29.55
+     TECHM 2020-02-28 2020-03-31    21 -24.02 -34.55
+INDUSINDBK 2005-10-07 2005-11-07    18 -23.44 -29.46
+
+=== 5. Pattern by sub-period: 5-day forward return, RSI5 buckets inside the uptrend ===
+market    period  all_up  rsi_lt20  n_lt20  rsi_20_30  n_20_30  excess_lt20  excess_20_30
+ Nifty 1996-2005   0.271     1.030      40      0.322      109        0.758         0.051
+ Nifty 2006-2015   0.295     0.111      60      0.266      140       -0.184        -0.029
+ Nifty 2016-2026   0.193     0.982      68      0.147      131        0.789        -0.045
+Stocks 2005-2011   0.551     1.349    1143      0.704     2510        0.798         0.153
+Stocks 2012-2018   0.322     0.852    1223      0.497     3090        0.530         0.175
+Stocks 2019-2026   0.303     0.509    1495      0.210     3589        0.206        -0.094

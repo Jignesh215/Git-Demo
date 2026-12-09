@@ -1,0 +1,209 @@
+############ SECTION 6: PRE-REGISTERED TESTS ############
+
+=== PRIMARY Nifty 50, E1, base 0.05% ===
+Trades 103, win rate 63.1% (net), 65.0% (gross); avg win +1.701%, avg loss -2.839%, payoff 0.60, PF 1.02
+Gross mean +0.076%, net mean +0.026%, CI (-0.744%, +0.681%); median +0.749%
+Null (matched holding, 1000 runs): mean +0.335%, 95th pct +0.915%; strategy at 23.0th percentile
+Stress (0.15%) net mean -0.074%
+Sub-periods (N, net mean): 1996-2005: 33, +0.459%; 2006-2015: 32, +0.037%; 2016-2026: 38, -0.359%
+Worst -26.645%, 5th pct -5.380%, best +7.530%, worst MAE -35.495%, median hold 5 d, max hold 24 d; worst 5% of trades erase 51% of gross profit
+CRITERIA: 1 CI>0 FAIL | 2 null>=95th FAIL | 3 stress>0 FAIL | 4 sub-periods FAIL -> FAIL
+Nifty strategy (net): CAGR -0.17%, Sharpe 0.03, MaxDD -39.1%, final x0.95, exposure 9.0% | Nifty buy-and-hold: CAGR 11.41%, Sharpe 0.60, MaxDD -59.9%, final x28.29
+Open position at data end: None
+Return per invested day: strategy +0.015% vs buy-and-hold all days +0.053%
+
+=== Bank Nifty, E1, base 0.05% ===
+Trades 89, win rate 69.7% (net), 69.7% (gross); avg win +2.190%, avg loss -5.187%, payoff 0.42, PF 0.97
+Gross mean +0.002%, net mean -0.048%, CI (-1.339%, +1.003%); median +0.980%
+Null (matched holding, 1000 runs): mean +0.530%, 95th pct +1.337%; strategy at 13.3th percentile
+Stress (0.15%) net mean -0.148%
+Sub-periods (N, net mean): 2001-2008: 32, +0.530%; 2009-2017: 28, +0.915%; 2018-2026: 29, -1.616%
+Worst -37.152%, 5th pct -7.469%, best +9.119%, worst MAE -44.179%, median hold 6 d, max hold 27 d; worst 5% of trades erase 58% of gross profit
+CRITERIA: 1 CI>0 FAIL | 2 null>=95th FAIL | 3 stress>0 FAIL | 4 sub-periods FAIL -> FAIL
+Bank Nifty strategy (net): CAGR -0.82%, Sharpe -0.01, MaxDD -48.2%, final x0.81, exposure 10.3% | Bank Nifty buy-and-hold: CAGR 17.54%, Sharpe 0.73, MaxDD -68.8%, final x65.98
+
+=== 40 stocks pooled, E1, base 0.30% ===
+Trades 2467, win rate 69.0% (net), 72.0% (gross); avg win +2.527%, avg loss -4.247%, payoff 0.59, PF 1.32
+Gross mean +0.726%, net mean +0.426%, CI (+0.098%, +0.729%); median +1.303%
+Null (matched holding, 1000 runs): mean +0.516%, 95th pct +0.680%; strategy at 97.7th percentile
+Stress (0.40%) net mean +0.326%
+Sub-periods (N, net mean): 2005-2011: 731, +0.899%; 2012-2018: 821, +0.422%; 2019-2026: 915, +0.053%
+Worst -41.814%, 5th pct -8.022%, best +18.239%, worst MAE -49.312%, median hold 5 d, max hold 59 d; worst 5% of trades erase 33% of gross profit
+CRITERIA: 1 CI>0 PASS | 2 null>=95th PASS | 3 stress>0 PASS | 4 sub-periods PASS -> ALL PASS
+Stocks, equal capital per stock (net): CAGR 1.33%, Sharpe 0.39, MaxDD -9.9%, final x1.33, exposure 7.8% | Equal-weight buy-and-hold of the same 40: CAGR 21.37%, Sharpe 1.11, MaxDD -55.4%, final x69.75
+Per stock: 29/40 positive net, 33/40 positive gross
+
+--- Execution: E1 (close) vs E2 (next open), indices 2011-2026 ---
+NIFTY: E1 N 55, gross -0.186%, net -0.236%, win 64% | E2 N 55, gross +0.138%, net +0.088%, win 76%, CI (-1.208%, +0.941%)
+BANKNIFTY: E1 N 50, gross -0.641%, net -0.691%, win 66% | E2 N 50, gross -0.591%, net -0.641%, win 68%, CI (-2.529%, +0.770%)
+
+############ SECTION 7: DESCRIPTIVE ############
+
+--- Year by year, Nifty (signal year) ---
+      N    win    net  worst
+year                        
+1996  4    0.0  -0.63  -1.19
+1997  6   67.0  -1.35  -9.32
+1998  2  100.0   2.02   0.75
+1999  2   50.0   1.44  -0.28
+2000  1    0.0  -2.90  -2.90
+2001  1    0.0  -0.32  -0.32
+2002  3   67.0   0.14  -2.48
+2003  5   80.0   1.58  -1.53
+2004  4   75.0   1.94  -5.38
+2005  5   80.0   1.20  -1.52
+2006  3   67.0  -1.10  -6.25
+2007  5   80.0   1.95  -4.55
+2008  1    0.0 -10.13 -10.13
+2009  2   50.0   1.58  -0.67
+2010  4   75.0   0.26  -4.20
+2011  1    0.0  -5.37  -5.37
+2012  4   75.0   0.68  -0.11
+2013  4   25.0  -0.16  -0.84
+2014  5   80.0   0.95  -0.64
+2015  3   67.0  -0.25  -1.43
+2016  1  100.0   1.04   1.04
+2017  5  100.0   1.27   0.73
+2018  4   50.0  -1.28  -5.83
+2019  3   33.0  -0.76  -2.82
+2020  3   67.0  -7.79 -26.64
+2021  3   67.0   1.32  -0.14
+2022  4   50.0   0.22  -0.36
+2023  5   80.0   0.72  -0.32
+2024  4   75.0   0.08  -2.17
+2025  5   60.0   0.41  -0.30
+2026  1    0.0  -1.08  -1.08
+Years with trades: 31, positive: 18
+
+--- Year by year, stocks pooled ---
+        N  gross    net
+year                   
+2005  112  0.904  0.604
+2006  106  1.405  1.105
+2007  112  1.913  1.613
+2008   56 -2.278 -2.578
+2009  105  2.802  2.502
+2010  151  1.406  1.106
+2011   89  0.371  0.071
+2012  107  0.607  0.307
+2013  127 -0.404 -0.704
+2014  146  1.562  1.262
+2015  111  1.017  0.717
+2016   85  0.077 -0.223
+2017  132  1.264  0.964
+2018  113  0.572  0.272
+2019   91  0.533  0.233
+2020   70 -1.799 -2.099
+2021  189  1.300  1.000
+2022  103  0.647  0.347
+2023  128  0.710  0.410
+2024  156  0.132 -0.168
+2025  105  0.510  0.210
+2026   73 -1.052 -1.352
+
+--- Worst 10 Nifty trades ---
+  sig_date  exit_date  hold  gross    mae
+2020-02-25 2020-03-27    22 -26.59 -35.49
+2008-01-17 2008-02-01    11 -10.08 -17.15
+1997-10-27 1997-11-26    20  -9.27 -12.45
+2006-05-22 2006-06-16    19  -6.20 -14.56
+2018-09-19 2018-10-16    17  -5.78  -8.90
+2004-05-11 2004-05-24     9  -5.33 -18.28
+2011-01-10 2011-02-14    24  -5.32  -9.32
+2007-02-23 2007-03-08     9  -4.50  -9.20
+1997-08-18 1997-09-05    14  -4.34  -8.05
+2010-01-22 2010-02-11    14  -4.15  -6.30
+
+--- Ablation (E1, base cost; null pool = uptrend days if the variant has the trend filter, else all days) ---
+   variant  nifty_N  nifty_win  nifty_gross  nifty_net  nifty_nullpct  stocks_N  stocks_win  stocks_gross  stocks_net  stocks_nullpct
+    A1_rsi      278       61.9       -0.039     -0.089            3.7      7157        66.7         0.476       0.176            17.0
+  A2_trend      176       67.6        0.266      0.216           42.3      4127        68.2         0.595       0.295            88.3
+  A3_falls      132       62.9        0.183      0.133           31.4      3001        68.1         0.677       0.377            96.7
+   A4_full      103       63.1        0.076      0.026           21.4      2467        69.0         0.726       0.426            98.6
+D_no_trend      185       61.6       -0.130     -0.180            3.1      4732        67.6         0.605       0.305            72.9
+D_no_falls      153       66.7        0.219      0.169           36.9      3672        68.4         0.624       0.324            94.4
+
+--- Pattern map: mean forward return (%) by RSI5 bucket x trend ---
+
+Nifty (up = close above SMA200); unconditional f5 +0.271%
+   up bucket     f1     f3     f5    f10   N market
+False    <20  0.068  0.059 -0.110 -0.374 324  Nifty
+False  20-30 -0.222 -0.026  0.026  0.098 346  Nifty
+False  30-40 -0.010  0.104  0.375  0.560 395  Nifty
+False  40-50  0.011 -0.046  0.094  0.386 374  Nifty
+False  50-60  0.142  0.376  0.575  1.260 330  Nifty
+False  60-70  0.231  0.439  0.570  0.953 314  Nifty
+False  70-80  0.211  0.405  0.467  0.939 235  Nifty
+False   >=80  0.230  0.770  1.049  1.307 142  Nifty
+ True    <20  0.211  0.329  0.682  1.024 168  Nifty
+ True  20-30 -0.094  0.095  0.241  0.764 380  Nifty
+ True  30-40  0.025  0.084  0.237  0.496 544  Nifty
+ True  40-50 -0.083 -0.024  0.109  0.328 675  Nifty
+ True  50-60  0.050  0.137  0.169  0.425 808  Nifty
+ True  60-70  0.097  0.091  0.202  0.359 932  Nifty
+ True  70-80  0.123  0.299  0.321  0.658 876  Nifty
+ True   >=80  0.081  0.197  0.338  0.684 850  Nifty
+Nifty key contrast f5(RSI5<30 & up) - f5(all up): +0.127% CI (-0.218%, +0.474%); +0.376% vs +0.249%, N 548
+Nifty next-day split for RSI5<30 & up (2011+): overnight +0.081% vs all-up +0.112%; day session -0.066% vs all-up -0.083%
+
+Stocks (up = close above SMA200); unconditional f5 +0.391%
+   up bucket     f1     f3    f5   f10     N market
+False    <20  0.065  0.189 0.255 0.510  7626 Stocks
+False  20-30  0.027  0.282 0.442 0.720  9822 Stocks
+False  30-40  0.038  0.222 0.421 0.668 12127 Stocks
+False  40-50  0.086  0.318 0.518 0.962 12608 Stocks
+False  50-60  0.156  0.326 0.523 0.913 11233 Stocks
+False  60-70  0.131  0.270 0.390 0.957  8622 Stocks
+False  70-80  0.134  0.182 0.227 1.005  5247 Stocks
+False   >=80 -0.033 -0.070 0.198 0.902  2405 Stocks
+ True    <20  0.301  0.656 0.866 1.269  3861 Stocks
+ True  20-30  0.039  0.247 0.441 0.790  9194 Stocks
+ True  30-40  0.046  0.242 0.443 0.770 15608 Stocks
+ True  40-50  0.041  0.212 0.400 0.790 21063 Stocks
+ True  50-60  0.087  0.230 0.391 0.804 24085 Stocks
+ True  60-70  0.087  0.247 0.357 0.746 23927 Stocks
+ True  70-80  0.104  0.198 0.325 0.701 19637 Stocks
+ True   >=80  0.038  0.099 0.218 0.613 15451 Stocks
+Stocks key contrast f5(RSI5<30 & up) - f5(all up): +0.187% CI (-0.019%, +0.394%); +0.567% vs +0.380%, N 13050
+Stocks next-day split for RSI5<30 & up (full): overnight +0.205% vs all-up +0.156%; day session -0.082% vs all-up -0.077%
+
+--- Diversification claim (Nifty, E1 net) ---
+Monthly correlation: strategy vs buy-and-hold 0.30; strategy vs 200-day trend 0.21
+200-day trend benchmark: CAGR 7.33%, Sharpe 0.53, MaxDD -41.6%, final x8.91, exposure 68.0% | Nifty buy-and-hold: CAGR 11.41%, Sharpe 0.60, MaxDD -59.9%, final x28.29
+Worst 10% Nifty months (38): Nifty mean -10.601%, trend -4.163%, strategy mean -1.535%, strategy positive in 8%, negative in 32%, flat in 61%
+Five largest Nifty drawdowns (peak -> trough): Nifty / trend / strategy return over the same window
+  2008-01-08 -> 2008-10-27: Nifty -59.9%, trend -27.3%, strategy -10.1%
+  2000-02-11 -> 2001-09-21: Nifty -51.4%, trend -30.8%, strategy -3.2%
+  2020-01-14 -> 2020-03-23: Nifty -38.4%, trend -5.6%, strategy -33.8%
+  1997-08-06 -> 1998-10-20: Nifty -37.5%, trend -27.8%, strategy -9.3%
+  1996-06-14 -> 1996-12-04: Nifty -34.1%, trend -17.2%, strategy -2.3%
+
+############ SECTION 8: EXPLORATORY (not used to select anything) ############
+ entry  exit  nifty_N  nifty_win  nifty_net  stocks_N  stocks_win  stocks_gross  stocks_net
+    20    40       64       67.2      0.407      1317        70.5         1.072       0.772
+    20    50       61       65.6      0.393      1264        68.8         1.007       0.707
+    20    60       58       65.5      0.601      1226        69.1         1.359       1.059
+    20    70       54       64.8      0.394      1186        70.4         2.094       1.794
+    25    40       95       64.2      0.285      2078        69.9         0.837       0.537
+    25    50       89       64.0      0.267      1951        69.0         0.853       0.553
+    25    60       84       69.0      0.368      1833        68.6         1.165       0.865
+    25    70       78       64.1      0.318      1708        70.3         1.779       1.479
+    30    40      110       63.6     -0.033      2668        69.1         0.686       0.386
+    30    50      103       63.1      0.026      2467        69.0         0.726       0.426
+    30    60       95       68.4      0.011      2253        69.2         1.071       0.771
+    30    70       87       65.5      0.260      2047        70.2         1.677       1.377
+    35    40      122       63.1     -0.124      3125        69.0         0.643       0.343
+    35    50      115       64.3     -0.046      2872        69.2         0.692       0.392
+    35    60      106       67.0     -0.000      2577        69.8         1.022       0.722
+    35    70       96       66.7      0.326      2301        70.4         1.613       1.313
+
+--- Downside controls and variants (E1 unless stated) ---
+            variant  nifty_N  nifty_net  nifty_worst  nifty_maxdd  stocks_N  stocks_net  stocks_worst  stocks_p5
+           faithful    103.0      0.026      -26.645      -39.083      2467       0.426       -41.814     -8.022
+   10-day time stop    105.0      0.129      -13.169      -22.644      2529       0.316       -32.279     -8.121
+   3xATR close stop    105.0     -0.094      -18.332      -34.470      2501       0.257       -31.886     -9.577
+       two declines    135.0      0.154      -26.840      -39.297      3299       0.349       -44.217     -7.986
+stocks E2 next open      NaN        NaN          NaN          NaN      2467       0.475       -43.027     -7.975
+Stocks at 0.10% (futures route): net mean +0.626%, CI (+0.293%, +0.942%)
+
+STUDY TRSI DONE
