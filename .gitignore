@@ -171,3 +171,5 @@ research/vwap_rvol/results/*.pkl
 research/vwap_rvol/results/*.parquet
 research/vwap_cvd/results/*.pkl
 research/vwap_cvd/results/*.parquet
+research/triple_rsi/results/*.pkl
+research/triple_rsi/results/*.parquet
