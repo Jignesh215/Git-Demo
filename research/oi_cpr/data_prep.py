@@ -31,6 +31,18 @@ NO_DATA = {"2024-12-26"}
 WIN_START, WIN_END = pd.Timestamp("2024-12-10"), pd.Timestamp("2026-12-09")
 
 
+def patient(fn, *args, tries=60):
+    """Retry through Upstox rate limiting (HTTP 429): wait a minute and try again, up to `tries` times."""
+    for k in range(tries):
+        try:
+            return fn(*args)
+        except RuntimeError as e:
+            if "Exhausted retries" not in str(e) or k == tries - 1:
+                raise
+            print(f"    rate limited; waiting 60 s (attempt {k + 1})", flush=True)
+            time.sleep(60)
+
+
 def spot(u):
     stored = pd.read_parquet(RESEARCH / "ema_pullback" / "panel" / "NIFTY_5m.parquet")
     live = u.candles_v3(UND, "minutes", 5, date(2026, 12, 1), date(2026, 12, 9))
@@ -47,12 +59,13 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (HERE / "results").mkdir(exist_ok=True)
     u = Upstox(min_interval_s=0.12)
-    checks = [spot(u)]
+    u.limits = [(60.0, 400), (1800.0, 1700)]  # below Upstox's 500/min and 2,000/30 min, leaving room for other calls
+    checks = [patient(spot, u)]
     daily = pd.read_parquet(RESEARCH / "data_cache" / "ema_system" / "NIFTY.parquet").set_index("date")
     prev_close = daily.close.shift(1)
     days = daily.index[(daily.index >= WIN_START) & (daily.index <= WIN_END)]
-    expired = sorted(u.expiries(UND))
-    live_con = pd.DataFrame(u._get("/v2/option/contract", {"instrument_key": UND})["data"])
+    expired = sorted(patient(u.expiries, UND))
+    live_con = pd.DataFrame(patient(u._get, "/v2/option/contract", {"instrument_key": UND})["data"])
     live = sorted(set(live_con.expiry))
     all_exp = sorted(set(expired) | set(live))
     plan = {}
@@ -68,15 +81,15 @@ def main():
         f = OUT / f"opt_{e}.parquet"
         src = "expired" if e in expired else "live"
         if not f.exists():
-            con = u.expired_option_contracts(UND, e) if src == "expired" else live_con[live_con.expiry == e]
+            con = patient(u.expired_option_contracts, UND, e) if src == "expired" else live_con[live_con.expiry == e]
             con = con[con.strike_price.isin(p["strikes"]) & con.instrument_type.isin(["CE", "PE"])]
             start, end = (min(p["days"]) - timedelta(days=7)).date(), max(p["days"]).date()
             frames = []
             for r in con.itertuples():
                 if src == "expired":
-                    df = u.expired_candles(r.instrument_key, "5minute", start, end)
+                    df = patient(u.expired_candles, r.instrument_key, "5minute", start, end)
                 else:
-                    df = u.candles_v3(r.instrument_key, "minutes", 5, start, end)
+                    df = patient(u.candles_v3, r.instrument_key, "minutes", 5, start, end)
                 if len(df):
                     df = df.assign(strike=float(r.strike_price), type=r.instrument_type, key=r.instrument_key,
                                    lot=int(r.lot_size))
