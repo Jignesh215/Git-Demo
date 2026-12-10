@@ -1,0 +1,51 @@
+EMA 9/20 + LinReg candles + ADX scalping study: Nifty 50 index, 3-minute candles, 2024-12-10 to 2026-12-09 (494 sessions). Cost 0.05 % (stress 0.10 %).
+
+== exit X1
+  long  A0  trades   782 (1.58/session)  win 32% (before costs 36%)  gross +0.003%  net -0.047% [-0.061%, -0.031%]  avg win +0.242% loss -0.186%  PF 0.63  stop/target/signal/time 57%/23%/0%/19%  held 14  y1 -0.056% (390) y2 -0.037% (392)  stress -0.097%  risk +0.137%
+  long  A1  trades  1132 (2.29/session)  win 32% (before costs 34%)  gross +0.002%  net -0.048% [-0.061%, -0.034%]  avg win +0.178% loss -0.156%  PF 0.55  stop/target/signal/time 63%/29%/0%/8%  held 7  y1 -0.040% (579) y2 -0.056% (553)  stress -0.098%  risk +0.101%
+  long  A2  trades   778 (1.57/session)  win 34% (before costs 35%)  gross +0.005%  net -0.045% [-0.063%, -0.026%]  avg win +0.185% loss -0.163%  PF 0.58  stop/target/signal/time 62%/30%/0%/8%  held 8  y1 -0.037% (389) y2 -0.053% (389)  stress -0.095%  risk +0.107%
+  long  A2b trades   539 (1.09/session)  win 37% (before costs 37%)  gross +0.013%  net -0.037% [-0.058%, -0.016%]  avg win +0.188% loss -0.167%  PF 0.65  stop/target/signal/time 60%/32%/0%/8%  held 9  y1 -0.026% (272) y2 -0.048% (267)  stress -0.087%  risk +0.109%
+  short A0  trades   849 (1.72/session)  win 37% (before costs 40%)  gross +0.015%  net -0.035% [-0.051%, -0.017%]  avg win +0.213% loss -0.182%  PF 0.70  stop/target/signal/time 54%/28%/0%/18%  held 12  y1 -0.023% (423) y2 -0.046% (426)  stress -0.085%  risk +0.130%
+  short A1  trades  1195 (2.42/session)  win 36% (before costs 39%)  gross +0.012%  net -0.038% [-0.048%, -0.027%]  avg win +0.158% loss -0.149%  PF 0.60  stop/target/signal/time 59%/34%/0%/7%  held 6  y1 -0.045% (572) y2 -0.031% (623)  stress -0.088%  risk +0.093%
+  short A2  trades   842 (1.70/session)  win 36% (before costs 38%)  gross +0.013%  net -0.037% [-0.049%, -0.026%]  avg win +0.169% loss -0.152%  PF 0.62  stop/target/signal/time 60%/33%/0%/7%  held 6  y1 -0.048% (405) y2 -0.027% (437)  stress -0.087%  risk +0.097%
+  short A2b trades   644 (1.30/session)  win 35% (before costs 37%)  gross +0.008%  net -0.042% [-0.057%, -0.028%]  avg win +0.173% loss -0.158%  PF 0.59  stop/target/signal/time 61%/33%/0%/6%  held 7  y1 -0.052% (290) y2 -0.035% (354)  stress -0.092%  risk +0.100%
+  both  A0  trades  1631 (3.30/session)  win 35% (before costs 38%)  gross +0.010%  net -0.040% [-0.052%, -0.028%]  avg win +0.226% loss -0.184%  PF 0.66  stop/target/signal/time 56%/26%/0%/18%  held 13  y1 -0.039% (813) y2 -0.042% (818)  stress -0.090%  risk +0.133%
+  both  A1  trades  2327 (4.71/session)  win 34% (before costs 36%)  gross +0.007%  net -0.043% [-0.049%, -0.035%]  avg win +0.168% loss -0.152%  PF 0.57  stop/target/signal/time 61%/31%/0%/7%  held 7  y1 -0.042% (1151) y2 -0.043% (1176)  stress -0.093%  risk +0.096%
+  both  A2  trades  1620 (3.28/session)  win 35% (before costs 37%)  gross +0.009%  net -0.041% [-0.050%, -0.031%]  avg win +0.177% loss -0.157%  PF 0.60  stop/target/signal/time 61%/32%/0%/7%  held 7  y1 -0.043% (794) y2 -0.039% (826)  stress -0.091%  risk +0.101%
+  both  A2b trades  1183 (2.39/session)  win 36% (before costs 37%)  gross +0.010%  net -0.040% [-0.050%, -0.029%]  avg win +0.180% loss -0.162%  PF 0.62  stop/target/signal/time 61%/32%/0%/7%  held 7  y1 -0.039% (562) y2 -0.041% (621)  stress -0.090%  risk +0.104%
+
+== exit X2
+  long  A0  trades  1041 (2.11/session)  win 22% (before costs 38%)  gross +0.008%  net -0.042% [-0.048%, -0.035%]  avg win +0.131% loss -0.091%  PF 0.41  stop/target/signal/time 5%/0%/94%/1%  held 4  y1 -0.046% (527) y2 -0.039% (514)  stress -0.092%  risk +0.128%
+  long  A1  trades  2452 (4.96/session)  win 17% (before costs 34%)  gross +0.001%  net -0.049% [-0.053%, -0.045%]  avg win +0.112% loss -0.081%  PF 0.28  stop/target/signal/time 13%/0%/87%/0%  held 3  y1 -0.047% (1209) y2 -0.050% (1243)  stress -0.099%  risk +0.086%
+  long  A2  trades  1521 (3.08/session)  win 18% (before costs 35%)  gross +0.002%  net -0.048% [-0.054%, -0.042%]  avg win +0.112% loss -0.083%  PF 0.29  stop/target/signal/time 13%/0%/87%/0%  held 3  y1 -0.047% (754) y2 -0.049% (767)  stress -0.098%  risk +0.091%
+  long  A2b trades  1087 (2.20/session)  win 18% (before costs 35%)  gross +0.003%  net -0.047% [-0.053%, -0.041%]  avg win +0.112% loss -0.083%  PF 0.30  stop/target/signal/time 12%/0%/87%/0%  held 3  y1 -0.043% (538) y2 -0.051% (549)  stress -0.097%  risk +0.092%
+  short A0  trades  1075 (2.18/session)  win 21% (before costs 35%)  gross -0.000%  net -0.050% [-0.056%, -0.044%]  avg win +0.110% loss -0.093%  PF 0.31  stop/target/signal/time 6%/0%/93%/1%  held 5  y1 -0.052% (554) y2 -0.049% (521)  stress -0.100%  risk +0.123%
+  short A1  trades  2367 (4.79/session)  win 18% (before costs 35%)  gross +0.006%  net -0.044% [-0.049%, -0.040%]  avg win +0.131% loss -0.083%  PF 0.35  stop/target/signal/time 14%/0%/86%/1%  held 3  y1 -0.046% (1192) y2 -0.042% (1175)  stress -0.094%  risk +0.087%
+  short A2  trades  1568 (3.17/session)  win 17% (before costs 34%)  gross +0.002%  net -0.048% [-0.053%, -0.043%]  avg win +0.129% loss -0.084%  PF 0.32  stop/target/signal/time 14%/0%/86%/0%  held 3  y1 -0.051% (791) y2 -0.044% (777)  stress -0.098%  risk +0.091%
+  short A2b trades  1169 (2.37/session)  win 17% (before costs 34%)  gross -0.000%  net -0.050% [-0.057%, -0.044%]  avg win +0.125% loss -0.086%  PF 0.30  stop/target/signal/time 14%/0%/86%/0%  held 3  y1 -0.054% (544) y2 -0.047% (625)  stress -0.100%  risk +0.093%
+  both  A0  trades  2116 (4.28/session)  win 22% (before costs 37%)  gross +0.004%  net -0.046% [-0.051%, -0.041%]  avg win +0.121% loss -0.092%  PF 0.36  stop/target/signal/time 5%/0%/94%/1%  held 5  y1 -0.049% (1081) y2 -0.044% (1035)  stress -0.096%  risk +0.125%
+  both  A1  trades  4819 (9.76/session)  win 18% (before costs 34%)  gross +0.004%  net -0.046% [-0.049%, -0.043%]  avg win +0.122% loss -0.082%  PF 0.32  stop/target/signal/time 13%/0%/86%/0%  held 3  y1 -0.047% (2401) y2 -0.046% (2418)  stress -0.096%  risk +0.086%
+  both  A2  trades  3089 (6.25/session)  win 18% (before costs 34%)  gross +0.002%  net -0.048% [-0.051%, -0.044%]  avg win +0.120% loss -0.083%  PF 0.31  stop/target/signal/time 14%/0%/86%/0%  held 3  y1 -0.049% (1545) y2 -0.046% (1544)  stress -0.098%  risk +0.091%
+  both  A2b trades  2256 (4.57/session)  win 18% (before costs 35%)  gross +0.001%  net -0.049% [-0.053%, -0.045%]  avg win +0.119% loss -0.084%  PF 0.30  stop/target/signal/time 13%/0%/87%/0%  held 3  y1 -0.049% (1082) y2 -0.049% (1174)  stress -0.099%  risk +0.093%
+
+Pre-registered verdict (A2, X1, both sides; alpha 0.05) and each side:
+  long  net -0.045% [-0.063%, -0.026%]; random entries: median -0.057%, 5-95 % -0.066%..-0.047%, p = 0.018
+  short net -0.037% [-0.049%, -0.026%]; random entries: median -0.042%, 5-95 % -0.051%..-0.033%, p = 0.197
+  both  net -0.041% [-0.050%, -0.031%]; random entries: median -0.049%, 5-95 % -0.056%..-0.043%, p = 0.021 | P1 False P2 True P3 False -> not validated
+
+Arm comparisons (X1; difference in mean net per trade, month-resampled 95 % interval):
+  both  A1 - A0 : -0.002% [-0.012%, +0.007%]  (2327 vs 1631 trades)
+  both  A2 - A1 : +0.002% [-0.002%, +0.006%]  (1620 vs 2327 trades)
+  both  A2b - A2: +0.001% [-0.004%, +0.006%]  (1183 vs 1620 trades)
+  long  A1 - A0 : -0.001% [-0.016%, +0.014%]  (1132 vs 782 trades)
+  long  A2 - A1 : +0.003% [-0.004%, +0.010%]  (778 vs 1132 trades)
+  long  A2b - A2: +0.008% [+0.000%, +0.015%]  (539 vs 778 trades)
+  short A1 - A0 : -0.003% [-0.020%, +0.012%]  (1195 vs 849 trades)
+  short A2 - A1 : +0.000% [-0.004%, +0.004%]  (842 vs 1195 trades)
+  short A2b - A2: -0.005% [-0.012%, +0.001%]  (644 vs 842 trades)
+
+Money (A2, X1, compounded at 1 x notional; 'both' = half the capital on each side):
+  long      total -29.4%  max drawdown -30.6%
+  short     total -27.1%  max drawdown -27.4%
+  both      total -28.3%  max drawdown -28.5%
+  NIFTY_BH  total +5.1%  max drawdown -15.6%

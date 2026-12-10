@@ -1,0 +1,32 @@
+K1  EMA 9/20, LinReg candles and ADX against independent calculations
+    62160 candles: largest differences EMA 1.8e-11, LinReg (3,000 random candles against a least-squares fit) 2.9e-11, ADX (step-by-step loop) 6.4e-14
+    -> pass
+
+K2  signal detection: hand-built cases, random series and the real data against a scalar loop
+    long signals by arm: {'A0': [np.int64(14), np.int64(33)], 'A1': [np.int64(15), np.int64(35)], 'A2': [np.int64(15), np.int64(35)], 'A2b': [np.int64(15)]} expected {'A0': [14, 33], 'A1': [15, 35], 'A2': [15, 35], 'A2b': [15]} ok
+    30 random series x 2 sides x 4 arms: 0 differences; the real data, every arm and side: 0
+    -> pass
+
+K3  no look-ahead: data cut at random times; trades finished by the cut must be unchanged
+    8 cuts (half at 14:31, half after the session): 96107 finished trades compared, 0 cells differ, 0 finished trades only in the cut data
+    -> pass
+
+K4  trades against a candle-by-candle loop (every arm, both sides, both exits)
+    19041 trades (signal 10749, stop 5518, target 2048, time 726): 0 cells differ
+    -> pass
+
+K5  printed trades for checking by hand (A2, exit X1)
+  long  signal 2024-12-10 10:30: EMA9 24650.85 vs EMA20 24647.21 | LinReg candle red -> green (O 24645.70 C 24645.86) | ADX 21.5 | lows/highs of last 5: stop 24637.20
+      entry 10:33 at 24647.75, target 24668.85 -> stop 10:36 at 24637.20 (-0.043% before costs)
+  long  signal 2024-12-11 09:33: EMA9 24618.32 vs EMA20 24597.52 | LinReg candle red -> green (O 24629.95 C 24632.27) | ADX 54.4 | lows/highs of last 5: stop 24615.35
+      entry 09:36 at 24631.55, target 24663.95 -> stop 09:39 at 24615.35 (-0.066% before costs)
+  short signal 2024-12-10 12:48: EMA9 24567.24 vs EMA20 24587.74 | LinReg candle green -> red (O 24550.85 C 24549.55) | ADX 42.2 | lows/highs of last 5: stop 24568.00
+      entry 12:51 at 24555.10, target 24529.30 -> stop 12:57 at 24568.00 (-0.053% before costs)
+  short signal 2024-12-10 13:06: EMA9 24566.43 vs EMA20 24577.76 | LinReg candle green -> red (O 24570.73 C 24569.49) | ADX 45.7 | lows/highs of last 5: stop 24576.90
+      entry 13:09 at 24564.25, target 24538.95 -> target 13:18 at 24538.95 (+0.103% before costs)
+  30 October 2026 (the chart's day), A2 X1:
+    long  entry 11:30 at 23040.55, stop 23004.85, target 23111.95 -> target 12:57 at 23111.95 (+0.310%)
+    short entry 10:33 at 22917.05, stop 22949.10, target 22852.95 -> stop 10:36 at 22949.10 (-0.140%)
+    short entry 13:57 at 23027.75, stop 23060.65, target 22961.95 -> stop 14:21 at 23060.65 (-0.143%)
+
+All checks pass.
