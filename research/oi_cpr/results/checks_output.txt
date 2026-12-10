@@ -1,0 +1,24 @@
+OI + CPR + EMA 20 checks
+
+PASS  K1 CPR levels on 5 random sessions vs hand formulas: max diff 3.6e-12; EMA 20 vs a loop over the last 3,000 bars: max diff 1.5e-11
+PASS  K2 OI change rebuilt by hand from the raw contracts at 9 random bars on 3 sessions: max diff 0.0e+00
+PASS  K3 OI changes, EMA and trades from data cut at 3 random times equal the full-data values before the cut: 454 trades compared, 0 mismatches
+PASS  K4 hand-built: gap through the stop ok; close below EMA, exit next open ok; time exit at the last close ok; target ok; stop and target in one bar: stop ok; short gap through the stop ok; vectorised vs step-by-step on 400 random cases: 0 differ
+PASS  K5 trade listings printed below for a manual check
+
+5 of 5 checks passed.
+
+C1 X1 long: first 3 of 25 trades
+  signal 2024-12-20 09:35:00: dCE +47.55% dPE +21.87% | close 24032.10 vs R1 24014.30 and EMA 23950.49 | P 23942.30
+    entry 2024-12-20 09:40:00 at 24032.15, stop 23942.30; exit 2024-12-20 09:45:00 at 23942.30 (stop), net -0.424%
+  signal 2025-04-08 10:10:00: dCE +35.25% dPE +34.11% | close 22383.95 vs R1 22362.52 and EMA 22322.98 | P 22053.08
+    entry 2025-04-08 10:15:00 at 22384.55, stop 22053.08; exit 2025-04-08 10:40:00 at 22297.75 (ema), net -0.438%
+  signal 2025-04-23 09:40:00: dCE +32.33% dPE +32.21% | close 24320.65 vs R1 24249.23 and EMA 24235.64 | P 24160.62
+    entry 2025-04-23 09:45:00 at 24321.05, stop 24160.62; exit 2025-04-23 10:10:00 at 24236.95 (ema), net -0.396%
+C1 X1 short: first 3 of 38 trades
+  signal 2024-12-19 13:30:00: dCE -12.61% dPE +2.73% | close 23959.90 vs S1 24100.98 and EMA 23962.46 | P 24247.72
+    entry 2024-12-19 13:35:00 at 23961.40, stop 24247.72; exit 2024-12-19 14:05:00 at 23965.00 (ema), net -0.065%
+  signal 2025-01-17 09:35:00: dCE +88.71% dPE +91.33% | close 23197.85 vs S1 23258.68 and EMA 23269.47 | P 23325.17
+    entry 2025-01-17 09:40:00 at 23198.65, stop 23325.17; exit 2025-01-17 10:30:00 at 23264.05 (ema), net -0.332%
+  signal 2025-03-11 09:40:00: dCE +20.95% dPE +24.12% | close 22362.65 vs S1 22367.32 and EMA 22436.67 | P 22522.03
+    entry 2025-03-11 09:45:00 at 22363.75, stop 22522.03; exit 2025-03-11 10:15:00 at 22422.45 (ema), net -0.312%

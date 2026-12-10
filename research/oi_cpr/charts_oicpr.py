@@ -47,10 +47,11 @@ def per_trade():
         ax.spines["left"].set_visible(False)
         ax.grid(axis="x", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v * 100:+.2f}%"))
+        ax.xaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.001))
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v * 100:+.1f}%"))
         ax.set_title(title, loc="left", color=INK, fontsize=10.5)
         ax.set_xlabel("Return per trade (cost 0.05 %)")
-    fig.text(0.02, 0.96, "OI + CPR + EMA 20 on Nifty: no version beats its costs", color=INK, fontsize=12.5, va="top")
+    fig.text(0.02, 0.96, "OI + CPR + EMA 20 on Nifty: no version has a reliable edge", color=INK, fontsize=12.5, va="top")
     fig.text(0.02, 0.905, "Hollow dot: average per trade before costs. Solid dot: after costs, with its 95 % interval.\n"
              "Grey bar: middle 90 % of 1,000 runs of random entries on the same side of EMA 20 (their average after "
              "costs).", color=INK2, fontsize=9, va="top", linespacing=1.5)
@@ -103,15 +104,18 @@ def oi_balance():
     for i, (v, n) in enumerate(zip(q["mean"], q["count"])):
         ax.annotate(f"{v * 100:+.2f}%", xy=(i, v * 100), xytext=(0, 4 if v >= 0 else -12), textcoords="offset points",
                     ha="center", color=INK, fontsize=9)
+    lo, hi = q["mean"].min() * 100, q["mean"].max() * 100
+    ax.set_ylim(min(lo * 1.35, -0.02), max(hi * 1.6, 0.02))
     ax.axhline(0, color=INK, lw=0.9)
     ax.set_xticks(x)
     ax.set_xticklabels([b.replace(" ", "\n", 1) for b in q["bucket"]], color=INK)
     ax.tick_params(axis="x", length=0)
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
+    ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.02))
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:+.2f}%"))
     ax.set_ylabel("Nifty, 10:35 to 15:15")
-    fig.text(0.02, 0.96, "Does the 10:30 OI balance tell you where Nifty goes next?", color=INK, fontsize=12.5,
+    fig.text(0.02, 0.96, "The 10:30 OI balance did not predict the rest of Nifty's day", color=INK, fontsize=12.5,
              va="top")
     fig.text(0.02, 0.905, "Sessions split into fifths by call OI change minus put OI change at 10:30. Post-hoc check, "
              "not pre-registered.", color=INK2, fontsize=9.5, va="top")

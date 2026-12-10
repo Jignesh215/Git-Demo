@@ -1,0 +1,50 @@
+OI + CPR + EMA 20 study, Nifty 50, 5-minute bars. Window 2024-12-10 to 2026-12-09 (494 sessions). Cost 0.05% round trip (stress 0.10%).
+Option OI: 105 expiries, median 42 contracts per session (min 38).
+Bars with call build-up 50%, put build-up 49% (09:15-15:10, all sessions).
+
+== Exit X1 (stop at P, close against EMA 20, 15:15)
+  long  C0   trades  189 (38% of sessions)  win 35%  gross +0.011%  net -0.039% [-0.083%, +0.001%]  median -0.091%  avg win +0.287% loss -0.218%  PF 0.72  exits stop/ema/target/time 3%/91%/0%/6%  y1 -0.011% (98) y2 -0.070% (91)  stress -0.089%  total -7.2%  risk +0.68%  skipped 0
+  short C0   trades  202 (41% of sessions)  win 36%  gross +0.014%  net -0.036% [-0.076%, +0.005%]  median -0.070%  avg win +0.273% loss -0.211%  PF 0.73  exits stop/ema/target/time 2%/92%/0%/6%  y1 -0.051% (95) y2 -0.023% (107)  stress -0.086%  total -7.1%  risk +0.64%  skipped 0
+  long  C1   trades   25 (5% of sessions)  win 20%  gross -0.089%  net -0.139% [-0.264%, -0.008%]  median -0.145%  avg win +0.223% loss -0.229%  PF 0.24  exits stop/ema/target/time 4%/96%/0%/0%  y1 -0.138% (13) y2 -0.140% (12)  stress -0.189%  total -3.4%  risk +0.63%  skipped 0
+  short C1   trades   38 (8% of sessions)  win 32%  gross +0.018%  net -0.032% [-0.092%, +0.028%]  median -0.074%  avg win +0.239% loss -0.157%  PF 0.70  exits stop/ema/target/time 0%/95%/0%/5%  y1 -0.055% (13) y2 -0.020% (25)  stress -0.082%  total -1.2%  risk +0.56%  skipped 0
+  long  C1r  trades  183 (37% of sessions)  win 37%  gross +0.013%  net -0.037% [-0.081%, +0.005%]  median -0.095%  avg win +0.282% loss -0.220%  PF 0.74  exits stop/ema/target/time 2%/91%/0%/7%  y1 -0.009% (94) y2 -0.066% (89)  stress -0.087%  total -6.6%  risk +0.68%  skipped 0
+  short C1r  trades  200 (40% of sessions)  win 37%  gross +0.016%  net -0.034% [-0.074%, +0.007%]  median -0.070%  avg win +0.274% loss -0.214%  PF 0.75  exits stop/ema/target/time 2%/92%/0%/6%  y1 -0.052% (93) y2 -0.018% (107)  stress -0.084%  total -6.6%  risk +0.65%  skipped 0
+  long  C1tc trades  148 (30% of sessions)  win 23%  gross +0.011%  net -0.039% [-0.073%, -0.001%]  median -0.094%  avg win +0.305% loss -0.141%  PF 0.64  exits stop/ema/target/time 25%/73%/0%/2%  y1 -0.033% (79) y2 -0.045% (69)  stress -0.089%  total -5.6%  risk +0.30%  skipped 18
+  short C1tc trades  148 (30% of sessions)  win 22%  gross -0.007%  net -0.057% [-0.088%, -0.026%]  median -0.102%  avg win +0.262% loss -0.145%  PF 0.50  exits stop/ema/target/time 22%/77%/0%/1%  y1 -0.059% (75) y2 -0.054% (73)  stress -0.107%  total -8.1%  risk +0.28%  skipped 25
+
+== Exit X2 (stop at P, target R2/S2, 15:15)
+  long  C0   trades  161 (33% of sessions)  win 47%  gross -0.011%  net -0.061% [-0.121%, -0.006%]  median -0.007%  avg win +0.225% loss -0.316%  PF 0.64  exits stop/ema/target/time 20%/0%/36%/44%  y1 -0.077% (85) y2 -0.042% (76)  stress -0.111%  total -9.4%  risk +0.57%  skipped 28
+  short C0   trades  166 (34% of sessions)  win 55%  gross +0.002%  net -0.048% [-0.096%, -0.003%]  median +0.039%  avg win +0.195% loss -0.349%  PF 0.69  exits stop/ema/target/time 20%/0%/49%/31%  y1 -0.048% (84) y2 -0.048% (82)  stress -0.098%  total -7.7%  risk +0.52%  skipped 36
+  long  C1   trades   24 (5% of sessions)  win 54%  gross +0.065%  net +0.015% [-0.165%, +0.202%]  median +0.021%  avg win +0.275% loss -0.292%  PF 1.11  exits stop/ema/target/time 17%/0%/54%/29%  y1 -0.003% (12) y2 +0.033% (12)  stress -0.035%  total +0.3%  risk +0.61%  skipped 1
+  short C1   trades   34 (7% of sessions)  win 56%  gross +0.000%  net -0.050% [-0.148%, +0.040%]  median +0.044%  avg win +0.187% loss -0.350%  PF 0.68  exits stop/ema/target/time 21%/0%/59%/21%  y1 -0.041% (11) y2 -0.054% (23)  stress -0.100%  total -1.7%  risk +0.54%  skipped 4
+  long  C1r  trades  153 (31% of sessions)  win 48%  gross -0.008%  net -0.058% [-0.117%, -0.004%]  median -0.007%  avg win +0.223% loss -0.314%  PF 0.65  exits stop/ema/target/time 20%/0%/35%/44%  y1 -0.071% (80) y2 -0.043% (73)  stress -0.108%  total -8.6%  risk +0.56%  skipped 30
+  short C1r  trades  164 (33% of sessions)  win 55%  gross +0.001%  net -0.049% [-0.096%, -0.006%]  median +0.039%  avg win +0.191% loss -0.348%  PF 0.68  exits stop/ema/target/time 20%/0%/49%/30%  y1 -0.048% (82) y2 -0.050% (82)  stress -0.099%  total -7.8%  risk +0.53%  skipped 36
+  long  C1tc trades  147 (30% of sessions)  win 33%  gross +0.027%  net -0.023% [-0.082%, +0.053%]  median -0.108%  avg win +0.376% loss -0.217%  PF 0.84  exits stop/ema/target/time 54%/0%/16%/29%  y1 -0.058% (78) y2 +0.016% (69)  stress -0.073%  total -3.5%  risk +0.29%  skipped 19
+  short C1tc trades  144 (29% of sessions)  win 33%  gross -0.007%  net -0.057% [-0.099%, -0.017%]  median -0.114%  avg win +0.289% loss -0.225%  PF 0.62  exits stop/ema/target/time 58%/0%/24%/18%  y1 -0.045% (73) y2 -0.070% (71)  stress -0.107%  total -8.0%  risk +0.27%  skipped 29
+
+Pre-registered verdicts (C1, exit X1):
+  long  net -0.139%; random entries on the same side of EMA 20: median -0.046%, 5-95 % -0.106%..+0.039%, p = 0.998 (needs < 0.025) | P1 False P2 False P3 False -> not validated
+  short net -0.032%; random entries on the same side of EMA 20: median -0.051%, 5-95 % -0.105%..+0.017%, p = 0.306 (needs < 0.025) | P1 False P2 False P3 False -> not validated
+
+Information tests (difference in mean net per trade, month-resampled 95 % interval):
+  long  X1 C1 - C0 (OI condition): -0.100% [-0.234%, +0.032%]
+  long  X1 C1 - C1r (image vs opposite OI reading): -0.102% [-0.245%, +0.034%]
+  long  X2 C1 - C0 (OI condition): +0.076% [-0.086%, +0.250%]
+  long  X2 C1 - C1r (image vs opposite OI reading): +0.073% [-0.095%, +0.255%]
+  short X1 C1 - C0 (OI condition): +0.004% [-0.055%, +0.063%]
+  short X1 C1 - C1r (image vs opposite OI reading): +0.002% [-0.058%, +0.063%]
+  short X2 C1 - C0 (OI condition): -0.002% [-0.089%, +0.088%]
+  short X2 C1 - C1r (image vs opposite OI reading): -0.001% [-0.089%, +0.090%]
+
+Compounded over the window, long and short together, exit X1 (cost 0.05 %):
+  C0    -13.8%
+  C1    -4.6%
+  C1r   -12.8%
+  NIFTY +5.1%
+
+Post-hoc (not pre-registered): OI balance at 10:30 (call change minus put change) vs the Nifty return from 10:35 to 15:15, 492 sessions; Spearman correlation -0.033
+  Q1 puts building most    mean +0.020% (99 sessions)
+  Q2                       mean -0.019% (98 sessions)
+  Q3                       mean -0.010% (98 sessions)
+  Q4                       mean -0.113% (98 sessions)
+  Q5 calls building most   mean +0.041% (99 sessions)
