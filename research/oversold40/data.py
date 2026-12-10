@@ -4,8 +4,9 @@ Live source: Upstox v3 historical daily candles, GET requests only, through rese
 order endpoints). The token is read from the UPSTOX_ACCESS_TOKEN environment variable and is never written anywhere.
 Offline source (tests): the stored research panel, cut at an as-of date.
 
-The intraday endpoint is deliberately not used: its same-day close is the last trade, while the backtest used the
-official close carried by the historical daily candle.
+The intraday endpoint is deliberately not used: its same-day close matches the official close (carried by the
+historical daily candle, which the backtest used) only on days with a closing-session print. RELIANCE, 8 December 2026:
+no closing print, last trade 1322.1, official close 1327.1.
 """
 import sys
 import time

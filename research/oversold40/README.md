@@ -43,9 +43,9 @@ python research/oversold40/run_daily.py
 4. Writes the order sheet `research/oversold40/paper/orders/after_<date>.md` for the next open.
 
 **Timing:**
-- Upstox's historical daily candle carries the official close. In the checks so far, it is published overnight or
-  the next day: the 9 December candle was still missing at 01:24 IST on 10 December, and the 8 December candle was
-  there by the next afternoon. So run the cycle in the morning, not the evening.
+- Upstox's historical daily candle carries the official close. In the checks so far, it is published overnight: the
+  9 December candle was missing at 01:24 IST on 10 December and present at 08:21 IST. So run the cycle in the
+  morning, not the evening.
 - If the latest candle is not there yet, the runner says so and changes nothing. Run it again later.
 - Decisions do not depend on when you run, only on the data up to each close. A run after the 09:00 deadline is
   flagged "late" in the ledger.
@@ -163,3 +163,5 @@ The tracks are `main` (Oversold-40F, with the market filter) and `shadow` (Overs
 
 ## Log of changes during the paper test
 - 2026-12-09: system built and checked; paper start set to the 9 December 2026 close.
+- 2026-12-10: first session (9 December close) processed at 08:23 IST, before the deadline. No signals; both tracks
+  flat. Corrected the note on the intraday endpoint's close in `DESIGN.md`, `REPORT.md` and `data.py`.

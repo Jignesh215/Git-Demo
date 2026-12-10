@@ -122,6 +122,11 @@ positions need crores of rupees. At ₹10 lakh, each position is about ₹25,000
 - The intraday endpoint does serve a same-day daily candle, but its close was the last trade price (RELIANCE on
   9 December: 1324.9, the close of the last 30-minute bar), not the official close. The system does not use it,
   because the backtest used official closes.
+- *Correction, 10 December 2026:* the example above is wrong. The official close for 9 December, published the next
+  morning, is 1324.9: a closing-session print at 15:38 IST, not the last regular trade (1320.4). The decision stands
+  for another reason: on 8 December RELIANCE's 1-minute data have no closing print and end at the last trade
+  (1322.1), while the official close is 1327.1. A same-evening close therefore matches the official one only on some
+  days.
 
 **Each run:**
 1. Fetch about 1,100 calendar days of daily candles for the 218 stocks and Nifty 50: one request each, about

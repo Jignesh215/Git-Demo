@@ -38,9 +38,9 @@ What was built:
 - A realistic expectation is 0–4 % a year over cash. Only the forward paper test can tell.
 
 **Paper test status:**
-- **Start:** the ledger starts at the 9 December 2026 close.
-- **Waiting for data:** that day's official candle was still not on Upstox at 01:24 IST on 10 December.
-- **Pipeline test:** a test run on live data to 8 December worked end to end. It found no signals.
+- **Start:** the ledger started at the 9 December 2026 close.
+- **First session:** processed at 08:23 IST on 10 December, before the 09:00 deadline. No signals; both tracks
+  hold ₹10 lakh in cash.
 
 ## 2. What was built, and the checks
 
@@ -158,11 +158,13 @@ registered; see the note in `DESIGN.md` section 11.
 ## 5. First paper run
 **Paper ledger:**
 - It starts flat, with ₹10 lakh per track, at the 9 December 2026 close (`config.json`, `paper.start`).
-- The first fills would be at the open of 10 December.
-- Upstox's historical endpoint did not have the 9 December candle at 16:49, 17:12, 18:36 or 23:23 IST that day, nor
-  at 01:24 IST on 10 December. The runner therefore wrote nothing; it does not use provisional data.
-- The first real order sheet will be `paper/orders/after_2026-12-09.md`, produced by the first run after that candle
-  is published.
+- Upstox published the 9 December candle overnight: it was missing at 01:24 IST and present at 08:21 IST on
+  10 December. Until then the runner wrote nothing; it does not use provisional data.
+- The first session was processed at 08:23 IST on 10 December, before the 09:00 deadline:
+  - all 218 stocks had a candle; no revisions and no moves beyond ±15 %;
+  - Nifty closed at 25,963, above its 200-day average of 24,004, so the filter is on;
+  - no signals on either track, so no orders for the 10 December open.
+- Order sheet: `paper/orders/after_2026-12-09.md`.
 
 **Pipeline test with live data to 8 December** (not part of the paper record):
 - Written to a scratch folder.
@@ -172,15 +174,19 @@ registered; see the note in `DESIGN.md` section 11.
   INOXWIND 18.8, SUZLON 18.9 and UJJIVANSFB 19.3.
 
 ## 6. Operational findings about the data
-- **The official close is what counts.** Upstox's historical daily candle carries the official exchange close. For
-  7 December, RELIANCE's daily close (1339.0) equals the after-close print in its 1-minute data, not its last regular
-  trade (1333.3).
-- **The intraday endpoint is not used.** It serves a same-day daily candle, but its close was the last trade
-  (RELIANCE on 9 December: 1324.9), not the official close.
-- **Timing is not yet known.** The 9 December candle was still missing at 01:24 IST the next morning (checks at
-  16:49, 17:12, 18:36 and 23:23 IST on 9 December, and at 01:24 on 10 December). The 8 December candle was there by
-  the afternoon of 9 December. If it regularly arrives after 09:00 the next day, a real trader could not act at that
-  open. The paper ledger would be unaffected, because its decisions are mechanical, but live use would need another
+- **The official close is what counts.** Upstox's historical daily candle carries the official exchange close.
+  - In RELIANCE's 1-minute data it equals a closing-session print at 15:38 IST on 7 and 9 December (1339.0 and
+    1324.9), not the last regular trade (1333.3 and 1320.4).
+  - On 8 December the official close (1327.1) appears nowhere in the closing minutes, which end at the last trade,
+    1322.1.
+- **The intraday endpoint is not used.** Its same-day close can equal the official close: on 9 December it showed
+  1324.9 for RELIANCE, because the closing print had arrived. On a day like 8 December, with no closing print, a
+  same-evening close from the intraday data would most likely have been 1322.1 instead of 1327.1.
+  - *Correction:* an earlier version of this report said 1324.9 was the last trade and not the official close. That
+    was wrong.
+- **Timing is not yet known.** The 9 December candle was missing at 16:49, 17:12, 18:36 and 23:23 IST that day and
+  at 01:24 IST on 10 December, and present at 08:21 IST. The 8 December candle was there by the afternoon of
+  9 December. If it regularly arrives after 09:00 the next day, a real trader could not act at that open. The paper ledger would be unaffected, because its decisions are mechanical, but live use would need another
   close source. Each run that processes a session is logged in `runs.csv` with its time and a late flag, so the
   paper record will show whether the data was ready before 09:00. A run that finds no new candle writes nothing.
 - **Stored history matches live data.** The live data equal the stored research data exactly over three years (V8).
