@@ -41,6 +41,10 @@ def _prep(d, end):
     d = d.copy()
     d["day"] = d.ts.dt.normalize()
     d["hm"] = d.ts.dt.hour * 100 + d.ts.dt.minute
+    # Correction (10 Dec 2026): for the April 2025 futures, Upstox's expired-instruments API also returns a second
+    # 5-minute series shifted by one minute (09:16, 09:21, ...) and a bar stamped 03:30. Only the 09:15-aligned bars
+    # match 1-minute data aggregated to 5 minutes, so keep just those.
+    d = d[(d.ts.dt.minute % 5 == 0) & (d.hm >= 915)]
     d = d[d.groupby("day").ts.transform("size") >= 60]
     return d[d.hm <= LAST_BAR].reset_index(drop=True)
 

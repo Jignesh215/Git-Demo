@@ -228,3 +228,10 @@ python research/oi_cpr/charts_oicpr.py
   - CPR levels skip the two one-hour Muhurat sessions, as the OI base already did.
 - **The data download was interrupted twice** (a missing expiry, then rate limiting) and resumed from its cache. This
   had no effect on the data.
+- **Data correction check (10 December 2026, later the same day):**
+  - **The defect:** for the 3, 24 and 30 April 2025 expiries, Upstox's expired-instruments API returns a second
+    5-minute series shifted by one minute, plus a bar stamped 03:30. The defect was found during a later study.
+  - **The fix:** the option loader now keeps only the 09:15-aligned bars.
+  - **Effect:** the OI change on one session (28 March 2025) moved by under 1 percentage point. No signal, trade or
+    result changed: every summary file is identical. The only change is the OI values stored with 6 trades in
+    `trades_all.csv`.

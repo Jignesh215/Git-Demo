@@ -26,34 +26,34 @@ Stocks: 40 large caps, 494 sessions, cost 0.10 % (stress 0.20 %). Index futures:
   short A3e trades  19836 (1.00 per instrument-day)  win 24%  gross +0.002%  net -0.098% [-0.108%, -0.088%]  avg win +0.385% loss -0.253%  PF 0.49  held 7 bars  time-exit 5%  y1 -0.106% y2 -0.090%  stress -0.198%
 
 == futures, exit X1
-  long  A0  trades   2234 (2.26 per instrument-day)  win 20%  gross +0.006%  net -0.044% [-0.053%, -0.034%]  avg win +0.155% loss -0.095%  PF 0.42  held 1 bars  time-exit 2%  y1 -0.045% y2 -0.043%  stress -0.094%
-  long  A1  trades   1263 (1.28 per instrument-day)  win 22%  gross +0.008%  net -0.042% [-0.057%, -0.027%]  avg win +0.206% loss -0.112%  PF 0.52  held 4 bars  time-exit 4%  y1 -0.043% y2 -0.041%  stress -0.092%
-  long  A2  trades   1228 (1.24 per instrument-day)  win 22%  gross +0.010%  net -0.040% [-0.055%, -0.024%]  avg win +0.209% loss -0.110%  PF 0.54  held 4 bars  time-exit 4%  y1 -0.040% y2 -0.039%  stress -0.090%
-  long  A3  trades   1010 (1.02 per instrument-day)  win 23%  gross +0.011%  net -0.039% [-0.056%, -0.023%]  avg win +0.218% loss -0.118%  PF 0.56  held 5 bars  time-exit 4%  y1 -0.040% y2 -0.038%  stress -0.089%
-  long  A3e trades   1028 (1.04 per instrument-day)  win 24%  gross +0.011%  net -0.039% [-0.056%, -0.022%]  avg win +0.206% loss -0.117%  PF 0.56  held 5 bars  time-exit 4%  y1 -0.039% y2 -0.039%  stress -0.089%
-  short A0  trades   2209 (2.24 per instrument-day)  win 21%  gross +0.007%  net -0.043% [-0.054%, -0.032%]  avg win +0.158% loss -0.096%  PF 0.43  held 1 bars  time-exit 3%  y1 -0.034% y2 -0.056%  stress -0.093%
-  short A1  trades   1136 (1.15 per instrument-day)  win 25%  gross +0.008%  net -0.042% [-0.059%, -0.025%]  avg win +0.202% loss -0.125%  PF 0.55  held 4 bars  time-exit 5%  y1 -0.026% y2 -0.062%  stress -0.092%
-  short A2  trades   1187 (1.20 per instrument-day)  win 25%  gross +0.015%  net -0.035% [-0.053%, -0.017%]  avg win +0.197% loss -0.115%  PF 0.59  held 4 bars  time-exit 4%  y1 -0.021% y2 -0.056%  stress -0.085%
-  short A3  trades    896 (0.91 per instrument-day)  win 28%  gross +0.014%  net -0.036% [-0.056%, -0.015%]  avg win +0.207% loss -0.130%  PF 0.62  held 6 bars  time-exit 5%  y1 -0.018% y2 -0.060%  stress -0.086%
-  short A3e trades    911 (0.92 per instrument-day)  win 27%  gross +0.012%  net -0.038% [-0.058%, -0.018%]  avg win +0.204% loss -0.128%  PF 0.59  held 5 bars  time-exit 5%  y1 -0.019% y2 -0.064%  stress -0.088%
+  long  A0  trades   2110 (2.14 per instrument-day)  win 18%  gross -0.001%  net -0.051% [-0.056%, -0.045%]  avg win +0.167% loss -0.100%  PF 0.38  held 1 bars  time-exit 3%  y1 -0.059% y2 -0.043%  stress -0.101%
+  long  A1  trades   1188 (1.20 per instrument-day)  win 19%  gross -0.001%  net -0.051% [-0.061%, -0.041%]  avg win +0.232% loss -0.119%  PF 0.47  held 4 bars  time-exit 4%  y1 -0.061% y2 -0.041%  stress -0.101%
+  long  A2  trades   1147 (1.16 per instrument-day)  win 19%  gross +0.000%  net -0.050% [-0.060%, -0.038%]  avg win +0.238% loss -0.117%  PF 0.48  held 4 bars  time-exit 4%  y1 -0.060% y2 -0.039%  stress -0.100%
+  long  A3  trades    949 (0.96 per instrument-day)  win 21%  gross +0.000%  net -0.050% [-0.062%, -0.037%]  avg win +0.243% loss -0.126%  PF 0.50  held 5 bars  time-exit 5%  y1 -0.060% y2 -0.038%  stress -0.100%
+  long  A3e trades    967 (0.98 per instrument-day)  win 21%  gross -0.000%  net -0.050% [-0.062%, -0.039%]  avg win +0.234% loss -0.124%  PF 0.49  held 5 bars  time-exit 4%  y1 -0.061% y2 -0.039%  stress -0.100%
+  short A0  trades   2077 (2.10 per instrument-day)  win 19%  gross -0.000%  net -0.050% [-0.058%, -0.043%]  avg win +0.168% loss -0.101%  PF 0.39  held 1 bars  time-exit 3%  y1 -0.045% y2 -0.056%  stress -0.100%
+  short A1  trades   1089 (1.10 per instrument-day)  win 23%  gross -0.000%  net -0.050% [-0.064%, -0.037%]  avg win +0.215% loss -0.129%  PF 0.49  held 4 bars  time-exit 5%  y1 -0.040% y2 -0.062%  stress -0.100%
+  short A2  trades   1106 (1.12 per instrument-day)  win 22%  gross +0.004%  net -0.046% [-0.058%, -0.034%]  avg win +0.217% loss -0.120%  PF 0.51  held 4 bars  time-exit 5%  y1 -0.038% y2 -0.056%  stress -0.096%
+  short A3  trades    851 (0.86 per instrument-day)  win 25%  gross +0.004%  net -0.046% [-0.062%, -0.030%]  avg win +0.220% loss -0.136%  PF 0.55  held 5 bars  time-exit 6%  y1 -0.035% y2 -0.060%  stress -0.096%
+  short A3e trades    866 (0.88 per instrument-day)  win 24%  gross +0.002%  net -0.048% [-0.064%, -0.033%]  avg win +0.215% loss -0.133%  PF 0.52  held 5 bars  time-exit 5%  y1 -0.036% y2 -0.064%  stress -0.098%
 
 == futures, exit X2
-  long  A0  trades   2234 (2.26 per instrument-day)  win 21%  gross +0.005%  net -0.045% [-0.054%, -0.034%]  avg win +0.170% loss -0.101%  PF 0.44  held 2 bars  time-exit 3%  y1 -0.047% y2 -0.042%  stress -0.095%
-  long  A1  trades   1263 (1.28 per instrument-day)  win 23%  gross +0.007%  net -0.043% [-0.058%, -0.029%]  avg win +0.222% loss -0.124%  PF 0.54  held 6 bars  time-exit 4%  y1 -0.046% y2 -0.041%  stress -0.093%
-  long  A2  trades   1228 (1.24 per instrument-day)  win 23%  gross +0.010%  net -0.040% [-0.055%, -0.025%]  avg win +0.211% loss -0.114%  PF 0.54  held 5 bars  time-exit 4%  y1 -0.042% y2 -0.039%  stress -0.090%
-  long  A3  trades   1010 (1.02 per instrument-day)  win 24%  gross +0.010%  net -0.040% [-0.056%, -0.024%]  avg win +0.220% loss -0.122%  PF 0.57  held 6 bars  time-exit 5%  y1 -0.042% y2 -0.038%  stress -0.090%
-  long  A3e trades   1028 (1.04 per instrument-day)  win 24%  gross +0.009%  net -0.041% [-0.057%, -0.025%]  avg win +0.217% loss -0.123%  PF 0.56  held 6 bars  time-exit 5%  y1 -0.041% y2 -0.040%  stress -0.091%
-  short A0  trades   2209 (2.24 per instrument-day)  win 22%  gross +0.008%  net -0.042% [-0.053%, -0.030%]  avg win +0.173% loss -0.101%  PF 0.47  held 1 bars  time-exit 3%  y1 -0.033% y2 -0.052%  stress -0.092%
-  short A1  trades   1136 (1.15 per instrument-day)  win 27%  gross +0.011%  net -0.039% [-0.057%, -0.020%]  avg win +0.222% loss -0.135%  PF 0.61  held 6 bars  time-exit 5%  y1 -0.025% y2 -0.055%  stress -0.089%
-  short A2  trades   1187 (1.20 per instrument-day)  win 26%  gross +0.015%  net -0.035% [-0.053%, -0.017%]  avg win +0.202% loss -0.118%  PF 0.60  held 4 bars  time-exit 5%  y1 -0.022% y2 -0.054%  stress -0.085%
-  short A3  trades    896 (0.91 per instrument-day)  win 29%  gross +0.015%  net -0.035% [-0.056%, -0.015%]  avg win +0.212% loss -0.135%  PF 0.63  held 6 bars  time-exit 6%  y1 -0.020% y2 -0.057%  stress -0.085%
-  short A3e trades    911 (0.92 per instrument-day)  win 28%  gross +0.013%  net -0.037% [-0.057%, -0.016%]  avg win +0.212% loss -0.135%  PF 0.62  held 6 bars  time-exit 5%  y1 -0.020% y2 -0.059%  stress -0.087%
+  long  A0  trades   2110 (2.14 per instrument-day)  win 19%  gross -0.001%  net -0.051% [-0.057%, -0.045%]  avg win +0.181% loss -0.107%  PF 0.40  held 2 bars  time-exit 3%  y1 -0.060% y2 -0.042%  stress -0.101%
+  long  A1  trades   1188 (1.20 per instrument-day)  win 22%  gross -0.002%  net -0.052% [-0.063%, -0.041%]  avg win +0.241% loss -0.132%  PF 0.50  held 6 bars  time-exit 5%  y1 -0.062% y2 -0.041%  stress -0.102%
+  long  A2  trades   1147 (1.16 per instrument-day)  win 20%  gross +0.001%  net -0.049% [-0.060%, -0.037%]  avg win +0.232% loss -0.121%  PF 0.49  held 5 bars  time-exit 5%  y1 -0.060% y2 -0.039%  stress -0.099%
+  long  A3  trades    949 (0.96 per instrument-day)  win 22%  gross +0.001%  net -0.049% [-0.062%, -0.036%]  avg win +0.237% loss -0.131%  PF 0.52  held 6 bars  time-exit 5%  y1 -0.060% y2 -0.038%  stress -0.099%
+  long  A3e trades    967 (0.98 per instrument-day)  win 22%  gross +0.000%  net -0.050% [-0.062%, -0.036%]  avg win +0.234% loss -0.131%  PF 0.51  held 6 bars  time-exit 5%  y1 -0.059% y2 -0.040%  stress -0.100%
+  short A0  trades   2077 (2.10 per instrument-day)  win 20%  gross +0.001%  net -0.049% [-0.057%, -0.040%]  avg win +0.185% loss -0.106%  PF 0.43  held 1 bars  time-exit 3%  y1 -0.046% y2 -0.052%  stress -0.099%
+  short A1  trades   1089 (1.10 per instrument-day)  win 25%  gross +0.002%  net -0.048% [-0.063%, -0.033%]  avg win +0.233% loss -0.141%  PF 0.55  held 6 bars  time-exit 6%  y1 -0.041% y2 -0.055%  stress -0.098%
+  short A2  trades   1106 (1.12 per instrument-day)  win 23%  gross +0.005%  net -0.045% [-0.058%, -0.032%]  avg win +0.220% loss -0.123%  PF 0.52  held 4 bars  time-exit 5%  y1 -0.038% y2 -0.054%  stress -0.095%
+  short A3  trades    851 (0.86 per instrument-day)  win 26%  gross +0.005%  net -0.045% [-0.062%, -0.028%]  avg win +0.224% loss -0.141%  PF 0.57  held 6 bars  time-exit 6%  y1 -0.035% y2 -0.057%  stress -0.095%
+  short A3e trades    866 (0.88 per instrument-day)  win 26%  gross +0.004%  net -0.046% [-0.063%, -0.029%]  avg win +0.224% loss -0.141%  PF 0.56  held 6 bars  time-exit 6%  y1 -0.035% y2 -0.059%  stress -0.096%
 
 Pre-registered verdicts (A3, exit X1; primary = long):
   stocks  long  net -0.099%; random entries in the same state: median -0.096%, 5-95 % -0.100%..-0.091%, p = 0.915 | P1 False P2 False P3 False -> not validated
   stocks  short net -0.098%; random entries in the same state: median -0.096%, 5-95 % -0.100%..-0.092%, p = 0.851 | P1 False P2 False P3 False -> not validated
-  futures long  net -0.039%; random entries in the same state: median -0.042%, 5-95 % -0.052%..-0.032%, p = 0.344 | P1 False P2 False P3 False -> not validated
-  futures short net -0.036%; random entries in the same state: median -0.046%, 5-95 % -0.055%..-0.035%, p = 0.055 | P1 False P2 False P3 False -> not validated
+  futures long  net -0.050%; random entries in the same state: median -0.048%, 5-95 % -0.058%..-0.038%, p = 0.605 | P1 False P2 False P3 False -> not validated
+  futures short net -0.046%; random entries in the same state: median -0.050%, 5-95 % -0.061%..-0.040%, p = 0.239 | P1 False P2 False P3 False -> not validated
 
 Information tests (X1; difference in mean net per trade, month-resampled 95 % interval):
   stocks  long  A3 - A0: +0.001% [-0.004%, +0.006%]
@@ -62,16 +62,16 @@ Information tests (X1; difference in mean net per trade, month-resampled 95 % in
   stocks  short A3 - A0: +0.000% [-0.005%, +0.006%]
   stocks  short A3 - A1: -0.001% [-0.003%, +0.002%]
   stocks  short A3 - A2: +0.000% [-0.002%, +0.002%]
-  futures long  A3 - A0: +0.004% [-0.004%, +0.013%]
-  futures long  A3 - A1: +0.003% [-0.001%, +0.006%]
-  futures long  A3 - A2: +0.000% [-0.003%, +0.003%]
-  futures short A3 - A0: +0.008% [-0.003%, +0.018%]
-  futures short A3 - A1: +0.006% [+0.002%, +0.011%]
-  futures short A3 - A2: -0.000% [-0.006%, +0.005%]
+  futures long  A3 - A0: +0.001% [-0.007%, +0.010%]
+  futures long  A3 - A1: +0.002% [-0.002%, +0.006%]
+  futures long  A3 - A2: +0.000% [-0.004%, +0.003%]
+  futures short A3 - A0: +0.004% [-0.006%, +0.014%]
+  futures short A3 - A1: +0.004% [+0.000%, +0.009%]
+  futures short A3 - A2: +0.000% [-0.006%, +0.006%]
 
 Equal-slice portfolios, A3 X1:
   stocks_long     total -35.6%  max drawdown -35.6%
   stocks_short    total -37.9%  max drawdown -37.9%
-  futures_long    total -18.1%  max drawdown -19.0%
-  futures_short   total -14.8%  max drawdown -16.4%
+  futures_long    total -21.0%  max drawdown -21.8%
+  futures_short   total -17.8%  max drawdown -17.9%
   Nifty futures buy and hold (front month, first open to last close, rolls ignored): +4.8%

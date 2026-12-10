@@ -65,6 +65,9 @@ def load_opt(expiry, end=None):
     o["ts"] = o.ts.dt.tz_localize(None)
     if end is not None:
         o = o[o.ts <= pd.Timestamp(end)]
+    # Correction (10 Dec 2026): for the 3 Apr, 24 Apr and 30 Apr 2025 expiries, Upstox's expired-instruments API also
+    # returns a second 5-minute series shifted by one minute and a bar stamped 03:30; keep only 09:15-aligned bars.
+    o = o[(o.ts.dt.minute % 5 == 0) & ((o.ts.dt.hour * 100 + o.ts.dt.minute) >= 915)].copy()
     o["day"] = o.ts.dt.normalize()
     return o
 
