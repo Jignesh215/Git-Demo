@@ -1,0 +1,2 @@
+run_at,status,latest,sessions,late,coverage,missing,revisions,decision_revisions,jumps,commit,dirty,config
+2026-12-10 08:23:45,ok,2026-12-09,2026-12-09..2026-12-09 (1),False,1.0,,0,0,0,f7273b7,False,a4ca01704b1f
