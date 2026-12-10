@@ -36,7 +36,12 @@ def load_spot(end=None):
 
 
 def cpr_table():
+    """Levels for each session from the previous regular session. The one-hour Muhurat sessions (fewer than 60
+    five-minute bars: 21 Oct 2025 and 8 Nov 2026 in the window) are skipped, as the OI base already skips them."""
     x = pd.read_parquet(DAILY).set_index("date")
+    s = pd.read_parquet(D / "NIFTY_5m.parquet", columns=["ts"])
+    n = s.ts.dt.tz_localize(None).dt.normalize().value_counts()
+    x = x.drop(index=[d for d in n.index[n < 60] if d in x.index])
     p = (x.high + x.low + x.close) / 3
     bc = (x.high + x.low) / 2
     t = pd.DataFrame(dict(P=p, BC=bc, TC=2 * p - bc, R1=2 * p - x.low, S1=2 * p - x.high, R2=p + (x.high - x.low),
