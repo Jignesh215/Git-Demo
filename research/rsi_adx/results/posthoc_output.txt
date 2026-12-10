@@ -1,0 +1,28 @@
+1. RSI on the candle where ADX crosses below 25 (every cross in the window, stocks):
+   T1: 1833 crosses; RSI at or above 70 in 0.00%, at or below 30 in 0.00%; median 50.6, 5-95 % 40.8..60.1, range 32.7..70.0
+   T2: 1808 crosses; RSI at or above 70 in 0.11%, at or below 30 in 0.33%; median 49.2, 5-95 % 38.7..60.2, range 21.2..72.4
+
+2. ADX(14) by the stock's move over the previous 20 days (210 stocks, every day of the window):
+   below -15%     3206 days  median ADX  32.8  ADX above 25 on 82%
+   -15 to -10%    6423 days  median ADX  28.1  ADX above 25 on 64%
+   -10 to -5%    15466 days  median ADX  23.5  ADX above 25 on 43%
+   -5 to 0%      25329 days  median ADX  18.9  ADX above 25 on 22%
+   0 to +5%      23451 days  median ADX  19.0  ADX above 25 on 22%
+   +5 to +10%    15265 days  median ADX  22.7  ADX above 25 on 39%
+   +10 to +15%    7677 days  median ADX  26.4  ADX above 25 on 56%
+   above +15%     6489 days  median ADX  31.8  ADX above 25 on 76%
+   Short signals (R1) followed by a fall of 10 % or more within 20 days: 168 of 1743. ADX was higher 20 days later in 66% of them and went back above 25 at some point in 65% (median ADX 24.5 at the signal, 28.1 20 days later).
+
+3. Short trades (R1, X1) by the trend that weakened (post-hoc split):
+   T1 uptrend fading (+DI above -DI)    trades   833  win 34%  gross +0.126%  net +0.026% [-0.278%, +0.386%]
+   T1 downtrend fading (-DI above +DI)  trades   765  win 32%  gross -0.072%  net -0.172% [-0.425%, +0.075%]
+   T1 difference (uptrend fading minus downtrend fading): +0.198% [-0.050%, +0.465%]
+   T2 uptrend fading (+DI above -DI)    trades   877  win 32%  gross -0.001%  net -0.101% [-0.128%, -0.073%]
+   T2 downtrend fading (-DI above +DI)  trades   908  win 31%  gross -0.019%  net -0.119% [-0.150%, -0.091%]
+   T2 difference (uptrend fading minus downtrend fading): +0.018% [-0.018%, +0.055%]
+
+4. Time in the market (equal-slice portfolios, R1 X1) and the break-even win rate:
+   T1 short money at work 4.6% of the time; cost = 0.08 R at the median stop; a 2R target then needs a win rate of about 36% (actual 33%)
+   T1 long  money at work 4.7% of the time; cost = 0.08 R at the median stop; a 2R target then needs a win rate of about 36% (actual 28%)
+   T2 short money at work 2.9% of the time; cost = 0.34 R at the median stop; a 2R target then needs a win rate of about 45% (actual 36%)
+   T2 long  money at work 2.7% of the time; cost = 0.36 R at the median stop; a 2R target then needs a win rate of about 45% (actual 33%)

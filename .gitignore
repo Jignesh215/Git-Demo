@@ -192,3 +192,6 @@ research/crt_tbs/results/*.parquet
 
 # MACD + Bollinger + VWAP study: large trade tables
 research/macd_bb_vwap/results/*.parquet
+
+# RSI & ADX study: large trade tables
+research/rsi_adx/results/*.parquet

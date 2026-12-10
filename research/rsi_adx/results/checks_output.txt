@@ -1,0 +1,52 @@
+K1  RSI(14) and ADX(14) against step-by-step loops
+    23 instruments (daily and hourly). Largest difference from the engine's own recursion run step by step: RSI 4.3e-14, ADX 5.7e-14.
+    Against Wilder's original seeding, inside the window: RSI 5.0e-14, ADX 6.4e-14 points; signals that differ: 0.
+    -> pass
+
+K2  signal detection on hand-built series
+    daily short R0: [np.int64(16), np.int64(30), np.int64(43), np.int64(65), np.int64(87), np.int64(99), np.int64(114)] expected [16, 30, 43, 65, 87, 99, 114] ok
+    daily long  R0: [np.int64(16), np.int64(30), np.int64(43), np.int64(65), np.int64(87), np.int64(99), np.int64(114)] expected [16, 30, 43, 65, 87, 99, 114] ok
+    daily short R1: [np.int64(16), np.int64(43), np.int64(65), np.int64(87), np.int64(99), np.int64(114)] expected [16, 43, 65, 87, 99, 114] ok
+    daily long  R1: [np.int64(16), np.int64(30), np.int64(65), np.int64(87), np.int64(99), np.int64(114)] expected [16, 30, 65, 87, 99, 114] ok
+    daily short R2: [np.int64(65)] expected [65] ok
+    daily long  R2: [np.int64(99)] expected [99] ok
+    hourly short R1: [np.int64(16), np.int64(30)] expected [16, 30] ok
+    300 random series near 25, 30 and 70, every arm and side: 0 differences from the loop
+    -> pass
+
+K3  no look-ahead: data cut at random times, trades that ended before the cut must be unchanged
+    34 cuts (18 daily, 16 hourly, half of them mid-session), 3032 finished trades compared: 0 cells differ; trades only in the cut data: 0
+    -> pass
+
+K4  exits: the engine's trades against a candle-by-candle loop (both exits, every arm and side)
+    23 instruments, 3912 trades compared (rsi 39, stop 2384, target 431, time 1058): 0 cells differ
+    null bracket at the trades' own entries: 924 of 924 trades reproduce the trade's return (largest difference 2.0e-16)
+    -> pass
+
+K5  printed trades, RELIANCE (R1 short, exit X1), for checking by hand
+  T1 daily: 9 trades, 4 skipped (entry at or above the stop)
+    signal 2024-12-11 00:00  ADX 25.12 -> 24.78  RSI 43.4  high 1290.00 | entry 2024-12-12 00:00 at 1270.00  stop 1290.00  target 1230.00 | exit 2024-12-19 00:00 target at 1230.00  gross +3.15%
+    signal 2025-01-21 00:00  ADX 25.41 -> 24.37  RSI 53.7  high 1313.00 | entry 2025-01-22 00:00 at 1278.30  stop 1313.00  target 1208.90 | exit 2025-02-12 00:00 target at 1208.90  gross +5.43%
+    signal 2025-03-10 00:00  ADX 25.41 -> 24.43  RSI 54.0  high 1258.00 | entry 2025-03-11 00:00 at 1240.00  stop 1258.00  target 1204.00 | exit 2025-03-12 00:00 stop at 1258.00  gross -1.45%
+    signal 2025-08-22 00:00  ADX 26.29 -> 24.73  RSI 49.0  high 1423.40 | entry 2025-08-25 00:00 at 1414.70  stop 1423.40  target 1397.30 | exit 2025-08-26 00:00 target at 1397.30  gross +1.23%
+    signal 2026-03-06 00:00  ADX 25.74 -> 24.83  RSI 47.5  high 1424.30 | entry 2026-03-09 00:00 at 1375.00  stop 1424.30  target 1276.40 | exit 2026-03-09 00:00 stop at 1424.30  gross -3.59%
+    signal 2026-03-18 00:00  ADX 25.04 -> 24.81  RSI 49.8  high 1412.90 | entry 2026-03-19 00:00 at 1388.00  stop 1412.90  target 1338.20 | exit 2026-03-19 00:00 stop at 1412.90  gross -1.79%
+    candles of the first trade, entry to exit (open, high, low, close):
+      2024-12-12 00:00  1270.00  1278.20  1260.60  1262.90
+      2024-12-13 00:00  1260.00  1275.20  1239.60  1272.85
+      2024-12-16 00:00  1275.00  1281.00  1266.55  1268.30
+      2024-12-17 00:00  1261.05  1263.90  1242.80  1245.30
+      2024-12-18 00:00  1240.65  1259.95  1240.65  1253.25
+      2024-12-19 00:00  1239.00  1244.90  1229.00  1230.45
+  T2 hourly: 50 trades, 0 skipped (entry at or above the stop)
+    signal 2024-12-27 12:15  ADX 25.77 -> 24.42  RSI 48.5  high 1226.50 | entry 2024-12-27 13:15 at 1225.00  stop 1226.50  target 1222.00 | exit 2024-12-27 14:15 target at 1222.00  gross +0.24%
+    signal 2025-01-01 10:15  ADX 26.14 -> 24.89  RSI 51.9  high 1221.00 | entry 2025-01-01 11:15 at 1220.35  stop 1221.00  target 1219.05 | exit 2025-01-01 11:15 stop at 1221.00  gross -0.05%
+    signal 2025-01-07 10:15  ADX 25.59 -> 23.96  RSI 54.4  high 1243.00 | entry 2025-01-07 11:15 at 1239.90  stop 1243.00  target 1233.70 | exit 2025-01-07 13:15 stop at 1243.00  gross -0.25%
+    signal 2025-01-09 11:15  ADX 25.38 -> 24.31  RSI 58.5  high 1263.35 | entry 2025-01-09 12:15 at 1261.15  stop 1263.35  target 1256.75 | exit 2025-01-09 12:15 stop at 1263.35  gross -0.17%
+    signal 2025-01-14 10:15  ADX 25.47 -> 24.88  RSI 41.2  high 1238.75 | entry 2025-01-14 11:15 at 1235.45  stop 1238.75  target 1228.85 | exit 2025-01-14 11:15 target at 1228.85  gross +0.53%
+    signal 2025-01-30 12:15  ADX 26.42 -> 24.95  RSI 58.8  high 1257.00 | entry 2025-01-30 13:15 at 1254.40  stop 1257.00  target 1249.20 | exit 2025-01-30 13:15 target at 1249.20  gross +0.41%
+    candles of the first trade, entry to exit (open, high, low, close):
+      2024-12-27 13:15  1225.00  1225.95  1223.05  1224.25
+      2024-12-27 14:15  1224.25  1224.65  1218.65  1221.05
+
+All checks pass.

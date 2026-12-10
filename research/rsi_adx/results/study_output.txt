@@ -1,0 +1,90 @@
+RSI & ADX study. Window 2024-12-10 to 2026-12-09. Daily: 210 stocks + Nifty, Bank Nifty; hourly: 40 stocks + Nifty, Bank Nifty.
+Costs: stocks 0.10 % (stress 0.20 %), indices 0.05 % (stress 0.10 %).
+
+== T1 daily, stocks
+  short R0 X1 trades  1598 (3.8/instrument-year)  win 33%  gross +0.032%  net -0.068% [-0.315%, +0.209%]  avg win +3.21% loss -1.70%  PF 0.94  target/stop/rsi/time 31%/66%/0%/3%  held 0  y1 +0.041% (806) y2 -0.180% (792)  stress -0.168%  risk med +1.26% (<cost 2%)  skipped 222
+  short R0 X2 trades  1569 (3.7/instrument-year)  win 16%  gross -0.036%  net -0.136% [-0.553%, +0.305%]  avg win +7.76% loss -1.64%  PF 0.90  target/stop/rsi/time 0%/83%/7%/10%  held 1  y1 +0.002% (787) y2 -0.276% (782)  stress -0.236%  risk med +1.27% (<cost 2%)  skipped 222
+  short R1 X1 trades  1598 (3.8/instrument-year)  win 33%  gross +0.032%  net -0.068% [-0.315%, +0.209%]  avg win +3.21% loss -1.70%  PF 0.94  target/stop/rsi/time 31%/66%/0%/3%  held 0  y1 +0.041% (806) y2 -0.180% (792)  stress -0.168%  risk med +1.26% (<cost 2%)  skipped 222
+  short R1 X2 trades  1569 (3.7/instrument-year)  win 16%  gross -0.036%  net -0.136% [-0.553%, +0.305%]  avg win +7.76% loss -1.64%  PF 0.90  target/stop/rsi/time 0%/83%/7%/10%  held 1  y1 +0.002% (787) y2 -0.276% (782)  stress -0.236%  risk med +1.27% (<cost 2%)  skipped 222
+  short R2 X1 trades   225 (0.5/instrument-year)  win 33%  gross -0.092%  net -0.192% [-0.617%, +0.204%]  avg win +3.20% loss -1.86%  PF 0.85  target/stop/rsi/time 30%/66%/0%/4%  held 1  y1 -0.379% (123) y2 +0.033% (102)  stress -0.292%  risk med +1.41% (<cost 2%)  skipped 22
+  short R2 X2 trades   225 (0.5/instrument-year)  win 16%  gross -0.089%  net -0.189% [-0.769%, +0.451%]  avg win +8.12% loss -1.72%  PF 0.87  target/stop/rsi/time 0%/83%/6%/11%  held 2  y1 +0.050% (123) y2 -0.478% (102)  stress -0.289%  risk med +1.41% (<cost 2%)  skipped 22
+  long  R0 X1 trades  1651 (3.9/instrument-year)  win 28%  gross -0.089%  net -0.189% [-0.453%, +0.092%]  avg win +3.58% loss -1.65%  PF 0.84  target/stop/rsi/time 27%/71%/0%/2%  held 0  y1 -0.288% (836) y2 -0.088% (815)  stress -0.289%  risk med +1.24% (<cost 2%)  skipped 164
+  long  R0 X2 trades  1614 (3.8/instrument-year)  win 14%  gross -0.117%  net -0.217% [-0.545%, +0.140%]  avg win +8.44% loss -1.63%  PF 0.85  target/stop/rsi/time 0%/85%/8%/7%  held 1  y1 -0.285% (817) y2 -0.148% (797)  stress -0.317%  risk med +1.25% (<cost 2%)  skipped 164
+  long  R1 X1 trades  1651 (3.9/instrument-year)  win 28%  gross -0.089%  net -0.189% [-0.453%, +0.092%]  avg win +3.58% loss -1.65%  PF 0.84  target/stop/rsi/time 27%/71%/0%/2%  held 0  y1 -0.288% (836) y2 -0.088% (815)  stress -0.289%  risk med +1.24% (<cost 2%)  skipped 164
+  long  R1 X2 trades  1614 (3.8/instrument-year)  win 14%  gross -0.117%  net -0.217% [-0.545%, +0.140%]  avg win +8.44% loss -1.63%  PF 0.85  target/stop/rsi/time 0%/85%/8%/7%  held 1  y1 -0.285% (817) y2 -0.148% (797)  stress -0.317%  risk med +1.25% (<cost 2%)  skipped 164
+  long  R2 X1 trades   206 (0.5/instrument-year)  win 25%  gross -0.365%  net -0.465% [-0.999%, +0.095%]  avg win +3.72% loss -1.84%  PF 0.66  target/stop/rsi/time 24%/74%/0%/2%  held 0  y1 -0.615% (103) y2 -0.315% (103)  stress -0.565%  risk med +1.34% (<cost 0%)  skipped 19
+  long  R2 X2 trades   206 (0.5/instrument-year)  win 14%  gross +0.268%  net +0.168% [-0.763%, +1.204%]  avg win +12.28% loss -1.74%  PF 1.11  target/stop/rsi/time 0%/85%/9%/6%  held 1  y1 +0.026% (103) y2 +0.309% (103)  stress +0.068%  risk med +1.34% (<cost 0%)  skipped 19
+
+== T1 daily, indices
+  short R0 X1 trades    15 (3.8/instrument-year)  win 20%  gross -0.151%  net -0.201% [-0.545%, +0.190%]  avg win +1.07% loss -0.52%  PF 0.52  target/stop/rsi/time 20%/80%/0%/0%  held 0  y1 -0.043% (11) y2 -0.636% (4)  stress -0.251%  risk med +0.44% (<cost 0%)  skipped 5
+  short R0 X2 trades    15 (3.8/instrument-year)  win 7%  gross -0.172%  net -0.222% [-0.670%, +0.463%]  avg win +4.31% loss -0.55%  PF 0.56  target/stop/rsi/time 0%/93%/7%/0%  held 0  y1 -0.071% (11) y2 -0.636% (4)  stress -0.272%  risk med +0.44% (<cost 0%)  skipped 5
+  short R1 X1 trades    15 (3.8/instrument-year)  win 20%  gross -0.151%  net -0.201% [-0.545%, +0.190%]  avg win +1.07% loss -0.52%  PF 0.52  target/stop/rsi/time 20%/80%/0%/0%  held 0  y1 -0.043% (11) y2 -0.636% (4)  stress -0.251%  risk med +0.44% (<cost 0%)  skipped 5
+  short R1 X2 trades    15 (3.8/instrument-year)  win 7%  gross -0.172%  net -0.222% [-0.670%, +0.463%]  avg win +4.31% loss -0.55%  PF 0.56  target/stop/rsi/time 0%/93%/7%/0%  held 0  y1 -0.071% (11) y2 -0.636% (4)  stress -0.272%  risk med +0.44% (<cost 0%)  skipped 5
+  short R2 X1 trades     4 (1.0/instrument-year)  win 25%  gross -0.144%  net -0.194% [-0.732%, +0.951%]  avg win +0.95% loss -0.58%  PF 0.55  target/stop/rsi/time 25%/75%/0%/0%  held 0  y1 -0.194% (4) y2 n/a (0)  stress -0.244%  risk med +0.45% (<cost 0%)  skipped 1
+  short R2 X2 trades     4 (1.0/instrument-year)  win 0%  gross -0.587%  net -0.637% [-0.817%, -0.266%]  avg win n/a loss -0.64%  PF 0.00  target/stop/rsi/time 0%/100%/0%/0%  held 1  y1 -0.637% (4) y2 n/a (0)  stress -0.687%  risk med +0.45% (<cost 0%)  skipped 1
+  long  R0 X1 trades    17 (4.2/instrument-year)  win 41%  gross +0.592%  net +0.542% [-0.323%, +1.459%]  avg win +2.32% loss -0.70%  PF 2.31  target/stop/rsi/time 41%/59%/0%/0%  held 1  y1 +0.870% (12) y2 -0.244% (5)  stress +0.492%  risk med +0.61% (<cost 0%)  skipped 2
+  long  R0 X2 trades    18 (4.5/instrument-year)  win 33%  gross +1.096%  net +1.046% [-0.327%, +2.665%]  avg win +4.46% loss -0.66%  PF 3.38  target/stop/rsi/time 0%/67%/28%/6%  held 2  y1 +1.124% (13) y2 +0.844% (5)  stress +0.996%  risk med +0.58% (<cost 0%)  skipped 2
+  long  R1 X1 trades    17 (4.2/instrument-year)  win 41%  gross +0.592%  net +0.542% [-0.323%, +1.459%]  avg win +2.32% loss -0.70%  PF 2.31  target/stop/rsi/time 41%/59%/0%/0%  held 1  y1 +0.870% (12) y2 -0.244% (5)  stress +0.492%  risk med +0.61% (<cost 0%)  skipped 2
+  long  R1 X2 trades    18 (4.5/instrument-year)  win 33%  gross +1.096%  net +1.046% [-0.327%, +2.665%]  avg win +4.46% loss -0.66%  PF 3.38  target/stop/rsi/time 0%/67%/28%/6%  held 2  y1 +1.124% (13) y2 +0.844% (5)  stress +0.996%  risk med +0.58% (<cost 0%)  skipped 2
+  long  R2 X1 trades     3 (0.8/instrument-year)  win 67%  gross +0.756%  net +0.706% [-1.583%, +2.750%]  avg win +1.85% loss -1.58%  PF 2.34  target/stop/rsi/time 67%/33%/0%/0%  held 3  y1 +2.750% (1) y2 -0.316% (2)  stress +0.656%  risk med +1.21% (<cost 0%)  skipped 0
+  long  R2 X2 trades     3 (0.8/instrument-year)  win 33%  gross +0.600%  net +0.550% [-1.583%, +3.782%]  avg win +3.78% loss -1.07%  PF 1.77  target/stop/rsi/time 0%/67%/33%/0%  held 4  y1 +3.782% (1) y2 -1.067% (2)  stress +0.500%  risk med +1.21% (<cost 0%)  skipped 0
+
+== T2 hourly, stocks
+  short R0 X1 trades  1786 (22.3/instrument-year)  win 32%  gross -0.010%  net -0.110% [-0.132%, -0.089%]  avg win +0.42% loss -0.36%  PF 0.55  target/stop/rsi/time 17%/53%/0%/30%  held 0  y1 -0.106% (901) y2 -0.114% (885)  stress -0.210%  risk med +0.30% (<cost 17%)  skipped 21
+  short R0 X2 trades  1786 (22.3/instrument-year)  win 29%  gross +0.006%  net -0.094% [-0.118%, -0.070%]  avg win +0.55% loss -0.35%  PF 0.62  target/stop/rsi/time 0%/55%/1%/44%  held 1  y1 -0.090% (901) y2 -0.098% (885)  stress -0.194%  risk med +0.30% (<cost 17%)  skipped 21
+  short R1 X1 trades  1785 (22.3/instrument-year)  win 31%  gross -0.010%  net -0.110% [-0.132%, -0.089%]  avg win +0.42% loss -0.36%  PF 0.55  target/stop/rsi/time 17%/53%/0%/30%  held 0  y1 -0.106% (901) y2 -0.114% (884)  stress -0.210%  risk med +0.30% (<cost 17%)  skipped 20
+  short R1 X2 trades  1785 (22.3/instrument-year)  win 29%  gross +0.005%  net -0.095% [-0.118%, -0.071%]  avg win +0.55% loss -0.35%  PF 0.62  target/stop/rsi/time 0%/55%/1%/44%  held 1  y1 -0.090% (901) y2 -0.099% (884)  stress -0.195%  risk med +0.30% (<cost 17%)  skipped 20
+  short R2 X1 trades   146 (1.8/instrument-year)  win 31%  gross -0.019%  net -0.119% [-0.187%, -0.057%]  avg win +0.40% loss -0.35%  PF 0.51  target/stop/rsi/time 16%/53%/0%/30%  held 0  y1 -0.151% (74) y2 -0.086% (72)  stress -0.219%  risk med +0.28% (<cost 19%)  skipped 2
+  short R2 X2 trades   146 (1.8/instrument-year)  win 27%  gross -0.003%  net -0.103% [-0.189%, -0.005%]  avg win +0.54% loss -0.35%  PF 0.59  target/stop/rsi/time 0%/56%/0%/44%  held 1  y1 -0.092% (74) y2 -0.114% (72)  stress -0.203%  risk med +0.28% (<cost 19%)  skipped 2
+  long  R0 X1 trades  1793 (22.4/instrument-year)  win 29%  gross -0.023%  net -0.123% [-0.145%, -0.099%]  avg win +0.44% loss -0.35%  PF 0.50  target/stop/rsi/time 16%/58%/0%/26%  held 0  y1 -0.133% (909) y2 -0.112% (884)  stress -0.223%  risk med +0.28% (<cost 18%)  skipped 13
+  long  R0 X2 trades  1793 (22.4/instrument-year)  win 25%  gross -0.019%  net -0.119% [-0.146%, -0.090%]  avg win +0.54% loss -0.34%  PF 0.53  target/stop/rsi/time 0%/60%/0%/40%  held 0  y1 -0.131% (909) y2 -0.108% (884)  stress -0.219%  risk med +0.28% (<cost 18%)  skipped 13
+  long  R1 X1 trades  1787 (22.3/instrument-year)  win 29%  gross -0.023%  net -0.123% [-0.145%, -0.099%]  avg win +0.44% loss -0.35%  PF 0.50  target/stop/rsi/time 16%/58%/0%/26%  held 0  y1 -0.133% (909) y2 -0.112% (878)  stress -0.223%  risk med +0.28% (<cost 17%)  skipped 13
+  long  R1 X2 trades  1787 (22.3/instrument-year)  win 25%  gross -0.020%  net -0.120% [-0.146%, -0.090%]  avg win +0.54% loss -0.34%  PF 0.53  target/stop/rsi/time 0%/60%/0%/40%  held 0  y1 -0.131% (909) y2 -0.108% (878)  stress -0.220%  risk med +0.28% (<cost 17%)  skipped 13
+  long  R2 X1 trades   277 (3.5/instrument-year)  win 28%  gross -0.056%  net -0.156% [-0.222%, -0.095%]  avg win +0.45% loss -0.39%  PF 0.44  target/stop/rsi/time 15%/59%/0%/26%  held 0  y1 -0.190% (124) y2 -0.128% (153)  stress -0.256%  risk med +0.31% (<cost 16%)  skipped 1
+  long  R2 X2 trades   277 (3.5/instrument-year)  win 25%  gross -0.043%  net -0.143% [-0.215%, -0.073%]  avg win +0.58% loss -0.38%  PF 0.50  target/stop/rsi/time 0%/61%/0%/38%  held 0  y1 -0.170% (124) y2 -0.121% (153)  stress -0.243%  risk med +0.31% (<cost 16%)  skipped 1
+
+== T2 hourly, indices
+  short R0 X1 trades    89 (22.2/instrument-year)  win 35%  gross +0.039%  net -0.011% [-0.058%, +0.037%]  avg win +0.23% loss -0.14%  PF 0.88  target/stop/rsi/time 19%/56%/0%/25%  held 0  y1 -0.053% (40) y2 +0.023% (49)  stress -0.061%  risk med +0.12% (<cost 26%)  skipped 1
+  short R0 X2 trades    89 (22.2/instrument-year)  win 31%  gross +0.038%  net -0.012% [-0.059%, +0.035%]  avg win +0.26% loss -0.14%  PF 0.87  target/stop/rsi/time 0%/58%/1%/40%  held 0  y1 -0.026% (40) y2 -0.001% (49)  stress -0.062%  risk med +0.12% (<cost 26%)  skipped 1
+  short R1 X1 trades    89 (22.2/instrument-year)  win 35%  gross +0.039%  net -0.011% [-0.058%, +0.037%]  avg win +0.23% loss -0.14%  PF 0.88  target/stop/rsi/time 19%/56%/0%/25%  held 0  y1 -0.053% (40) y2 +0.023% (49)  stress -0.061%  risk med +0.12% (<cost 26%)  skipped 1
+  short R1 X2 trades    89 (22.2/instrument-year)  win 31%  gross +0.038%  net -0.012% [-0.059%, +0.035%]  avg win +0.26% loss -0.14%  PF 0.87  target/stop/rsi/time 0%/58%/1%/40%  held 0  y1 -0.026% (40) y2 -0.001% (49)  stress -0.062%  risk med +0.12% (<cost 26%)  skipped 1
+  short R2 X1 trades    10 (2.5/instrument-year)  win 10%  gross -0.027%  net -0.077% [-0.212%, +0.017%]  avg win +0.28% loss -0.12%  PF 0.26  target/stop/rsi/time 10%/50%/0%/40%  held 0  y1 -0.015% (5) y2 -0.140% (5)  stress -0.127%  risk med +0.18% (<cost 30%)  skipped 1
+  short R2 X2 trades    10 (2.5/instrument-year)  win 0%  gross -0.058%  net -0.108% [-0.220%, -0.050%]  avg win n/a loss -0.11%  PF 0.00  target/stop/rsi/time 0%/50%/0%/50%  held 0  y1 -0.075% (5) y2 -0.140% (5)  stress -0.158%  risk med +0.18% (<cost 30%)  skipped 1
+  long  R0 X1 trades    90 (22.5/instrument-year)  win 30%  gross -0.053%  net -0.103% [-0.148%, -0.061%]  avg win +0.17% loss -0.22%  PF 0.33  target/stop/rsi/time 16%/58%/0%/27%  held 0  y1 -0.080% (40) y2 -0.121% (50)  stress -0.153%  risk med +0.17% (<cost 14%)  skipped 1
+  long  R0 X2 trades    90 (22.5/instrument-year)  win 27%  gross -0.052%  net -0.102% [-0.149%, -0.059%]  avg win +0.20% loss -0.21%  PF 0.34  target/stop/rsi/time 0%/60%/0%/40%  held 0  y1 -0.088% (40) y2 -0.114% (50)  stress -0.152%  risk med +0.17% (<cost 14%)  skipped 1
+  long  R1 X1 trades    90 (22.5/instrument-year)  win 30%  gross -0.053%  net -0.103% [-0.148%, -0.061%]  avg win +0.17% loss -0.22%  PF 0.33  target/stop/rsi/time 16%/58%/0%/27%  held 0  y1 -0.080% (40) y2 -0.121% (50)  stress -0.153%  risk med +0.17% (<cost 14%)  skipped 1
+  long  R1 X2 trades    90 (22.5/instrument-year)  win 27%  gross -0.052%  net -0.102% [-0.149%, -0.059%]  avg win +0.20% loss -0.21%  PF 0.34  target/stop/rsi/time 0%/60%/0%/40%  held 0  y1 -0.088% (40) y2 -0.114% (50)  stress -0.152%  risk med +0.17% (<cost 14%)  skipped 1
+  long  R2 X1 trades    17 (4.2/instrument-year)  win 29%  gross -0.090%  net -0.140% [-0.262%, -0.015%]  avg win +0.14% loss -0.26%  PF 0.23  target/stop/rsi/time 24%/59%/0%/18%  held 0  y1 -0.082% (7) y2 -0.181% (10)  stress -0.190%  risk med +0.16% (<cost 18%)  skipped 0
+  long  R2 X2 trades    17 (4.2/instrument-year)  win 29%  gross -0.091%  net -0.141% [-0.265%, -0.017%]  avg win +0.15% loss -0.26%  PF 0.24  target/stop/rsi/time 0%/65%/0%/35%  held 1  y1 -0.117% (7) y2 -0.158% (10)  stress -0.191%  risk med +0.16% (<cost 18%)  skipped 0
+
+Pre-registered verdicts (R1, exit X1, stocks; primary = short, long = mirror):
+  T1 short net -0.068%; random entries with the same stop and target: median -0.068%, 5-95 % -0.177%..+0.059%, p = 0.502 (needs < 0.025) | P1 False P2 False P3 False -> not validated
+  T1 long  net -0.189%; random entries with the same stop and target: median -0.234%, 5-95 % -0.349%..-0.118%, p = 0.253 (needs < 0.025) | P1 False P2 False P3 False -> mirror
+  T2 short net -0.110%; random entries with the same stop and target: median -0.104%, 5-95 % -0.121%..-0.088%, p = 0.737 (needs < 0.025) | P1 False P2 False P3 False -> not validated
+  T2 long  net -0.123%; random entries with the same stop and target: median -0.121%, 5-95 % -0.136%..-0.105%, p = 0.572 (needs < 0.025) | P1 False P2 False P3 False -> mirror
+
+Arm comparisons (stocks; difference in mean net per trade, month-resampled 95 % interval):
+  T1 short X1 R1 - R0: +0.000% [+0.000%, +0.000%]  (1598 vs 1598 trades)
+  T1 short X1 R2 - R1: -0.124% [-0.538%, +0.268%]  (225 vs 1598 trades)
+  T1 short X2 R1 - R0: +0.000% [+0.000%, +0.000%]  (1569 vs 1569 trades)
+  T1 short X2 R2 - R1: -0.053% [-0.609%, +0.519%]  (225 vs 1569 trades)
+  T1 long  X1 R1 - R0: +0.000% [+0.000%, +0.000%]  (1651 vs 1651 trades)
+  T1 long  X1 R2 - R1: -0.275% [-0.715%, +0.147%]  (206 vs 1651 trades)
+  T1 long  X2 R1 - R0: +0.000% [+0.000%, +0.000%]  (1614 vs 1614 trades)
+  T1 long  X2 R2 - R1: +0.385% [-0.382%, +1.193%]  (206 vs 1614 trades)
+  T2 short X1 R1 - R0: -0.000% [-0.001%, +0.000%]  (1785 vs 1786 trades)
+  T2 short X1 R2 - R1: -0.008% [-0.075%, +0.053%]  (146 vs 1785 trades)
+  T2 short X2 R1 - R0: -0.001% [-0.002%, +0.000%]  (1785 vs 1786 trades)
+  T2 short X2 R2 - R1: -0.009% [-0.088%, +0.081%]  (146 vs 1785 trades)
+  T2 long  X1 R1 - R0: +0.000% [-0.001%, +0.001%]  (1787 vs 1793 trades)
+  T2 long  X1 R2 - R1: -0.033% [-0.094%, +0.023%]  (277 vs 1787 trades)
+  T2 long  X2 R1 - R0: -0.000% [-0.002%, +0.001%]  (1787 vs 1793 trades)
+  T2 long  X2 R2 - R1: -0.023% [-0.092%, +0.043%]  (277 vs 1787 trades)
+
+Equal-slice portfolios, R1 X1 (idle money earns nothing; daily trades marked at each close):
+  T1_stocks_short  total -0.6%  max drawdown -1.9%
+  T1_stocks_long   total -1.6%  max drawdown -1.7%
+  T2_stocks_short  total -4.8%  max drawdown -4.8%
+  T2_stocks_long   total -5.3%  max drawdown -5.4%
+  BH_210           total +17.9%  max drawdown -17.3%
+  BH_40            total +9.3%  max drawdown -12.7%
