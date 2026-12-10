@@ -1,0 +1,34 @@
+K1  IBS, ATR(10) and Supertrend(10, 3) against loops written independently (the flip as the close crossing the previous Supertrend value)
+    22 daily and weekly series: largest differences IBS 0.0e+00, ATR 1.8e-12, Supertrend 7.3e-12; bars with a different trend: 0
+    -> pass
+
+K2  IBS signals and fills on a hand-built series
+    E1 (signal bar, exit bar): [(1, 3), (6, 10), (11, 15)] expected [(1, 3), (6, 10), (11, 15)] (0.10 and 0.90 exactly do not count; a flat day is skipped; the last trade ends with the window) ok
+    E2 fills at the next open (entries [2, 7, 12], exits [4, 11, 15]; the open trade is valued at the last close) ok
+    -> pass
+
+K2b Supertrend turns on real data: every turn up is a close above the previous Supertrend value while it was a down-trend, and no close did so without a turn (and the mirror for turns down)
+    22 series: 0 bars disagree
+    -> pass
+
+K3  no look-ahead: data cut at random dates; trades finished by the cut must be unchanged
+    15 cuts on 5 instruments (daily and weekly): 386 finished trades compared, 0 cells differ, 0 finished trades only in the cut data
+    -> pass
+
+K4  trades against a bar-by-bar loop (both strategies, daily and weekly, both executions); slices; the null
+    604 trades compared: 0 cells differ
+    slices: final value = product of (1 + net) and mark-to-market inside a trade: 0 failures
+    null: one run reproduced by a loop (-0.3187% vs -0.3187%), every random hold inside the window: ok
+    -> pass
+
+K5  printed trades, Nifty 50, for checking by hand
+  IBS, daily, E1: 19 trades; first four:
+    buy 2024-12-20 at 23587.50 (H 24065.80 L 23537.35 C 23587.50, IBS 0.095) -> sell 2025-01-02 at 24188.65 (IBS 0.920); days in between with IBS: 0.48, 0.23, 0.48, 0.09, 0.14, 0.80, 0.69 | +2.55%
+    buy 2025-02-28 at 22124.70 (H 22450.35 L 22104.85 C 22124.70, IBS 0.057) -> sell 2025-03-06 at 22544.70 (IBS 0.962); days in between with IBS: 0.45, 0.84, 0.82 | +1.90%
+    buy 2025-04-01 at 23165.70 (H 23565.15 L 23136.40 C 23165.70, IBS 0.068) -> sell 2025-04-02 at 23332.35 (IBS 0.908); days in between with IBS:  | +0.72%
+    buy 2025-05-13 at 24578.35 (H 24973.80 L 24547.50 C 24578.35, IBS 0.072) -> sell 2025-05-15 at 25062.10 (IBS 0.913); days in between with IBS: 0.57 | +1.97%
+  Supertrend(10, 3), weekly, E1: 2 trades
+    signal week ending 2025-05-02: close 24346.70 vs previous Supertrend 24209.45 (trend -1 -> +1) | buy 24346.70, signal 2026-03-06 at 24450.45 | +0.43%
+    signal week ending 2026-11-06: close 25030.35 vs previous Supertrend 24195.77 (trend -1 -> +1) | buy 25030.35, end 2026-12-09 at 25963.35 | +3.73%
+
+All checks pass.

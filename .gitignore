@@ -198,3 +198,6 @@ research/rsi_adx/results/*.parquet
 
 # Nifty VWAP + EMA breakout study: large trade tables
 research/vwap_ema_breakout/results/*.parquet
+
+# IBS + Supertrend study: large trade tables
+research/ibs_supertrend/results/*.parquet

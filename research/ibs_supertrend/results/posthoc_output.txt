@@ -1,0 +1,13 @@
+Next day's return after each IBS level, window 10 Dec 2024 - 9 Dec 2026 (post-hoc; close to close, before costs). Excess = minus the all-days average; interval resamples calendar months.
+  NIFTY     IBS below 0.1 (the entry)      37 days (7%)  next day -0.140%  excess -0.155% [-0.415%, +0.081%]
+  NIFTY     IBS 0.1 to 0.5                208 days (42%)  next day -0.015%  excess -0.029% [-0.123%, +0.064%]
+  NIFTY     IBS 0.5 to 0.9                189 days (38%)  next day +0.052%  excess +0.038% [-0.093%, +0.158%]
+  NIFTY     IBS above 0.9 (the exit)       61 days (12%)  next day +0.092%  excess +0.077% [-0.146%, +0.297%]
+  BANKNIFTY IBS below 0.1 (the entry)      27 days (5%)  next day +0.054%  excess +0.012% [-0.433%, +0.592%]
+  BANKNIFTY IBS 0.1 to 0.5                215 days (43%)  next day +0.015%  excess -0.027% [-0.126%, +0.070%]
+  BANKNIFTY IBS 0.5 to 0.9                188 days (38%)  next day +0.048%  excess +0.006% [-0.147%, +0.156%]
+  BANKNIFTY IBS above 0.9 (the exit)       65 days (13%)  next day +0.109%  excess +0.067% [-0.225%, +0.307%]
+  stocks    IBS below 0.1 (the entry)    7725 days (7%)  next day +0.069%  excess +0.034% [-0.139%, +0.186%]
+  stocks    IBS 0.1 to 0.5              45644 days (44%)  next day -0.003%  excess -0.039% [-0.145%, +0.062%]
+  stocks    IBS 0.5 to 0.9              41888 days (41%)  next day +0.076%  excess +0.041% [-0.081%, +0.157%]
+  stocks    IBS above 0.9 (the exit)     7835 days (8%)  next day +0.008%  excess -0.028% [-0.220%, +0.174%]
