@@ -1,0 +1,24 @@
+Volume Profile + FVG checks
+
+PASS  C1 hand-built profile: POC row 10, value area rows 9-11, HVN row 10 (ok); 50 real windows sum to their volume, max rel diff 2.2e-16
+PASS  C2 trades from data cut at 8 random times (4 stocks, both timeframes, 3 arms, both sides) equal the full-data trades that ended before the cut: 3841 trades compared, 0 mismatching sets
+PASS  C3 hand-built sequences: gap through stop ok; stop and target in one bar ok; gap open into the zone ok; target before retest ok; time exit ok; target and limit in one bar cancels ok; bar-0 target: limit ignores, open takes ok; short gap through stop ok
+PASS  C4 vectorised exits vs a step-by-step reference, 2000 random brackets on real bars (5 stocks, both timeframes, both sides, limit and open fills): 0 differ
+PASS  C5 RELIANCE trade listings printed below for a manual check
+
+5 of 5 checks passed.
+
+T1 RELIANCE, A1 long: first 4 of 35 trades
+  candles 2025-01-30 11:30:00..2025-01-30 12:00:00: H1 1249.00 L1 1244.75 C1 1248.00 | C2 1252.25 > O2 1248.00 | L3 1251.05 C3 1253.00 | VAL 1220.77 VAH 1250.29 high 1273.00
+    order buy 1251.05? stop 1244.75 target 1273.00 -> filled 2025-01-30T12:45:00.000000 at 1251.05, exit 2025-01-30T15:00:00.000000 at 1252.45 (time), R +0.22
+  candles 2025-03-19 12:30:00..2025-03-19 13:00:00: H1 1247.95 L1 1244.00 C1 1246.55 | C2 1251.95 > O2 1246.70 | L3 1248.90 C3 1251.00 | VAL 1235.69 VAH 1249.92 high 1264.15
+    order buy 1248.90? stop 1244.00 target 1264.15 -> filled 2025-03-19T13:45:00.000000 at 1248.90, exit 2025-03-19T15:00:00.000000 at 1247.95 (time), R -0.19
+  candles 2025-03-28 10:15:00..2025-03-28 10:45:00: H1 1286.85 L1 1282.75 C1 1286.80 | C2 1292.30 > O2 1286.80 | L3 1292.15 C3 1292.20 | VAL 1273.62 VAH 1291.47 high 1307.70
+    order buy 1292.15? stop 1282.75 target 1307.70 -> filled 2025-03-28T11:00:00.000000 at 1292.15, exit 2025-03-28T12:30:00.000000 at 1282.75 (stop), R -1.00
+  candles 2025-04-17 13:30:00..2025-04-17 14:00:00: H1 1270.50 L1 1266.09 C1 1269.80 | C2 1274.00 > O2 1269.80 | L3 1274.00 C3 1275.00 | VAL 1197.90 VAH 1270.50 high 1270.50
+    order buy 1274.00? stop 1266.09 target 1289.82 -> filled 2025-04-17T14:15:00.000000 at 1274.00, exit 2025-04-17T15:00:00.000000 at 1273.50 (time), R -0.06
+T2 RELIANCE, A1 long: first 4 of 2 trades
+  candles 2025-03-20 00:00:00..2025-03-24 00:00:00: H1 1273.00 L1 1250.05 C1 1269.15 | C2 1276.35 > O2 1275.00 | L3 1284.25 C3 1302.10 | VAL 1205.58 VAH 1269.33 high 1326.00
+    order buy 1284.25? stop 1250.05 target 1326.00 -> filled 2025-03-25T00:00:00.000000 at 1284.25, exit 2025-04-01T00:00:00.000000 at 1250.05 (stop), R -1.00
+  candles 2025-06-25 00:00:00..2025-06-27 00:00:00: H1 1472.40 L1 1460.50 C1 1467.30 | C2 1495.30 > O2 1469.10 | L3 1496.90 C3 1515.40 | VAL 1294.92 VAH 1475.00 high 1475.00
+    order buy 1496.90? stop 1460.50 target 1569.70 -> filled 2025-06-30T00:00:00.000000 at 1496.90, exit 2025-07-21T00:00:00.000000 at 1460.50 (stop), R -1.00

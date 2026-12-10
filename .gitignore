@@ -180,3 +180,6 @@ research/oversold_system/results/*.npy
 research/vwap_profile/results/*.pkl
 research/vwap_profile/results/*.parquet
 research/vwap_profile/results/*.npy
+
+# VP + FVG study: large trade tables
+research/vp_fvg/results/*.parquet
