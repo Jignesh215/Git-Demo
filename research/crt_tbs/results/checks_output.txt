@@ -1,0 +1,24 @@
+CRT + TBS checks
+
+PASS  K1 sweep below, body inside: CRT and TBS long ok; gap below, close inside: CRT only ok; outside candle: no long, no short ok; outside candle: no short ok; no sweep: no signal ok; close below the range: no signal ok; sweep above, body inside: short ok; entry 97 at candle 3, stop 94, target 105, exit at the 104 close ok; target reached inside candle 3 ok; candle 3 opens below the stop: skipped ok
+PASS  K2 100 random hourly candles (Nifty, Bank Nifty, 2 stocks) vs their 5-minute bars: max diff 0.0
+PASS  K3 trades from data cut at 6 random times (3 instruments, daily and hourly, both arms, exits and sides) equal the full-data trades that ended before the cut: 8546 compared, 0 mismatches
+PASS  K4 vectorised exits vs a step-by-step reference, 1200 random brackets (daily and hourly, both exits, both sides): 0 differ
+PASS  K5 trade listings printed below for a manual check
+
+5 of 5 checks passed.
+
+T1 RELIANCE TBS long X1: first 3 of 48 trades
+  c1 2025-01-21 00:00:00 H 1313.00 L 1270.20 | c2 O 1278.30 H 1282.90 L 1268.70 C 1277.10 | c3 O 1270.00 H 1277.35 L 1261.60 C 1263.65
+    entry 1270.00 stop 1268.70 target 1313.00 -> exit 1268.70 (stop), net -0.402%
+  c1 2025-02-01 00:00:00 H 1270.55 L 1241.00 | c2 O 1251.00 H 1256.00 L 1237.55 C 1245.90 | c3 O 1248.05 H 1288.80 L 1246.60 C 1285.20
+    entry 1248.05 stop 1237.55 target 1270.55 -> exit 1270.55 (target), net +1.503%
+  c1 2025-02-13 00:00:00 H 1228.00 L 1212.00 | c2 O 1219.00 H 1224.00 L 1205.45 C 1217.25 | c3 O 1211.10 H 1227.50 L 1204.50 C 1224.90
+    entry 1211.10 stop 1205.45 target 1228.00 -> exit 1205.45 (stop), net -0.767%
+T2 RELIANCE TBS short X1: first 3 of 321 trades
+  c1 2024-12-10 10:15:00 H 1290.35 L 1285.60 | c2 O 1289.45 H 1293.45 L 1288.20 C 1288.40 | c3 O 1288.45 H 1288.45 L 1281.70 C 1282.15
+    entry 1288.45 stop 1293.45 target 1285.60 -> exit 1285.60 (target), net +0.121%
+  c1 2024-12-11 10:15:00 H 1286.30 L 1281.00 | c2 O 1282.25 H 1288.00 L 1281.75 C 1284.00 | c3 O 1283.95 H 1284.70 L 1281.60 C 1283.20
+    entry 1283.95 stop 1288.00 target 1281.00 -> exit 1283.20 (time), net -0.042%
+  c1 2024-12-18 09:15:00 H 1258.50 L 1240.65 | c2 O 1253.25 H 1259.95 L 1251.80 C 1253.45 | c3 O 1253.45 H 1256.50 L 1251.20 C 1252.05
+    entry 1253.45 stop 1259.95 target 1240.65 -> exit 1252.05 (time), net +0.012%

@@ -186,3 +186,6 @@ research/vp_fvg/results/*.parquet
 
 # Extreme distance from VWAP study: large trade tables
 research/vwap_extreme/results/*.parquet
+
+# CRT + TBS study: large trade tables
+research/crt_tbs/results/*.parquet

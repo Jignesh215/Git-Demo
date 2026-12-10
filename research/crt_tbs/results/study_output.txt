@@ -1,0 +1,66 @@
+CRT + TBS study. Window 2024-12-10 to 2026-12-09. Daily: 210 stocks + Nifty, Bank Nifty; hourly: 40 stocks + Nifty, Bank Nifty.
+Costs: daily stocks 0.30 % (futures 0.10 %), hourly stocks 0.10 % (stress 0.20 %), indices 0.05 % (stress 0.10 %).
+
+== T1 daily, stocks
+  long  CRT X1 trades  14850  win 36%  gross -0.114%  net -0.414% [-0.471%, -0.355%]  avg win +0.93% loss -1.16%  PF 0.45  target/stop/time 26%/40%/35%  y1 -0.422% (7500) y2 -0.406% (7350)  alt cost -0.214%  risk +1.65% reward +1.91%  skipped 1447
+  long  CRT X2 trades  14131  win 39%  gross -0.124%  net -0.424% [-0.530%, -0.316%]  avg win +1.36% loss -1.57%  PF 0.56  target/stop/time 41%/56%/3%  y1 -0.451% (7144) y2 -0.397% (6987)  alt cost -0.224%  risk +1.67% reward +1.94%  skipped 1447
+  long  TBS X1 trades  12658  win 35%  gross -0.104%  net -0.404% [-0.455%, -0.351%]  avg win +0.94% loss -1.13%  PF 0.45  target/stop/time 25%/41%/34%  y1 -0.406% (6443) y2 -0.402% (6215)  alt cost -0.204%  risk +1.52% reward +1.90%  skipped 1227
+  long  TBS X2 trades  12147  win 38%  gross -0.118%  net -0.418% [-0.521%, -0.316%]  avg win +1.35% loss -1.50%  PF 0.55  target/stop/time 39%/58%/3%  y1 -0.439% (6181) y2 -0.396% (5966)  alt cost -0.218%  risk +1.54% reward +1.93%  skipped 1227
+  short CRT X1 trades  15563  win 41%  gross +0.060%  net -0.240% [-0.303%, -0.166%]  avg win +0.98% loss -1.09%  PF 0.63  target/stop/time 27%/38%/35%  y1 -0.192% (8071) y2 -0.292% (7492)  alt cost -0.040%  risk +1.49% reward +2.07%  skipped 1552
+  short CRT X2 trades  14871  win 42%  gross +0.060%  net -0.240% [-0.341%, -0.122%]  avg win +1.46% loss -1.48%  PF 0.72  target/stop/time 43%/55%/3%  y1 -0.210% (7697) y2 -0.272% (7174)  alt cost -0.040%  risk +1.50% reward +2.10%  skipped 1552
+  short TBS X1 trades  12164  win 41%  gross +0.063%  net -0.237% [-0.305%, -0.161%]  avg win +0.98% loss -1.07%  PF 0.63  target/stop/time 27%/40%/33%  y1 -0.192% (6391) y2 -0.286% (5773)  alt cost -0.037%  risk +1.40% reward +2.05%  skipped 1335
+  short TBS X2 trades  11759  win 42%  gross +0.074%  net -0.226% [-0.325%, -0.112%]  avg win +1.44% loss -1.41%  PF 0.73  target/stop/time 42%/56%/2%  y1 -0.201% (6150) y2 -0.253% (5609)  alt cost -0.026%  risk +1.41% reward +2.07%  skipped 1335
+
+== T1 daily, indices
+  long  CRT X1 trades    120  win 37%  gross -0.028%  net -0.078% [-0.137%, -0.001%]  avg win +0.42% loss -0.37%  PF 0.66  target/stop/time 29%/38%/32%  y1 -0.112% (58) y2 -0.047% (62)  alt cost -0.128%  risk +0.72% reward +0.71%  skipped 24
+  long  CRT X2 trades    114  win 42%  gross -0.105%  net -0.155% [-0.261%, -0.036%]  avg win +0.54% loss -0.66%  PF 0.59  target/stop/time 43%/55%/2%  y1 -0.160% (57) y2 -0.151% (57)  alt cost -0.205%  risk +0.74% reward +0.73%  skipped 24
+  long  TBS X1 trades     88  win 41%  gross +0.025%  net -0.025% [-0.110%, +0.081%]  avg win +0.42% loss -0.33%  PF 0.87  target/stop/time 33%/33%/34%  y1 -0.037% (39) y2 -0.016% (49)  alt cost -0.075%  risk +0.69% reward +0.69%  skipped 16
+  long  TBS X2 trades     82  win 45%  gross -0.075%  net -0.125% [-0.274%, +0.040%]  avg win +0.53% loss -0.66%  PF 0.65  target/stop/time 46%/51%/2%  y1 -0.101% (38) y2 -0.146% (44)  alt cost -0.175%  risk +0.72% reward +0.71%  skipped 16
+  short CRT X1 trades    121  win 45%  gross +0.036%  net -0.014% [-0.115%, +0.090%]  avg win +0.46% loss -0.40%  PF 0.94  target/stop/time 24%/33%/43%  y1 +0.030% (60) y2 -0.056% (61)  alt cost -0.064%  risk +0.65% reward +0.85%  skipped 29
+  short CRT X2 trades    113  win 42%  gross -0.008%  net -0.058% [-0.213%, +0.101%]  avg win +0.69% loss -0.61%  PF 0.83  target/stop/time 43%/54%/3%  y1 -0.025% (56) y2 -0.091% (57)  alt cost -0.108%  risk +0.65% reward +0.87%  skipped 29
+  short TBS X1 trades     76  win 41%  gross -0.003%  net -0.053% [-0.172%, +0.069%]  avg win +0.46% loss -0.41%  PF 0.78  target/stop/time 25%/41%/34%  y1 -0.017% (38) y2 -0.089% (38)  alt cost -0.103%  risk +0.64% reward +0.79%  skipped 22
+  short TBS X2 trades     75  win 41%  gross -0.003%  net -0.053% [-0.221%, +0.129%]  avg win +0.66% loss -0.56%  PF 0.84  target/stop/time 43%/56%/1%  y1 -0.003% (37) y2 -0.101% (38)  alt cost -0.103%  risk +0.63% reward +0.79%  skipped 22
+
+== T2 hourly, stocks
+  long  CRT X1 trades  12939  win 33%  gross -0.013%  net -0.113% [-0.121%, -0.104%]  avg win +0.23% loss -0.28%  PF 0.40  target/stop/time 20%/40%/40%  y1 -0.113% (6533) y2 -0.113% (6406)  alt cost -0.213%  risk +0.35% reward +0.59%  skipped 6
+  long  CRT X2 trades  12464  win 35%  gross -0.020%  net -0.120% [-0.133%, -0.106%]  avg win +0.31% loss -0.35%  PF 0.47  target/stop/time 28%/53%/19%  y1 -0.120% (6276) y2 -0.119% (6188)  alt cost -0.220%  risk +0.36% reward +0.60%  skipped 6
+  long  TBS X1 trades  12914  win 33%  gross -0.013%  net -0.113% [-0.121%, -0.104%]  avg win +0.23% loss -0.28%  PF 0.40  target/stop/time 20%/40%/40%  y1 -0.113% (6518) y2 -0.112% (6396)  alt cost -0.213%  risk +0.35% reward +0.59%  skipped 6
+  long  TBS X2 trades  12442  win 35%  gross -0.019%  net -0.119% [-0.133%, -0.105%]  avg win +0.31% loss -0.35%  PF 0.47  target/stop/time 28%/53%/19%  y1 -0.120% (6264) y2 -0.119% (6178)  alt cost -0.219%  risk +0.36% reward +0.60%  skipped 6
+  short CRT X1 trades  11888  win 36%  gross +0.008%  net -0.092% [-0.101%, -0.084%]  avg win +0.23% loss -0.27%  PF 0.47  target/stop/time 20%/36%/44%  y1 -0.096% (6072) y2 -0.088% (5816)  alt cost -0.192%  risk +0.36% reward +0.61%  skipped 7
+  short CRT X2 trades  11468  win 38%  gross +0.009%  net -0.091% [-0.103%, -0.079%]  avg win +0.32% loss -0.34%  PF 0.57  target/stop/time 30%/49%/22%  y1 -0.090% (5845) y2 -0.092% (5623)  alt cost -0.191%  risk +0.36% reward +0.62%  skipped 7
+  short TBS X1 trades  11855  win 36%  gross +0.008%  net -0.092% [-0.101%, -0.084%]  avg win +0.23% loss -0.27%  PF 0.47  target/stop/time 20%/36%/44%  y1 -0.096% (6056) y2 -0.088% (5799)  alt cost -0.192%  risk +0.36% reward +0.61%  skipped 7
+  short TBS X2 trades  11437  win 38%  gross +0.009%  net -0.091% [-0.103%, -0.079%]  avg win +0.32% loss -0.34%  PF 0.57  target/stop/time 30%/49%/22%  y1 -0.090% (5829) y2 -0.091% (5608)  alt cost -0.191%  risk +0.36% reward +0.62%  skipped 7
+
+== T2 hourly, indices
+  long  CRT X1 trades    650  win 37%  gross +0.000%  net -0.050% [-0.065%, -0.034%]  avg win +0.12% loss -0.15%  PF 0.48  target/stop/time 21%/37%/42%  y1 -0.034% (322) y2 -0.066% (328)  alt cost -0.100%  risk +0.18% reward +0.30%  skipped 1
+  long  CRT X2 trades    635  win 37%  gross -0.001%  net -0.051% [-0.072%, -0.028%]  avg win +0.17% loss -0.18%  PF 0.55  target/stop/time 31%/52%/17%  y1 -0.046% (315) y2 -0.057% (320)  alt cost -0.101%  risk +0.19% reward +0.30%  skipped 1
+  long  TBS X1 trades    646  win 37%  gross +0.000%  net -0.050% [-0.064%, -0.034%]  avg win +0.12% loss -0.15%  PF 0.48  target/stop/time 21%/37%/42%  y1 -0.035% (321) y2 -0.064% (325)  alt cost -0.100%  risk +0.18% reward +0.30%  skipped 1
+  long  TBS X2 trades    631  win 37%  gross -0.001%  net -0.051% [-0.071%, -0.028%]  avg win +0.17% loss -0.18%  PF 0.56  target/stop/time 32%/52%/17%  y1 -0.047% (314) y2 -0.055% (317)  alt cost -0.101%  risk +0.19% reward +0.30%  skipped 1
+  short CRT X1 trades    636  win 37%  gross +0.005%  net -0.045% [-0.061%, -0.029%]  avg win +0.12% loss -0.14%  PF 0.50  target/stop/time 20%/39%/40%  y1 -0.042% (328) y2 -0.047% (308)  alt cost -0.095%  risk +0.18% reward +0.31%  skipped 0
+  short CRT X2 trades    610  win 39%  gross +0.009%  net -0.041% [-0.063%, -0.018%]  avg win +0.19% loss -0.18%  PF 0.64  target/stop/time 33%/53%/14%  y1 -0.034% (319) y2 -0.048% (291)  alt cost -0.091%  risk +0.18% reward +0.31%  skipped 0
+  short TBS X1 trades    630  win 36%  gross +0.005%  net -0.045% [-0.062%, -0.029%]  avg win +0.12% loss -0.14%  PF 0.50  target/stop/time 20%/40%/40%  y1 -0.043% (326) y2 -0.047% (304)  alt cost -0.095%  risk +0.18% reward +0.31%  skipped 0
+  short TBS X2 trades    606  win 39%  gross +0.008%  net -0.042% [-0.064%, -0.019%]  avg win +0.19% loss -0.18%  PF 0.63  target/stop/time 33%/53%/14%  y1 -0.035% (317) y2 -0.049% (289)  alt cost -0.092%  risk +0.18% reward +0.31%  skipped 0
+
+Pre-registered verdicts (TBS, X1, stocks):
+  T1 long  net -0.404%; random entries with the same stop and target: median -0.433%, 5-95 % -0.449%..-0.414%, p = 0.003 (needs < 0.0125) | P1 False P2 True P3 False -> not validated
+  T1 short net -0.237%; random entries with the same stop and target: median -0.297%, 5-95 % -0.316%..-0.277%, p = 0.000 (needs < 0.0125) | P1 False P2 True P3 False -> not validated
+  T2 long  net -0.113%; random entries with the same stop and target: median -0.119%, 5-95 % -0.122%..-0.114%, p = 0.016 (needs < 0.0125) | P1 False P2 False P3 False -> not validated
+  T2 short net -0.092%; random entries with the same stop and target: median -0.110%, 5-95 % -0.114%..-0.105%, p = 0.000 (needs < 0.0125) | P1 False P2 True P3 False -> not validated
+
+TBS minus CRT (stocks; difference in mean net per trade, month-resampled 95 % interval):
+  T1 long  X1: +0.010% [-0.013%, +0.034%]  (TBS 12658 vs CRT 14850 trades)
+  T1 long  X2: +0.006% [-0.022%, +0.037%]  (TBS 12147 vs CRT 14131 trades)
+  T1 short X1: +0.003% [-0.012%, +0.019%]  (TBS 12164 vs CRT 15563 trades)
+  T1 short X2: +0.014% [-0.008%, +0.036%]  (TBS 11759 vs CRT 14871 trades)
+  T2 long  X1: +0.000% [+0.000%, +0.000%]  (TBS 12914 vs CRT 12939 trades)
+  T2 long  X2: +0.000% [+0.000%, +0.001%]  (TBS 12442 vs CRT 12464 trades)
+  T2 short X1: +0.000% [-0.000%, +0.000%]  (TBS 11855 vs CRT 11888 trades)
+  T2 short X2: +0.000% [-0.000%, +0.001%]  (TBS 11437 vs CRT 11468 trades)
+
+Equal-slice portfolios, TBS X1 (idle money earns nothing):
+  T1_stocks_long   total -21.5%  max drawdown -21.6%
+  T1_stocks_short  total -12.7%  max drawdown -13.5%
+  T2_stocks_long   total -30.5%  max drawdown -30.5%
+  T2_stocks_short  total -23.9%  max drawdown -23.9%
+  BH_210           total +17.9%  max drawdown -17.3%
+  BH_40            total +9.3%  max drawdown -12.7%
