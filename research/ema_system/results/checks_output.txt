@@ -1,0 +1,23 @@
+EMA system checks, 210 stocks + 2 indices, window 2024-12-10 to 2026-12-09
+
+PASS  E1 EMA 9/21/50/200 vs loop, 12 stocks + 2 indices: max relative diff 6.8e-16
+PASS  E2 decisions with data cut at 8 random window days vs full data, 40 stocks + 2 indices, 11 systems: 971,740 decisions compared, 0 differ
+PASS  E3 5 systems: slice value vs compounded trades max diff 1.6e-14; portfolio vs mean of slices 1.1e-15
+PASS  E4 null at shift 0 vs system total return, S1-S5: max diff 1.3e-15
+PASS  E5 RELIANCE S4 trade list printed below (6 trades) for a manual check
+
+5 of 5 checks passed.
+
+E5 RELIANCE, S4 complete system: signal close (the bar before the fill) with its EMA values
+  BUY  signal 2025-06-02 close 1413.70 low 1395.60 e9 1420.08 e21 1406.72 e50 1358.35 e200 1328.85 [pullback] -> fill 2025-06-03 open 1422.30
+  SELL signal 2025-07-21 close 1428.60 < e50 1450.68 -> fill 2025-07-22 open 1427.40; net +0.06%
+  BUY  signal 2025-09-16 close 1405.30 low 1398.20 e9 1388.67 e21 1388.48 e50 1401.06 e200 1377.80 [cross] -> fill 2025-09-17 open 1407.00
+  SELL signal 2025-09-22 close 1390.60 < e50 1401.84 -> fill 2025-09-23 open 1391.00; net -1.43%
+  BUY  signal 2025-10-17 close 1416.80 low 1399.10 e9 1387.68 e21 1384.17 e50 1390.62 e200 1378.96 [cross] -> fill 2025-10-20 open 1440.00
+  SELL signal 2026-01-06 close 1507.60 < e50 1526.28 -> fill 2026-01-07 open 1510.00; net +4.55%
+  BUY  signal 2026-02-11 close 1468.70 low 1453.60 e9 1444.05 e21 1443.24 e50 1465.44 e200 1440.42 [cross] -> fill 2026-02-12 open 1470.00
+  SELL signal 2026-02-12 close 1448.90 < e50 1464.79 -> fill 2026-02-13 open 1445.50; net -1.96%
+  BUY  signal 2026-04-29 close 1425.40 low 1391.30 e9 1371.38 e21 1365.08 e50 1383.49 e200 1416.29 [cross] -> fill 2026-04-30 open 1409.00
+  SELL signal 2026-05-11 close 1388.20 < e50 1396.11 -> fill 2026-05-12 open 1392.00; net -1.50%
+  BUY  signal 2026-12-04 close 1341.60 low 1322.60 e9 1356.27 e21 1339.48 e50 1303.18 e200 1318.81 [pullback] -> fill 2026-12-07 open 1337.20
+  END  still held, valued at the last close 2026-12-09 1324.90

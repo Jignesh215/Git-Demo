@@ -1,0 +1,53 @@
+EMA system study. Window 2024-12-10 to 2026-12-09 (496 sessions), 210 stocks, cost 0.30% round trip.
+
+Market: Nifty buy-and-hold +5.3%, max drawdown -15.6%; Nifty closed above its EMA200 on 55% of sessions.
+
+1. Stocks, 0.30 % cost (equal slices, idle cash 0 %)
+  BH  Buy and hold (same stocks)   total +17.9%  a year +8.6%  Sharpe  0.58  maxDD -17.3% (2024-12-11..2025-02-28)  invested 99%  year1 +5.2%  year2 +12.1%
+  S1  9/21                         total +1.3%  a year +0.6%  Sharpe  0.12  maxDD -11.1% (2024-12-16..2025-04-07)  invested 53%  year1 -1.0%  year2 +2.3%
+  S2  21/50                        total +3.9%  a year +1.9%  Sharpe  0.28  maxDD -7.9% (2024-12-16..2025-04-07)  invested 52%  year1 +1.9%  year2 +2.0%
+  S3  50/200                       total +5.5%  a year +2.7%  Sharpe  0.33  maxDD -11.1% (2024-12-16..2025-02-28)  invested 61%  year1 -1.5%  year2 +7.1%
+  S4  Complete system              total +2.6%  a year +1.3%  Sharpe  0.29  maxDD -4.4% (2024-12-16..2025-04-07)  invested 34%  year1 +0.1%  year2 +2.5%
+  S5  Pair chosen by volatility    total +1.2%  a year +0.6%  Sharpe  0.11  maxDD -9.8% (2024-12-16..2025-04-07)  invested 50%  year1 -0.6%  year2 +1.8%
+
+  S1  trades  2449 (start 151.0, open at end 146)  win 30%  mean +0.22% [-1.38%, +1.66%]  median -2.84%  avg win +11.67%  avg loss -4.73%  PF 1.07  held 21.6 sessions
+  S2  trades  1108 (start 86.0, open at end 141)  win 33%  mean +0.86% [-2.21%, +3.42%]  median -3.52%  avg win +16.32%  avg loss -6.70%  PF 1.19  held 46.9 sessions
+  S3  trades   475 (start 149.0, open at end 102)  win 32%  mean +2.82% [-0.97%, +8.54%]  median -7.13%  avg win +35.37%  avg loss -12.49%  PF 1.33  held 122.7 sessions
+  S4  trades  1773 (start 6.0, open at end 97)  win 27%  mean +0.37% [-0.91%, +1.76%]  median -2.33%  avg win +11.22%  avg loss -3.69%  PF 1.14  held 18.9 sessions
+  S5  trades  2291 (start 133.0, open at end 149)  win 32%  mean +0.14% [-1.33%, +1.48%]  median -2.34%  avg win +10.46%  avg loss -4.80%  PF 1.04  held 21.9 sessions
+
+  S1  null (same-shift timing, 457 shifts): median +6.7%, 5-95 % -3.0%..+15.9%; system +1.3%, p = 0.825  | P1 False P2 False P3 False -> not validated
+  S2  null (same-shift timing, 457 shifts): median +10.0%, 5-95 % +1.9%..+49.3%; system +3.9%, p = 0.873  | P1 False P2 False P3 False -> not validated
+  S3  null (same-shift timing, 457 shifts): median +16.3%, 5-95 % +10.3%..+49.8%; system +5.5%, p = 1.000  | P1 False P2 False P3 False -> not validated
+  S4  null (same-shift timing, 457 shifts): median +6.5%, 5-95 % +0.4%..+33.8%; system +2.6%, p = 0.845  | P1 False P2 False P3 False -> not validated
+  S5  null (same-shift timing, 457 shifts): median +7.5%, 5-95 % -1.0%..+27.7%; system +1.2%, p = 0.862  | P1 False P2 False P3 False -> not validated
+
+2. Diagnostics (0.30 % cost)
+  S1f           9/21, fresh crosses only             total +5.8%  Sharpe  0.38  maxDD -7.2%  invested 51%  trades  2306  win 32%  mean +0.60%  p 0.527
+  S2f           21/50, fresh crosses only            total +9.4%  Sharpe  0.62  maxDD -6.7%  invested 50%  trades  1026  win 35%  mean +1.85%  p 0.435
+  S3f           50/200, fresh crosses only           total +8.6%  Sharpe  0.61  maxDD -7.5%  invested 43%  trades   327  win 40%  mean +5.56%  p 0.545
+  S4_no200      Complete, without the 200 filter     total +3.1%  Sharpe  0.28  maxDD -5.7%  invested 42%  trades  2441  win 26%  mean +0.31%  p 0.665
+  S4_cross_only Complete, crossover entries only     total +1.7%  Sharpe  0.25  maxDD -3.3%  invested 24%  trades  1212  win 27%  mean +0.34%  p 0.867
+  S4_exit921    Complete, exit on 9/21 cross down    total +2.9%  Sharpe  0.30  maxDD -5.1%  invested 36%  trades  1625  win 32%  mean +0.46%  p 0.871
+
+3. Sensitivities
+  BH  cost 0.10 %: total +18.2%, Sharpe 0.59, mean/trade +18.18% | 0.30 % with 6 % on idle cash: total +17.9%, Sharpe 0.58
+  S1  cost 0.10 %: total +3.6%, Sharpe 0.25, mean/trade +0.42% | 0.30 % with 6 % on idle cash: total +6.5%, Sharpe 0.42
+  S2  cost 0.10 %: total +5.0%, Sharpe 0.35, mean/trade +1.07% | 0.30 % with 6 % on idle cash: total +9.4%, Sharpe 0.61
+  S3  cost 0.10 %: total +5.9%, Sharpe 0.35, mean/trade +3.03% | 0.30 % with 6 % on idle cash: total +10.0%, Sharpe 0.55
+  S4  cost 0.10 %: total +4.3%, Sharpe 0.46, mean/trade +0.57% | 0.30 % with 6 % on idle cash: total +10.3%, Sharpe 1.03
+  S5  cost 0.10 %: total +3.3%, Sharpe 0.25, mean/trade +0.34% | 0.30 % with 6 % on idle cash: total +6.7%, Sharpe 0.45
+
+4. Indices (descriptive; base 0.05 %, stress 0.10 %)
+  NIFTY     BH  Buy and hold (same stocks)   total +5.3% (stress +5.2%)  Sharpe  0.26  maxDD -15.6%  invested 100%  trades   1  win 100%  PF inf
+  NIFTY     S1  9/21                         total -3.7% (stress -4.4%)  Sharpe -0.17  maxDD -13.4%  invested 53%  trades  13  win 23%  PF 0.88
+  NIFTY     S2  21/50                        total +1.2% (stress +1.0%)  Sharpe  0.12  maxDD -8.1%  invested 47%  trades   5  win 60%  PF 1.45
+  NIFTY     S3  50/200                       total -10.1% (stress -10.3%)  Sharpe -0.58  maxDD -12.1%  invested 55%  trades   3  win 33%  PF 0.03
+  NIFTY     S4  Complete system              total +2.8% (stress +2.5%)  Sharpe  0.27  maxDD -5.6%  invested 32%  trades   7  win 29%  PF 1.53
+  NIFTY     S5  Pair chosen by volatility    total +2.3% (stress +1.9%)  Sharpe  0.20  maxDD -7.8%  invested 40%  trades   8  win 38%  PF 1.36
+  BANKNIFTY BH  Buy and hold (same stocks)   total +20.2% (stress +20.2%)  Sharpe  0.66  maxDD -18.3%  invested 100%  trades   1  win 100%  PF inf
+  BANKNIFTY S1  9/21                         total +11.2% (stress +10.5%)  Sharpe  0.55  maxDD -11.6%  invested 60%  trades  13  win 31%  PF 1.57
+  BANKNIFTY S2  21/50                        total +10.9% (stress +10.6%)  Sharpe  0.54  maxDD -9.9%  invested 59%  trades   5  win 60%  PF 2.70
+  BANKNIFTY S3  50/200                       total -12.2% (stress -12.3%)  Sharpe -0.45  maxDD -23.0%  invested 72%  trades   4  win 25%  PF 0.28
+  BANKNIFTY S4  Complete system              total +14.1% (stress +13.5%)  Sharpe  0.73  maxDD -10.6%  invested 49%  trades  11  win 36%  PF 1.98
+  BANKNIFTY S5  Pair chosen by volatility    total +16.8% (stress +16.2%)  Sharpe  0.78  maxDD -9.4%  invested 57%  trades   9  win 33%  PF 2.55
