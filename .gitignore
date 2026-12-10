@@ -183,3 +183,6 @@ research/vwap_profile/results/*.npy
 
 # VP + FVG study: large trade tables
 research/vp_fvg/results/*.parquet
+
+# Extreme distance from VWAP study: large trade tables
+research/vwap_extreme/results/*.parquet

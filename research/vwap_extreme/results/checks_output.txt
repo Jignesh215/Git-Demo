@@ -1,0 +1,30 @@
+Extreme distance from VWAP checks
+
+PASS  C1 session VWAP and sigma (10 INFY sessions) and rolling 20-day VWAP and sigma (30 TCS days) vs loops: max relative diff 3.2e-13
+PASS  C2 trades from data cut at random times (4 stocks x 2 cuts intraday, 6 stocks daily; 3 arms, both sides) equal the full-data trades that ended before the cut: 19789 trades compared, 0 mismatching sets
+PASS  C3 hand-built sequences: gap through stop ok; stop and target in one bar ok; moving VWAP target ok; time exit ok; target gap ok; short gap through stop ok; skip: next open through the stop ok; skip: next open at or above VWAP ok
+PASS  C4 RVOL on data cut at 16 March 2026 vs full data, 3 stocks per timeframe: max difference 0.0e+00
+PASS  C5 RELIANCE trade listings printed below for a manual check
+
+5 of 5 checks passed.
+
+T1 RELIANCE B2 long: first 3 of 107 trades
+  signal 2024-12-10 10:45:00: lows 1286.00/1285.60 vs 2-sigma band 1287.19/1286.97 | candle O 1286.00 C 1288.55 vs prior high 1287.50 | RVOL 1.98 | VWAP 1289.79
+    entry 2024-12-10T10:50:00.000000 at 1288.55, stop 1285.60; exit 2024-12-10T11:15:00.000000 at 1289.61 (target), net -0.02%
+  signal 2024-12-12 11:10:00: lows 1266.55/1267.20 vs 2-sigma band 1266.88/1266.69 | candle O 1267.30 C 1269.25 vs prior high 1268.80 | RVOL 1.97 | VWAP 1271.92
+    entry 2024-12-12T11:15:00.000000 at 1269.25, stop 1266.55; exit 2024-12-12T12:00:00.000000 at 1266.55 (stop), net -0.31%
+  signal 2024-12-12 12:30:00: lows 1261.10/1262.50 vs 2-sigma band 1263.37/1263.04 | candle O 1262.50 C 1265.45 vs prior high 1263.00 | RVOL 1.79 | VWAP 1270.20
+    entry 2024-12-12T12:35:00.000000 at 1265.75, stop 1261.10; exit 2024-12-12T13:10:00.000000 at 1269.60 (target), net +0.20%
+T1 RELIANCE B2 short: first 2 of 93 trades
+  signal 2024-12-13 12:30:00: highs 1262.95/1259.60 vs 2-sigma band 1260.03/1260.17 | candle O 1259.50 C 1256.15 vs prior low 1258.35 | RVOL 1.62 | VWAP 1249.06
+    entry 2024-12-13T12:35:00.000000 at 1256.20, stop 1262.95; exit 2024-12-13T12:55:00.000000 at 1262.95 (stop), net -0.64%
+  signal 2024-12-24 10:40:00: highs 1233.25/1233.55 vs 2-sigma band 1233.02/1233.69 | candle O 1232.95 C 1230.45 vs prior low 1231.00 | RVOL 2.15 | VWAP 1228.06
+    entry 2024-12-24T10:45:00.000000 at 1230.40, stop 1233.55; exit 2024-12-24T12:00:00.000000 at 1228.89 (target), net +0.02%
+T2 RELIANCE B2 long: first 1 of 1 trades
+  signal 2026-03-05 00:00:00: lows 1307.00/1353.10 vs 2-sigma band 1327.67/1325.93 | candle O 1353.10 C 1389.40 vs prior high 1352.80 | RVOL 2.42 | VWAP 1405.50
+    entry 2026-03-06T00:00:00.000000 at 1396.50, stop 1307.00; exit 2026-03-06T00:00:00.000000 at 1405.50 (target), net +0.34%
+T2 RELIANCE B2 short: first 2 of 2 trades
+  signal 2025-10-23 00:00:00: highs 1474.00/1482.90 vs 2-sigma band 1445.26/1461.89 | candle O 1475.00 C 1448.40 vs prior low 1460.00 | RVOL 1.65 | VWAP 1394.99
+    entry 2025-10-24T00:00:00.000000 at 1450.00, stop 1482.90; exit 2025-10-27T00:00:00.000000 at 1482.90 (stop), net -2.57%
+  signal 2025-11-24 00:00:00: highs 1557.80/1550.00 vs 2-sigma band 1547.39/1551.59 | candle O 1550.00 C 1535.90 vs prior low 1540.10 | RVOL 1.95 | VWAP 1505.66
+    entry 2025-11-25T00:00:00.000000 at 1535.90, stop 1557.80; exit 2025-11-25T00:00:00.000000 at 1557.80 (stop), net -1.73%

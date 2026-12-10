@@ -1,0 +1,50 @@
+Extreme distance from VWAP study. Window 2024-12-10 to 2026-12-09. Intraday: 40 stocks, 5-minute bars; positional: 210 stocks, daily bars.
+Costs: T1 0.10% (stress 0.20%); T2 0.30% (futures 0.10%).
+
+== T1 intraday, session VWAP
+  long  B0    trades 72447 in  40 stocks  win 16%  gross -0.011%  net -0.111% [-0.113%, -0.108%]  median -0.151%  PF 0.27  R -0.145  exits stop/target/time 80%/18%/2%  target trades gross +0.307%  y1 -0.108% (34779)  y2 -0.113% (37668)  at 0.20% -0.211%  risk +0.10% to VWAP +0.55%
+  long  B1    trades 14556 in  40 stocks  win 34%  gross -0.013%  net -0.113% [-0.118%, -0.108%]  median -0.194%  PF 0.38  R -0.059  exits stop/target/time 51%/43%/6%  target trades gross +0.236%  y1 -0.112% (7088)  y2 -0.114% (7468)  at 0.20% -0.213%  risk +0.27% to VWAP +0.40%
+  long  B2    trades  4915 in  40 stocks  win 37%  gross -0.011%  net -0.111% [-0.120%, -0.102%]  median -0.108%  PF 0.44  R -0.030  exits stop/target/time 47%/45%/8%  target trades gross +0.263%  y1 -0.109% (2304)  y2 -0.113% (2611)  at 0.20% -0.211%  risk +0.33% to VWAP +0.45%
+  long  B2_3s trades   519 in  40 stocks  win 41%  gross -0.009%  net -0.109% [-0.134%, -0.083%]  median -0.070%  PF 0.46  R -0.029  exits stop/target/time 44%/51%/6%  target trades gross +0.260%  y1 -0.112% (244)  y2 -0.107% (275)  at 0.20% -0.209%  risk +0.39% to VWAP +0.42%
+  short B0    trades 57909 in  40 stocks  win 18%  gross -0.002%  net -0.102% [-0.105%, -0.098%]  median -0.146%  PF 0.32  R +0.041  exits stop/target/time 77%/21%/2%  target trades gross +0.302%  y1 -0.104% (29050)  y2 -0.099% (28859)  at 0.20% -0.202%  risk +0.11% to VWAP +0.55%
+  short B1    trades 11207 in  40 stocks  win 37%  gross +0.000%  net -0.100% [-0.109%, -0.090%]  median -0.090%  PF 0.43  R +0.018  exits stop/target/time 47%/47%/6%  target trades gross +0.234%  y1 -0.099% (5537)  y2 -0.100% (5670)  at 0.20% -0.200%  risk +0.27% to VWAP +0.38%
+  short B2    trades  4198 in  40 stocks  win 39%  gross -0.006%  net -0.106% [-0.119%, -0.092%]  median -0.080%  PF 0.46  R -0.008  exits stop/target/time 45%/47%/8%  target trades gross +0.260%  y1 -0.100% (2005)  y2 -0.111% (2193)  at 0.20% -0.206%  risk +0.33% to VWAP +0.44%
+  short B2_3s trades   403 in  40 stocks  win 42%  gross +0.015%  net -0.085% [-0.116%, -0.050%]  median -0.043%  PF 0.51  R +0.031  exits stop/target/time 39%/54%/7%  target trades gross +0.241%  y1 -0.084% (190)  y2 -0.087% (213)  at 0.20% -0.185%  risk +0.36% to VWAP +0.37%
+
+== T2 positional, 20-day VWAP
+  long  B0    trades 10519 in 210 stocks  win 28%  gross +0.026%  net -0.274% [-0.506%, -0.011%]  median -0.881%  PF 0.76  R +0.005  exits stop/target/time 71%/29%/0%  target trades gross +3.345%  y1 -0.197% (5016)  y2 -0.344% (5503)  at 0.10% -0.074%  risk +1.70% to VWAP +5.08%
+  long  B1    trades  2155 in 210 stocks  win 54%  gross -0.088%  net -0.388% [-0.952%, +0.226%]  median +0.215%  PF 0.75  R -0.045  exits stop/target/time 40%/60%/1%  target trades gross +2.172%  y1 -0.220% (943)  y2 -0.519% (1212)  at 0.10% -0.188%  risk +3.89% to VWAP +3.10%
+  long  B2    trades   569 in 192 stocks  win 57%  gross -0.216%  net -0.516% [-1.000%, +0.086%]  median +0.328%  PF 0.68  R -0.076  exits stop/target/time 36%/63%/1%  target trades gross +1.973%  y1 -0.530% (258)  y2 -0.504% (311)  at 0.10% -0.316%  risk +4.66% to VWAP +2.90%
+  long  B2_3s trades    79 in  64 stocks  win 53%  gross -0.392%  net -0.692% [-1.583%, +0.268%]  median +0.157%  PF 0.61  R -0.100  exits stop/target/time 35%/65%/0%  target trades gross +1.858%  y1 -0.845% (41)  y2 -0.527% (38)  at 0.10% -0.492%  risk +5.27% to VWAP +2.68%
+  short B0    trades  9862 in 210 stocks  win 28%  gross +0.092%  net -0.208% [-0.386%, -0.025%]  median -0.787%  PF 0.80  R +0.749  exits stop/target/time 70%/29%/0%  target trades gross +3.148%  y1 -0.065% (4970)  y2 -0.353% (4892)  at 0.10% -0.008%  risk +1.47% to VWAP +5.07%
+  short B1    trades  1868 in 209 stocks  win 56%  gross +0.064%  net -0.236% [-0.508%, +0.051%]  median +0.310%  PF 0.82  R +0.031  exits stop/target/time 39%/61%/0%  target trades gross +2.041%  y1 -0.049% (983)  y2 -0.444% (885)  at 0.10% -0.036%  risk +3.46% to VWAP +3.11%
+  short B2    trades   324 in 164 stocks  win 62%  gross +0.214%  net -0.086% [-0.498%, +0.340%]  median +0.516%  PF 0.93  R +0.010  exits stop/target/time 32%/68%/0%  target trades gross +1.889%  y1 +0.015% (151)  y2 -0.173% (173)  at 0.10% +0.114%  risk +4.36% to VWAP +2.73%
+  short B2_3s trades    22 in  21 stocks  win 59%  gross +0.144%  net -0.156% [-1.013%, +0.878%]  median +0.155%  PF 0.83  R -0.073  exits stop/target/time 32%/68%/0%  target trades gross +1.390%  y1 +0.263% (7)  y2 -0.352% (15)  at 0.10% +0.044%  risk +3.66% to VWAP +2.27%
+
+Pre-registered verdicts (B2):
+  T1 long  net -0.111%; random entries: median -0.110%, 5-95 % -0.118%..-0.102%, p = 0.597 (needs < 0.0125) | P1 False P2 False P3 False -> not validated
+  T1 short net -0.106%; random entries: median -0.091%, 5-95 % -0.100%..-0.083%, p = 0.997 (needs < 0.0125) | P1 False P2 False P3 False -> not validated
+  T2 long  net -0.516%; random entries: median -0.564%, 5-95 % -0.803%..-0.295%, p = 0.387 (needs < 0.0125) | P1 False P2 False P3 False -> not validated
+  T2 short net -0.086%; random entries: median -0.260%, 5-95 % -0.605%..+0.035%, p = 0.168 (needs < 0.0125) | P1 False P2 False P3 False -> not validated
+
+Information tests (difference in mean net per trade, month-resampled 95 % interval):
+  T1 long  B1 - B0 (reversal candle): -0.002% [-0.006%, +0.002%]
+  T1 long  B2 - B1 (high volume): +0.002% [-0.004%, +0.009%]
+  T1 short B1 - B0 (reversal candle): +0.002% [-0.005%, +0.009%]
+  T1 short B2 - B1 (high volume): -0.006% [-0.014%, +0.002%]
+  T2 long  B1 - B0 (reversal candle): -0.114% [-0.526%, +0.322%]
+  T2 long  B2 - B1 (high volume): -0.128% [-0.404%, +0.179%]
+  T2 short B1 - B0 (reversal candle): -0.028% [-0.213%, +0.146%]
+  T2 short B2 - B1 (high volume): +0.151% [-0.125%, +0.421%]
+
+Equal-slice portfolios (idle money earns nothing):
+  T1_long_B0      total -86.2%  max drawdown -86.2%
+  T1_long_B2      total -12.8%  max drawdown -12.8%
+  T1_short_B0     total -76.6%  max drawdown -76.6%
+  T1_short_B2     total -10.5%  max drawdown -10.5%
+  T2_long_B0      total -12.9%  max drawdown -14.9%
+  T2_long_B2      total -1.4%  max drawdown -1.6%
+  T2_short_B0     total -9.1%  max drawdown -11.3%
+  T2_short_B2     total -0.1%  max drawdown -0.4%
+  BH_210          total +17.9%  max drawdown -17.3%
+  BH_40           total +9.3%  max drawdown -12.7%
