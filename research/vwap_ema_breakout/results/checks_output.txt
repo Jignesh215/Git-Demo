@@ -1,0 +1,46 @@
+K1  indicators against step-by-step loops (each contract's own bars)
+    contracts 2025-01-30, 2025-02-27, 2025-04-24, 2025-09-30, 2026-04-28; 8136 window bars; largest differences: vwap 1.5e-11, ema9 1.8e-11, ema20 1.5e-11, rsi 4.3e-14, ph12 0.0e+00, pl12 0.0e+00, vavg5 0.0e+00
+    -> pass
+
+K2  signal detection: hand-built cases, random series and the real data against a scalar loop
+    all true at 10:00                              signals in: A0 A1 A2 A2n A2p A3    ok
+    next candle falls back (10:30)                 signals in: A2n                    ok
+    close below VWAP (11:00)                       signals in: A0                     ok
+    volume not rising (11:30)                      signals in: A0 A1                  ok
+    RSI 45 (12:00)                                 signals in: A0 A1 A2 A2n A2p       ok
+    above the previous candle's high only (12:30)  signals in: A2p                    ok
+    too early (09:25)                              signals in: -                      ok
+    last allowed (14:30)                           signals in: A0 A1 A2 A2n A2p A3    ok
+    too late (14:35)                               signals in: -                      ok
+    entry two candles after the breakout (one for A2n): ok
+    40 random multi-session series x 2 sides x 6 arms: 0 differences; the real futures data, every arm and side: 0 differences
+    -> pass
+
+K3  no look-ahead: data cut at random times; trades finished by the cut must be unchanged (futures and options)
+    6 cuts (3 at 14:40, 3 at session end): 21397 finished futures trades compared, 0 cells differ, 0 trades only in the cut data; 5710 option trades compared, 0 cells differ
+    -> pass
+
+K4  exits and option prices
+    futures: 14299 trades (every arm, side and exit) against a candle-by-candle loop (signal 1862, stop 7973, target 2148, time 2316): 0 cells differ
+    options: 60 random option trades re-priced from the raw files (expiry, strike, buy, sell): 0 differ
+    random-entry tables reproduce 1983 buy prices and 1747 sell-at-close prices: yes
+    sanity: call returns move with the futures (correlation 0.89 over 1004 call trades)
+    -> pass
+
+K5  printed trades for checking by hand (A2 long, exit X1: the image's call buy)
+  breakout 2024-12-10 09:40: O 24890.00 C 24895.25 | previous 12-candle high 24895.00 | VWAP 24881.61 | EMA9 24879.72 > EMA20 24877.96 | volume 8475 vs 5-candle avg 5795 | next close 24900.00
+    futures: entry 09:50 at 24890.30, stop 24881.65, target 24907.60 -> target 09:50 at 24907.60 (+0.070% before costs)
+    option: CE 24650 expiring 2024-12-12 (2 days): bought 126.05, sold 132.25 at the candle's close (+4.92% before costs)
+  breakout 2024-12-11 10:25: O 24890.50 C 24920.00 | previous 12-candle high 24896.70 | VWAP 24881.44 | EMA9 24885.97 > EMA20 24870.76 | volume 10400 vs 5-candle avg 2120 | next close 24920.40
+    futures: entry 10:35 at 24925.00, stop 24890.50, target 24994.00 -> stop 12:35 at 24890.50 (-0.138% before costs)
+    option: CE 24650 expiring 2024-12-12 (1 days): bought 92.20, sold 65.45 at the candle's close (-29.01% before costs)
+  breakout 2024-12-13 11:50: O 24604.95 C 24641.00 | previous 12-candle high 24610.00 | VWAP 24575.77 | EMA9 24578.99 > EMA20 24569.49 | volume 18775 vs 5-candle avg 13180 | next close 24784.30
+    futures: entry 12:00 at 24792.35, stop 24602.85, target 25171.35 -> time 15:10 at 25002.35 (+0.847% before costs)
+    option: CE 24550 expiring 2024-12-19 (6 days): bought 196.20, sold 289.85 at the candle's close (+47.73% before costs)
+  breakout 2024-12-23 10:55: O 23999.00 C 24041.45 | previous 12-candle high 24000.00 | VWAP 23952.88 | EMA9 23990.91 > EMA20 23964.83 | volume 47125 vs 5-candle avg 27800 | next close 24054.95
+    futures: entry 11:05 at 24058.80, stop 23989.70, target 24197.00 -> stop 11:55 at 23989.70 (-0.287% before costs)
+    option: CE 23850 expiring 2025-01-02 (10 days): bought 269.50, sold 228.25 at the candle's close (-15.31% before costs)
+  candles of the first trade, futures (O H L C) and the option's open/close:
+    09:50  24890.30 24915.00 24890.30 24914.95  | option 126.05 / 132.25
+
+All checks pass.

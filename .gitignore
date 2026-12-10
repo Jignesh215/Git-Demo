@@ -195,3 +195,6 @@ research/macd_bb_vwap/results/*.parquet
 
 # RSI & ADX study: large trade tables
 research/rsi_adx/results/*.parquet
+
+# Nifty VWAP + EMA breakout study: large trade tables
+research/vwap_ema_breakout/results/*.parquet
