@@ -1,0 +1,15 @@
+,value
+pcr,1.114805132338991
+max_call_strike,26500.0
+max_put_strike,25500.0
+call_dist,0.022305549768920397
+put_dist,0.01627201814688792
+pcr_third,2.0
+pcr_third_up,0.45714285714285713
+pcr_third_n,35.0
+call_dist_third,2.0
+call_dist_third_up,0.6
+call_dist_third_n,35.0
+put_dist_third,2.0
+put_dist_third_up,0.5714285714285714
+put_dist_third_n,35.0
