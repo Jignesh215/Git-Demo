@@ -145,7 +145,29 @@ def main() -> None:
     print(pd.DataFrame(skill).to_string(index=False))
     print(pd.DataFrame(eras).to_string(index=False))
     print(pd.DataFrame(ctx).to_string(index=False))
+    extras()
+
+
+def extras() -> None:
+    """Direction accuracy per arm (share of weeks on the side that did better) and capital-exhaustion dates."""
+    t = pd.read_csv(RES / "trades_primary.csv", parse_dates=["d"])
+    piv = t.pivot(index="d", columns="side", values="net")
+    better = pd.Series(np.where(piv[1] >= piv[-1], 1, -1), index=piv.index)
+    s = pd.read_csv(RES / "selected_trades.csv", parse_dates=["d"])
+    rows = []
+    for (w, arm), g in s.groupby(["window", "arm"]):
+        eq = pd.read_csv(RES / f"equity_{w}_{arm}.csv", index_col=0, parse_dates=True).iloc[:, 0]
+        below2 = eq[eq < 2e5].index.min() if (eq < 2e5).any() else pd.NaT
+        below0 = eq[eq < 0].index.min() if (eq < 0).any() else pd.NaT
+        rows.append(dict(window=w, arm=arm, trades=len(g), accuracy=(g.side.to_numpy() == better.loc[g.d].to_numpy()).mean(),
+                         net=g.net.sum(), bear_weeks=int((g.side == -1).sum()), min_equity=eq.min(),
+                         min_equity_day=eq.idxmin().date(), first_below_2L=below2, first_below_0=below0))
+    pd.DataFrame(rows).to_csv(RES / "accuracy.csv", index=False)
+    print(pd.DataFrame(rows).to_string(index=False))
 
 
 if __name__ == "__main__":
-    main()
+    if len(sys.argv) > 1 and sys.argv[1] == "extras":
+        extras()
+    else:
+        main()
