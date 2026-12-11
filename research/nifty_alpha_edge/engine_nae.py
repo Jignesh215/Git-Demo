@@ -109,20 +109,32 @@ def intrinsic(k: float, typ: str, s: float) -> float:
     return max(s - k, 0.0) if typ == "CE" else max(k - s, 0.0)
 
 
-def charges(buy_val: float, sell_val: float, n_orders: int, exercise_val: float = 0.0) -> float:
+def charges(buy_val: float, sell_val: float, n_orders: int, exercise_val: float = 0.0,
+            stt: tuple[float, float] = (STT_SELL, STT_EXERCISE)) -> float:
     brk = BROKERAGE * n_orders
     exch = EXCH * (buy_val + sell_val)
     sebi = SEBI * (buy_val + sell_val)
-    return brk + STT_SELL * sell_val + STT_EXERCISE * exercise_val + exch + sebi + STAMP_BUY * buy_val + \
+    return brk + stt[0] * sell_val + stt[1] * exercise_val + exch + sebi + STAMP_BUY * buy_val + \
         GST * (brk + exch + sebi)
+
+
+# Budget 2026 raised STT on option sales from 0.10 % to 0.15 % of premium, and on exercised options to 0.15 % of
+# intrinsic value, from 1 April 2026 (added 11 Dec 2026, after the 2-year report; used when stt_dated=True).
+STT_CHANGE = pd.Timestamp("2026-04-01")
+
+
+def stt_rates(day: pd.Timestamp) -> tuple[float, float]:
+    return (0.0015, 0.0015) if day >= STT_CHANGE else (STT_SELL, STT_EXERCISE)
 
 
 def order_instant(d: pd.Timestamp, hm: int) -> np.datetime64:
     return np.datetime64(d + pd.Timedelta(hours=hm // 100, minutes=hm % 100 + 1), "ns")
 
 
-def trade(D: Data, w: pd.Series, side: int, hm: int, slip: float, mark_days: bool = False) -> dict:
+def trade(D: Data, w: pd.Series, side: int, hm: int, slip: float, mark_days: bool = False,
+          stt_dated: bool = False) -> dict:
     d = w.d
+    stt = stt_rates(d) if stt_dated else (STT_SELL, STT_EXERCISE)
     tf = order_instant(d, hm)
     a = float(w[f"atm_{hm}"])
     (kl, tl), (ks, ts_) = legs(side, a)
@@ -162,7 +174,7 @@ def trade(D: Data, w: pd.Series, side: int, hm: int, slip: float, mark_days: boo
         close_s, close_l = qs + slip, max(TICK, ql - slip)
         pts = credit - (close_s - close_l)
         pts0 = credit0 - (qs - ql)
-        ch = charges(buy_val=(fill_l + close_s) * qty, sell_val=(fill_s + close_l) * qty, n_orders=4)
+        ch = charges(buy_val=(fill_l + close_s) * qty, sell_val=(fill_s + close_l) * qty, n_orders=4, stt=stt)
         out.update(q_long=ql, q_short=qs, close_long=close_l, close_short=close_s, age_exit=max(agexl, agexs),
                    exit_t=pd.Timestamp(tx), settle_px=np.nan)
     else:
@@ -170,7 +182,7 @@ def trade(D: Data, w: pd.Series, side: int, hm: int, slip: float, mark_days: boo
         il, is_ = intrinsic(kl, tl, sx), intrinsic(ks, ts_, sx)
         pts = credit - (is_ - il)
         pts0 = credit0 - (is_ - il)
-        ch = charges(buy_val=fill_l * qty, sell_val=fill_s * qty, n_orders=2, exercise_val=il * qty)
+        ch = charges(buy_val=fill_l * qty, sell_val=fill_s * qty, n_orders=2, exercise_val=il * qty, stt=stt)
         out.update(q_long=il, q_short=is_, close_long=il, close_short=is_, age_exit=0.0,
                    exit_t=pd.Timestamp(w.e_star + pd.Timedelta(hours=15, minutes=30)), settle_px=sx)
     out.update(exit=etype, pts=pts, pts_noslip=pts0, gross=pts * qty, charges=ch, net=pts * qty - ch,
@@ -184,7 +196,7 @@ def trade(D: Data, w: pd.Series, side: int, hm: int, slip: float, mark_days: boo
             t_close = np.datetime64(day + pd.Timedelta(hours=15, minutes=30), "ns")
             ml, _ = L.ltp(t_close)
             ms, _ = S.ltp(t_close)
-            marks.append((day, (credit - (ms - ml)) * qty - charges(fill_l * qty, fill_s * qty, 2)))
+            marks.append((day, (credit - (ms - ml)) * qty - charges(fill_l * qty, fill_s * qty, 2, stt=stt)))
         out["marks"] = marks
     return out
 
@@ -194,11 +206,11 @@ def vix_side(D: Data, d: pd.Timestamp, hm: int) -> tuple[int, float]:
     return (-1 if (np.isfinite(v) and v < VIX_CUT) else 1), v
 
 
-def all_trades(D: Data, hm: int, slip: float, mark_days: bool = False) -> pd.DataFrame:
+def all_trades(D: Data, hm: int, slip: float, mark_days: bool = False, stt_dated: bool = False) -> pd.DataFrame:
     rows = []
     for _, w in D.weeks.iterrows():
         for side in (-1, 1):
-            rows.append(trade(D, w, side, hm, slip, mark_days))
+            rows.append(trade(D, w, side, hm, slip, mark_days, stt_dated))
     t = pd.DataFrame(rows)
     t["month"] = t.d.dt.strftime("%Y-%m")
     t["year"] = np.where(t.d <= pd.Timestamp("2025-12-09"), 1, 2)

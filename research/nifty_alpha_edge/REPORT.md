@@ -262,6 +262,13 @@ The provider's order-book signal can't be tested here. The question it must answ
    - Apart from it, 13–16 exit values in each set of 204 trades fell outside 0–200, by one tick (−0.05) or by up to
      1.9 points.
 
+6. **Correction added 11 December 2026: STT.**
+   - Budget 2026 raised STT on option sales from 0.10 % to 0.15 % of premium, from 1 April 2026. This report used
+     0.10 % throughout.
+   - With the dated rate (`study_6m.py`, `results/stt_correction_2y.csv`), the 2-year net profit is lower by ₹2,413
+     for always bearish, ₹1,954 for the VIX rule and ₹2,073 for always bullish. No conclusion changes.
+   - The 6-month real-price report, [`REPORT_6M.md`](REPORT_6M.md), uses the dated rate.
+
 ## 9. Assumptions and their effect
 - **Not the provider's signal.** The rules here are benchmarks.
   - The VIX rule is my construction from one part of the PDF. Its 12.5 cutoff is the provider's, which avoids tuning
