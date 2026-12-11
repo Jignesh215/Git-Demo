@@ -1,7 +1,7 @@
 # "Nifty Alpha Edge" trade with India VIX direction: last 6 months on real data
 
 *26 weekly trades, signals 10 June to 2 December 2026, exits to 8 December 2026. Starting capital ₹10,00,000.
-Produced on 11 December 2026 by `study_6m.py`; the full trade log is in `results/trades_6m_vix_real.csv`.*
+Produced on 11 December 2026 by `study_real.py 6m`; the full trade log is in `results/trades_6m_vix_real.csv`.*
 
 ## 1. Result
 **₹10,00,000 became ₹15,99,456: +₹5,99,456 (+59.9 %) in 26 weeks, after all charges.**
@@ -136,11 +136,13 @@ exit, the minute after the futures touched the target. Points are per unit; net 
 
 ## 5. Reproduce
 ```bash
-python research/nifty_alpha_edge/study_6m.py
+python research/nifty_alpha_edge/study_real.py 6m
 ```
 
 ```bash
-python research/nifty_alpha_edge/charts_6m.py
+python research/nifty_alpha_edge/charts_real.py 6m
 ```
-`study_6m.py` needs `UPSTOX_ACCESS_TOKEN` (read-only market data) for the fresh VIX pull. The option, futures and spot
+`study_real.py` needs `UPSTOX_ACCESS_TOKEN` (read-only market data) for the fresh VIX pull. The option, futures and spot
 candles come from `data_nae.py`.
+
+The downloadable PDF of this report is `Nifty_Alpha_Edge_VIX_6M_Backtest.pdf`, built by `python research/nifty_alpha_edge/pdf_real.py 6m`. The same report for the last 2 years is `Nifty_Alpha_Edge_VIX_2Y_Backtest.pdf` (`study_real.py 2y`, `charts_real.py 2y`, `pdf_real.py 2y`).
