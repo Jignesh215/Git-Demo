@@ -1,0 +1,13 @@
+built L=2 M=100: 5443 sessions 2005-01-03..2026-12-11, 231 series
+built L=2 M=200: 5443 sessions 2005-01-03..2026-12-11, 231 series
+built L=3 M=100: 5443 sessions 2005-01-03..2026-12-11, 231 series
+built L=3 M=200: 5443 sessions 2005-01-03..2026-12-11, 231 series
+built L=5 M=100: 5443 sessions 2005-01-03..2026-12-11, 231 series
+built L=5 M=200: 5443 sessions 2005-01-03..2026-12-11, 231 series
+C1 production replay vs search runner, filter=True, 2005 to 4 Dec 2026: trades 3643 vs 3643, identical=True, max equity difference 0.0e+00
+C1 production replay vs search runner, filter=False, 2005 to 4 Dec 2026: trades 4477 vs 4477, identical=True, max equity difference 0.0e+00
+C1b last 2 years, whole shares from Rs 10 lakh: final Rs 1,139,910 (report: Rs 11,39,910); trades identical to the 2-year report: True (348)
+C2 StopBook(stop 0) vs production Book, L2 E10 X70 T5 M100 no filter 10 slots: 7465 trades, identical=True
+C3 stop exits with a 10 % stop (frozen otherwise): 210 of 3689 trades; violations 0
+C4 data cut at 10 random dates (RSI 2, SMA 100): mismatches 0
+summary: {'C1': True, 'C2': True, 'C3': True, 'C4': True}
