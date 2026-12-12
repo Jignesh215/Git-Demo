@@ -1,0 +1,55 @@
+Fetch: {'fetched_at_ist': '2026-12-12T13:33:09+05:30', 'start': '2022-01-01', 'end': '2026-12-12', 'seconds': 94.8, 'n_stocks': 218, 'config_hash': 'a4ca01704b1f', 'nifty_rows': 1226, 'nifty_last': '2026-12-11'}
+Production validation on the latest session (2026-12-11 00:00:00): ok=True, coverage 100.0%, missing [], problems []
+Nifty sessions: 1226 from 2022-01-03 to 2026-12-11; in the window 496 (2024-12-12 to 2026-12-11)
+Stocks with a candle per window session: min 215 on 2024-12-12, median 218, max 218 of 218; sessions below 98 %: 0
+Integrity problems: none
+Stocks with fewer than 250 sessions before 12 Dec 2024 (they cannot signal until 200 sessions exist): 8: VMM (first 2024-12-18), WAAREEENER (first 2024-10-28), SWIGGY (first 2024-11-13), PREMIERENE (first 2024-09-03), SAGILITY (first 2024-11-12), HYUNDAI (first 2024-10-22), ENRIN (first 2025-06-19), ATHERENERG (first 2025-05-06)
+Stocks without a candle on 11 Dec 2026: none
+Fresh pull vs the stored research data (1 Jan 2022 to 4 Dec 2026, 259,882 matching rows): 0 series differ
+Gaps or daily moves of 15 % or more in the window: 43:
+       sym       date     gap    move  recorded_break
+INDUSINDBK 2025-03-11 -0.1000 -0.2716           False
+      VEDL 2026-04-30 -0.6258 -0.6490            True
+   SIEMENS 2025-04-07 -0.5029 -0.4293            True
+      TMPV 2025-10-14 -0.3946 -0.4015            True
+    SWIGGY 2026-10-23 -0.0305 -0.1675           False
+    SUZLON 2025-04-07 -0.1528 -0.0585           False
+ NAM_INDIA 2026-02-03  0.1699  0.0772           False
+  KPITTECH 2026-07-01 -0.1000 -0.1698           False
+KALYANKJIL 2026-02-09  0.0651  0.1502           False
+KALYANKJIL 2026-07-09  0.0156  0.1840           False
+    KAYNES 2025-04-07 -0.1612 -0.0453           False
+    KAYNES 2026-05-14 -0.1000 -0.2015           False
+       KEI 2025-02-27 -0.0916 -0.2103           False
+  KFINTECH 2025-04-07 -0.2000 -0.0384           False
+  INOXWIND 2025-01-29  0.0228  0.1969           False
+ PATANJALI 2026-12-11 -0.0004 -0.1547           False
+POWERINDIA 2025-01-30  0.1185  0.2000           False
+     PIIND 2026-11-05 -0.0594 -0.1907           False
+     PIIND 2026-12-11 -0.0113 -0.1527           False
+PNBHOUSING 2025-08-01 -0.1045 -0.1802           False
+      PGEL 2025-04-07 -0.1801 -0.0673           False
+      PGEL 2025-08-08  0.0062 -0.2009           False
+ POLICYBZR 2026-09-24 -0.1000 -0.3600           False
+   POLYCAB 2025-02-27 -0.0634 -0.1884           False
+IDFCFIRSTB 2026-02-23 -0.1000 -0.1613           False
+      IDEA 2025-04-01  0.1000  0.1912           False
+BANDHANBNK 2026-07-22 -0.1000 -0.1692           False
+DATAPATTNS 2025-04-07 -0.1718 -0.0229           False
+BLUESTARCO 2025-04-07 -0.1786 -0.0267           False
+       BSE 2025-03-28  0.0672  0.1697           False
+ADANIPOWER 2025-01-14  0.0222  0.1933           False
+ADANIPOWER 2025-09-22  0.0444  0.1998           False
+     AMBER 2026-05-18 -0.0423 -0.1561           False
+  APARINDS 2025-01-28 -0.0223 -0.1997           False
+  APARINDS 2026-02-03  0.1577  0.1956           False
+ APLAPOLLO 2026-11-23 -0.0785 -0.2129           False
+   ACUTAAS 2025-01-29  0.0894  0.2000           False
+     SYRMA 2025-01-29  0.0809  0.1999           False
+GODFRYPHLP 2025-02-07  0.0274  0.1892           False
+GODFRYPHLP 2025-02-14  0.1002  0.2005           False
+GODFRYPHLP 2025-02-17 -0.0250  0.1730           False
+GODFRYPHLP 2026-01-01 -0.0045 -0.1708           False
+GODFRYPHLP 2026-02-18  0.0087  0.1994           False
+Recorded breaks inside the window (frozen universe.json): {'SIEMENS': ['2025-04-07'], 'TMPV': ['2025-10-14'], 'VEDL': ['2026-04-30']}
+Nifty: 24548.70 on 2024-12-12, 25921.80 on 2026-12-11; above its 200-day average on 49.4% of window sessions
