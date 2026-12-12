@@ -279,8 +279,10 @@ def candidates(S: dict, p: dict) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def portfolio(cand: pd.DataFrame, p: dict, capital: float = CAPITAL) -> tuple[pd.DataFrame, pd.Series]:
-    """Apply the account limits in time order, then book rupees day by day (size from the day's starting equity)."""
+def portfolio(cand: pd.DataFrame, p: dict, capital: float = CAPITAL, compound: bool = True
+              ) -> tuple[pd.DataFrame, pd.Series]:
+    """Apply the account limits in time order, then book rupees day by day. compound=True sizes from the day's
+    starting equity (the pre-registered account); compound=False sizes every day from the starting capital."""
     if not len(cand):
         return cand, pd.Series(dtype=float)
     cand = cand.sort_values(["entry_ts", "rank"]).reset_index(drop=True)
@@ -298,7 +300,7 @@ def portfolio(cand: pd.DataFrame, p: dict, capital: float = CAPITAL) -> tuple[pd
     eq = capital
     out = []
     for day, g in T.groupby("date", sort=True):
-        start = eq
+        start = eq if compound else capital
         for r in g.itertuples():
             half = r.half or (p["breadth"] and r.breadth * r.side < 0)
             mult = HALF if half else FULL

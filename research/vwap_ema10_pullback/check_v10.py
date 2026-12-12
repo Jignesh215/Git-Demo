@@ -163,6 +163,7 @@ def main():
     se = 0.000001 * (buy + sell)
     hand = brk + 0.00025 * sell + ex_ + se + 0.00003 * buy + 0.18 * (brk + ex_ + se)
     p(f"\nK4 charges {r.sym} {r.date.date()}: hand {hand:.4f} engine {r.cost:.4f}")
+    k4_ok = abs(hand - r.cost) < 1e-6
     # K5 account limits
     ev = []
     for r in T.itertuples():
@@ -177,7 +178,7 @@ def main():
                  ((T.entry_ts.dt.hour * 100 + T.entry_ts.dt.minute) < 930).sum())
     p(f"K5b max positions open at once (counting an exit candle as still open): {mx}; max entries in a day "
       f"{per_day}; entries outside 09:30-14:30: {hm_bad}")
-    p("summary:", dict(K1=bad1 == 0, K2=(mism == 0 and bad_exit == 0), K4=abs(hand - r.cost) < 1e-6,
+    p("summary:", dict(K1=bad1 == 0, K2=(mism == 0 and bad_exit == 0), K4=k4_ok,
                        K5=(bad_vwap == 0 and per_day <= 4 and hm_bad == 0)))
     (RES / "checks_output.txt").write_text("\n".join(OUT) + "\n")
 

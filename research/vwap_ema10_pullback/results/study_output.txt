@@ -1,0 +1,167 @@
+A primary: 4547 trades, mean net R -0.446 (-0.489 to -0.404), final Rs -4,366,879, max DD -536.7%
+B no structure filter: 4645 trades, mean net R -0.534 (-0.578 to -0.491), final Rs -5,225,628, max DD -624.3%
+C no sector filter or breadth sizing: 4636 trades, mean net R -0.483 (-0.527 to -0.439), final Rs -5,281,314, max DD -628.1%
+D no structure, no sector: 4647 trades, mean net R -0.468 (-0.513 to -0.424), final Rs -5,314,301, max DD -631.4%
+E no EMA touch needed: 4639 trades, mean net R -0.410 (-0.455 to -0.365), final Rs -4,142,012, max DD -514.2%
+F stop always at engulfing candle, full size: 4582 trades, mean net R -0.403 (-0.446 to -0.361), final Rs -6,203,922, max DD -720.4%
+G stop always at VWAP, full size: 4467 trades, mean net R -0.383 (-0.426 to -0.340), final Rs -3,396,146, max DD -449.6%
+H skip trades with VWAP over 0.5% away: 4257 trades, mean net R -0.465 (-0.509 to -0.420), final Rs -4,278,569, max DD -528.3%
+I no VWAP side rule: 4563 trades, mean net R -0.453 (-0.495 to -0.410), final Rs -4,344,759, max DD -534.5%
+J target 3R: 4490 trades, mean net R -0.427 (-0.477 to -0.376), final Rs -3,790,674, max DD -489.0%
+K half out at 2R, rest at 3R: 4490 trades, mean net R -0.447 (-0.492 to -0.401), final Rs -4,122,432, max DD -513.3%
+L signals 09:30-11:30 only: 3232 trades, mean net R -0.448 (-0.501 to -0.395), final Rs -2,993,925, max DD -405.1%
+M core list of 8 only: 3730 trades, mean net R -0.463 (-0.511 to -0.413), final Rs -3,663,317, max DD -466.3%
+N daily screen: previous close >= Rs 200 and volume >= 3 lakh: 4464 trades, mean net R -0.414 (-0.457 to -0.370), final Rs -3,814,532, max DD -481.5%
+
+Primary, compounding Rs 10 lakh: final Rs 98; fixed size: Rs -4,366,879
+Primary at 0.05% slippage (fixed size): final Rs -9,104,395, mean net R -0.587
+Primary with Rs 20,000: compounding final Rs 44; fixed size Rs -293,946, mean net R -1.291, costs Rs 277,469
+
+Before slippage and charges: mean gross R -0.009 (-0.049 to +0.032); gross Rs 1,197,870 = 0.0130% of notional; charges 0.0376%
+
+Tests: {'P1': False, 'P1_mean': -0.4464929364367571, 'P1_ci': (-0.48908829268768717, -0.40391510279548604), 'P2': False, 'P2_years': {2022: -704606.0, 2023: -1280170.0, 2024: -734979.0, 2025: -1492816.0, 2026: -1154308.0}, 'P3': False, 'P3_percentile': 0.011, 'null_p95': -0.37865721420060655, 'null_mean': -0.40786448420676086, 'rs20k_profitable': False, 'rs20k_fixed_profitable': False}
+
+== Variants (Rs 10 lakh)
+                                                                 trades          final  total_ret  max_dd  win_rate  payoff  profit_factor  mean_net_r  net_r_ci_lo  net_r_ci_hi  mean_gross_r         costs
+A primary                                                     4,547.000 -4,366,879.003     -5.367  -5.367     0.312   1.559          0.706      -0.446       -0.489       -0.404        -0.198 3,469,535.442
+B no structure filter                                         4,645.000 -5,225,628.101     -6.226  -6.243     0.299   1.566          0.668      -0.534       -0.578       -0.491        -0.238 3,683,416.253
+C no sector filter or breadth sizing                          4,636.000 -5,281,313.780     -6.281  -6.281     0.306   1.574          0.694      -0.483       -0.527       -0.439        -0.214 3,988,667.511
+D no structure, no sector                                     4,647.000 -5,314,300.658     -6.314  -6.314     0.310   1.561          0.700      -0.468       -0.513       -0.424        -0.193 4,104,709.393
+E no EMA touch needed                                         4,639.000 -4,142,011.884     -5.142  -5.142     0.316   1.599          0.740      -0.410       -0.455       -0.365        -0.172 3,542,177.717
+F stop always at engulfing candle, full size                  4,582.000 -6,203,922.211     -7.204  -7.204     0.303   1.550          0.673      -0.403       -0.446       -0.361        -0.193 3,830,121.869
+G stop always at VWAP, full size                              4,467.000 -3,396,146.182     -4.396  -4.496     0.336   1.596          0.807      -0.383       -0.426       -0.340        -0.157 3,737,803.747
+H skip trades with VWAP over 0.5% away                        4,257.000 -4,278,569.028     -5.279  -5.283     0.314   1.540          0.706      -0.465       -0.509       -0.420        -0.200 3,558,579.004
+I no VWAP side rule                                           4,563.000 -4,344,759.196     -5.345  -5.345     0.311   1.562          0.706      -0.453       -0.495       -0.410        -0.200 3,468,547.269
+J target 3R                                                   4,490.000 -3,790,674.033     -4.791  -4.890     0.263   2.097          0.748      -0.427       -0.477       -0.376        -0.176 3,422,503.086
+K half out at 2R, rest at 3R                                  4,490.000 -4,122,431.502     -5.122  -5.133     0.306   1.623          0.715      -0.447       -0.492       -0.401        -0.188 3,528,400.854
+L signals 09:30-11:30 only                                    3,232.000 -2,993,924.978     -3.994  -4.051     0.311   1.555          0.702      -0.448       -0.501       -0.395        -0.191 2,522,747.783
+M core list of 8 only                                         3,730.000 -3,663,317.058     -4.663  -4.663     0.315   1.443          0.663      -0.463       -0.511       -0.413        -0.204 2,852,061.126
+N daily screen: previous close >= Rs 200 and volume >= 3 lakh 4,464.000 -3,814,532.161     -4.815  -4.815     0.321   1.536          0.726      -0.414       -0.457       -0.370        -0.170 3,373,841.242
+
+== Primary accounts
+                             Rs 10 lakh, compounding (pre-registered)  Rs 10 lakh, fixed size  Rs 10 lakh, fixed size, 0.05% slippage  Rs 20,000, compounding  Rs 20,000, fixed size
+trades                                                    3056.000000            4.547000e+03                            4.529000e+03              375.000000            4547.000000
+trades_per_year                                            647.825885            9.638954e+02                            9.600797e+02               79.494341             963.895386
+final                                                       97.704364           -4.366879e+06                           -9.104395e+06               43.649250         -293946.036674
+total_ret                                                   -0.999902           -5.366879e+00                           -1.010440e+01               -0.997818             -15.697302
+cagr                                                        -0.858772                     NaN                                     NaN               -0.727167                    NaN
+max_dd                                                      -0.999902           -5.366879e+00                           -1.010440e+01               -0.997818             -15.697302
+max_dd_rs                                              -999902.295636           -5.366879e+06                           -1.010440e+07           -19956.350750         -313946.036674
+sharpe                                                      -4.447525           -4.334122e+00                           -7.485722e+00               -2.492307             -12.946485
+worst_day                                               -37626.896553           -4.330741e+04                           -4.931507e+04             -850.028324           -1032.160327
+worst_month                                            -150310.333200           -2.625610e+05                           -3.487071e+05            -4982.528751           -8992.195433
+positive_months                                              0.051724            1.034483e-01                            5.172414e-02                0.000000               0.000000
+win_rate                                                     0.295812            3.116340e-01                            2.740119e-01                0.210667               0.271608
+avg_win_rs                                                2898.064782            9.081016e+03                            1.018547e+04               71.306353             151.004821
+avg_loss_rs                                              -1682.041291           -5.825776e+03                           -6.917446e+03              -86.451191            -151.098125
+avg_win_r                                                    1.524977            1.629690e+00                            1.642124e+00                0.937288               1.174012
+avg_loss_r                                                  -2.180633           -1.386414e+00                           -1.428932e+00               -6.903896              -2.210596
+payoff                                                       1.722945            1.558765e+00                            1.472432e+00                0.824816               0.999382
+profit_factor                                                0.723765            7.056774e-01                            5.557446e-01                0.220137               0.372656
+expectancy_rs                                             -327.193160           -1.180312e+03                           -2.231043e+03              -53.216935             -69.044653
+mean_net_r                                                  -1.084471           -4.464929e-01                           -5.874263e-01               -5.252020              -1.291311
+mean_gross_r                                                -0.188225           -1.976461e-01                           -4.004564e-01               -0.082903              -0.197646
+mean_ret_pct                                                -0.001609           -5.847502e-04                           -1.099966e-03               -0.009418              -0.001928
+costs                                                   775838.372757            3.469535e+06                            3.451448e+06            19841.961538          277468.903917
+costs_share_of_gross_profit                                  0.270757            2.486442e-01                            2.539445e-01                1.797639               1.029291
+exits_target                                                 0.277487            2.711678e-01                            2.316185e-01                0.320000               0.271168
+exits_stop                                                   0.668194            6.681328e-01                            6.983882e-01                0.648000               0.668133
+exits_eod                                                    0.054319            6.069936e-02                            6.999338e-02                0.032000               0.060699
+longs                                                     1671.000000            2.412000e+03                            2.398000e+03              204.000000            2412.000000
+shorts                                                    1385.000000            2.135000e+03                            2.131000e+03              171.000000            2135.000000
+half_size                                                    0.385144            3.738729e-01                            3.758004e-01                0.453333               0.373873
+longest_losing_streak                                       59.000000            1.800000e+01                            2.900000e+01               46.000000              18.000000
+top10pct_profit_share                                             NaN                     NaN                                     NaN                     NaN                    NaN
+net_r_ci_lo                                                       NaN           -4.890883e-01                                     NaN                     NaN                    NaN
+net_r_ci_hi                                                       NaN           -4.039151e-01                                     NaN                     NaN                    NaN
+candidates                                                        NaN            1.206300e+04                                     NaN                     NaN                    NaN
+
+== Last two years (12 Dec 2024 - 11 Dec 2026), Rs 10 lakh flat start
+trades                         1.911000e+03
+trades_per_year                9.574660e+02
+final                         -1.721488e+06
+total_ret                     -2.721488e+00
+cagr                                    NaN
+max_dd                        -2.736203e+00
+max_dd_rs                     -2.736203e+06
+sharpe                        -5.289622e+00
+worst_day                     -4.330741e+04
+worst_month                   -2.559549e+05
+positive_months                4.000000e-02
+win_rate                       3.071690e-01
+avg_win_rs                     8.754286e+03
+avg_loss_rs                   -5.936748e+03
+avg_win_r                      1.601945e+00
+avg_loss_r                    -1.371203e+00
+payoff                         1.474593e+00
+profit_factor                  6.537659e-01
+expectancy_rs                 -1.424117e+03
+mean_net_r                    -4.579442e-01
+mean_gross_r                  -2.151387e-01
+mean_ret_pct                  -6.986269e-04
+costs                          1.466856e+06
+costs_share_of_gross_profit    2.624578e-01
+exits_target                   2.611198e-01
+exits_stop                     6.708530e-01
+exits_eod                      6.802721e-02
+longs                          9.410000e+02
+shorts                         9.700000e+02
+half_size                      3.631606e-01
+longest_losing_streak          1.900000e+01
+top10pct_profit_share                   NaN
+net_r_ci_lo                   -5.231077e-01
+net_r_ci_hi                   -3.926651e-01
+
+== By year
+      trades           net    mean_r       win
+date                                          
+2022     756 -7.046061e+05 -0.397699  0.313492
+2023     957 -1.280170e+06 -0.477982  0.315569
+2024     974 -7.349789e+05 -0.433155  0.314168
+2025     956 -1.492816e+06 -0.476645  0.305439
+2026     904 -1.154308e+06 -0.436447  0.309735
+
+== By side
+      trades           net    mean_r       win
+side                                          
+-1      2135 -2.031197e+06 -0.365987  0.331148
+ 1      2412 -3.335682e+06 -0.517754  0.294362
+
+== By stop type (far = VWAP more than 0.5% away, engulfing stop, half size)
+       trades           net    mean_r       win
+far                                            
+False    3588 -4.682955e+06 -0.482875  0.310479
+True      959 -6.839239e+05 -0.310374  0.315954
+
+== By stock
+       sym  trades            net    mean_r     ci_lo     ci_hi      win
+     TITAN     281 -465393.477036 -0.575928 -0.744288 -0.404078 0.266904
+  HDFCBANK     307 -430588.954247 -0.452855 -0.618332 -0.284425 0.332248
+ BRITANNIA     244 -426651.554849 -0.628206 -0.799731 -0.456767 0.266393
+     DIXON     279 -412070.741413 -0.460833 -0.633905 -0.293178 0.290323
+  RELIANCE     293 -391168.667524 -0.484448 -0.648234 -0.318782 0.313993
+GODREJPROP     278 -385793.979390 -0.381853 -0.547925 -0.213808 0.312950
+    MARUTI     299 -373899.413890 -0.512887 -0.681991 -0.342196 0.314381
+HINDUNILVR     306 -356878.918265 -0.537846 -0.700914 -0.371682 0.300654
+BAJAJFINSV     267 -330137.314261 -0.450510 -0.635357 -0.265286 0.329588
+     GLAND     176 -324635.890716 -0.543996 -0.752553 -0.325636 0.284091
+BAJFINANCE     267 -298435.176725 -0.491175 -0.664063 -0.314775 0.318352
+       DLF     300 -285669.410081 -0.347434 -0.512300 -0.181326 0.326667
+  GLENMARK     241 -226264.481805 -0.325682 -0.513806 -0.140025 0.327801
+     TRENT     258 -199187.801843 -0.359843 -0.534661 -0.181646 0.329457
+ HINDPETRO     266 -197090.435891 -0.344066 -0.516556 -0.165489 0.319549
+    FORTIS     230 -156827.837859 -0.371992 -0.563913 -0.177532 0.326087
+PHOENIXLTD     255 -106184.946987 -0.320163 -0.501583 -0.139527 0.329412
+
+== Gap and momentum claim (V9)
+                                      test     n      mean     ci_lo     ci_hi  share_up
+                   all days: open to close 20773 -0.000598 -0.001084 -0.000116  0.469985
+gap-up above 0.5 %: same day open to close  4838 -0.001848 -0.002686 -0.001023  0.440471
+  gap-up above 1 %: same day open to close  1570 -0.001956 -0.003595 -0.000348  0.440127
+         all days: next day close to close 20755  0.000672  0.000093  0.001243  0.503397
+ up-day above 2 %: next day close to close  2400  0.000563 -0.000759  0.001826  0.493333
+  up-day above 2 %: next day open to close  2400 -0.001775 -0.002945 -0.000682  0.441667
+ gap-up above 1 %: next day close to close  1570  0.001575 -0.000330  0.003352  0.539490
+
+== Screen pass rate
+{'BAJFINANCE': 0.999, 'BAJAJFINSV': 0.994, 'RELIANCE': 0.999, 'TRENT': 0.991, 'TITAN': 0.989, 'MARUTI': 0.802, 'HINDUNILVR': 0.996, 'BRITANNIA': 0.474, 'HDFCBANK': 0.999, 'HINDPETRO': 0.616, 'DIXON': 0.576, 'PHOENIXLTD': 0.772, 'DLF': 0.996, 'GODREJPROP': 0.913, 'FORTIS': 0.97, 'GLENMARK': 0.942, 'GLAND': 0.365}

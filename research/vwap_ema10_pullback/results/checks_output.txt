@@ -1,0 +1,29 @@
+K5a VWAP outside the day's range so far: 0
+K2 signals BAJFINANCE: engine 655, row-by-row 655, differences 0
+K2 signals TRENT: engine 686, row-by-row 686, differences 0
+K2 signals DIXON: engine 748, row-by-row 748, differences 0
+K2 signals DLF: engine 809, row-by-row 809, differences 0
+K2 exits: 300 random candidates re-walked row by row, mismatches 0
+K1 data cut at 20 random candles: mismatches in signals or indicators 0
+
+K3 VWAP-stop long: TITAN side 1 signal 2023-10-12 13:15:00 entry 3277.11 stop 3272.64 target 3286.03 exit 3286.03 (target) at 2023-10-12 15:10:00; qty 125 half False; gross 1,115.08 cost 191.90 net 923.18 net R 1.656
+                 ts     open     high      low    close     vwap      ema  struct  sector_chg
+2023-10-12 13:10:00 3276.000 3276.950 3272.200 3272.550 3272.625 3274.117       1       0.002
+2023-10-12 13:15:00 3272.550 3276.600 3272.350 3276.450 3272.645 3274.541       1       0.002
+2023-10-12 13:20:00 3276.450 3276.550 3275.000 3276.250 3272.670 3274.852       0       0.002
+
+K3 engulfing-stop short: DIXON side -1 signal 2023-11-13 11:45:00 entry 5208.51 stop 5220.00 target 5185.52 exit 5221.04 (stop) at 2023-11-13 12:35:00; qty 35 half True; gross -438.76 cost 111.48 net -550.24 net R -1.368
+                 ts     open     high      low    close     vwap      ema  struct  sector_chg
+2023-11-13 11:40:00 5218.200 5223.250 5214.350 5220.000 5238.206 5219.959      -1      -0.003
+2023-11-13 11:45:00 5220.000 5220.000 5209.450 5209.550 5237.736 5218.066      -1      -0.003
+2023-11-13 11:50:00 5209.550 5214.000 5208.000 5210.950 5237.389 5216.772      -1      -0.003
+
+K3 square-off: DLF side 1 signal 2023-11-02 13:45:00 entry 577.37 stop 575.58 target 580.93 exit 577.68 (eod) at 2023-11-02 15:15:00; qty 700 half False; gross 223.29 cost 189.71 net 33.58 net R 0.027
+                 ts    open    high     low   close    vwap     ema  struct  sector_chg
+2023-11-02 13:40:00 577.350 577.500 577.200 577.250 575.562 577.350       1       0.023
+2023-11-02 13:45:00 577.250 577.800 576.700 577.400 575.582 577.359       1       0.023
+2023-11-02 13:50:00 577.250 577.800 576.950 577.050 575.598 577.303       1       0.022
+
+K4 charges PHOENIXLTD 2022-03-24: hand 486.1452 engine 486.1452
+K5b max positions open at once (counting an exit candle as still open): 2; max entries in a day 4; entries outside 09:30-14:30: 0
+summary: {'K1': True, 'K2': True, 'K4': np.True_, 'K5': True}

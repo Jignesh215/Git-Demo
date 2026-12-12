@@ -39,32 +39,47 @@ def header(fig, title, sub):
 
 
 def equity_chart():
-    e10 = pd.read_csv(RES / "equity_primary.csv", index_col=0, parse_dates=True).equity
+    ec = pd.read_csv(RES / "equity_primary_compounding.csv", index_col=0, parse_dates=True).equity
     e20 = pd.read_csv(RES / "equity_primary_20k.csv", index_col=0, parse_dates=True).equity
-    fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 6.6), dpi=200, sharex=True, gridspec_kw=dict(height_ratios=[3, 1.5]))
-    g10, g20 = e10 / 1e6 - 1, e20 / 2e4 - 1
-    a1.plot(g10.index, g10.to_numpy(), color=C1, lw=1.8, label=f"₹10 lakh account: {rupees(e10.iloc[-1])} at the end")
-    a1.plot(g20.index, g20.to_numpy(), color=C2, lw=1.4, label=f"₹20,000 account: {rupees(e20.iloc[-1])} at the end")
-    a1.axhline(0, color=INK, lw=0.7)
-    a1.yaxis.set_major_formatter(PCT)
-    a1.set_ylabel("Gain or loss on starting capital")
+    t = pd.read_csv(RES / "trades_primary.csv", parse_dates=["date"])
+    t0 = pd.read_csv(RES / "trades_primary_noslip.csv", parse_dates=["date"])
+    fig, (a1, a2) = plt.subplots(2, 1, figsize=(10, 7.2), dpi=200, sharex=True, gridspec_kw=dict(height_ratios=[1, 1]))
+    a1.plot(ec.index, (ec / 1e6).to_numpy(), color=C1, lw=1.8)
+    a1.plot(e20.index, (e20 / 2e4).to_numpy(), color=C2, lw=1.4)
+    a1.set_yscale("log")
+    a1.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:.0%}" if v >= 0.01 else f"{v:.2%}".rstrip("0")))
+    a1.axhline(1, color=INK, lw=0.7)
+    a1.annotate(f"₹10 lakh → {rupees(ec.iloc[-1])}", xy=(ec.index[-1], ec.iloc[-1] / 1e6), xytext=(-8, 10),
+                textcoords="offset points", ha="right", color=INK, fontsize=9)
+    a1.annotate(f"₹20,000 → {rupees(e20.iloc[-1])}", xy=(e20.index[-1], e20.iloc[-1] / 2e4), xytext=(-8, -14),
+                textcoords="offset points", ha="right", color=INK, fontsize=9)
+    a1.set_title("Account value as a share of the start, with the video's sizing (5x margin, two positions), "
+                 "log scale", loc="left", color=INK, fontsize=9.5)
     a1.grid(axis="y", color=GRID, lw=0.8)
     a1.set_axisbelow(True)
-    a1.legend(loc="lower left", frameon=False, fontsize=9, labelcolor=INK)
-    for s, col in ((e10, C1), (e20, C2)):
-        dd = s / s.cummax().clip(lower=s.iloc[0]) - 1
-        a2.plot(dd.index, dd.to_numpy(), color=col, lw=1.1)
-    a2.yaxis.set_major_formatter(PCT)
+    for df, col, lab, ls in ((t0, C3, "Before slippage and charges", "-"), (t, INK2, "After 0.02 % slippage, before charges",
+                                                                         (0, (4, 2))),
+                             (t, C2, "After slippage and charges", "-")):
+        val = df.gross if lab.startswith("After 0.02") or lab.startswith("Before") else df.net
+        cum = val.groupby(df.date).sum().cumsum() / 1e5
+        v_end = cum.iloc[-1]
+        a2.plot(cum.index, cum.to_numpy(), color=col, lw=1.6, ls=ls,
+                label=f"{lab}: {'−' if v_end < 0 else '+'}₹{abs(v_end):,.1f} lakh")
+    a2.axhline(0, color=INK, lw=0.7)
+    a2.set_ylabel("Cumulative profit, ₹ lakh")
+    a2.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{'−' if v < 0 else ''}{abs(v):,.0f}"))
+    a2.set_title("The same trades at a fixed size (positions sized from ₹10 lakh every day)", loc="left", color=INK,
+                 fontsize=9.5)
+    a2.legend(loc="lower left", frameon=False, fontsize=8.8, labelcolor=INK)
     a2.grid(axis="y", color=GRID, lw=0.8)
     a2.set_axisbelow(True)
-    a2.set_title("Drawdown from the previous high", loc="left", color=INK, fontsize=10)
     a2.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
-    t = pd.read_csv(RES / "trades_primary.csv")
-    header(fig, f"The video's strategy, all rules, January 2022 to December 2026: {len(t)} trades",
-           "Upstox 5-minute data, 17 stocks named in the video, 5x intraday margin as described, real charges and "
-           "0.02 % slippage.\nBlue: ₹10 lakh. Orange: ₹20,000, the video's title amount (the flat ₹20 brokerage "
-           "weighs more on small orders).")
-    fig.subplots_adjust(left=0.1, right=0.97, top=0.84, bottom=0.06, hspace=0.25)
+    header(fig, "The video's strategy on Upstox data, March 2022 to December 2026: it lost in every year",
+           "17 stocks named in the video, 5-minute candles, all rules. Before costs the setup roughly breaks even; "
+           "real charges and 2 basis points of\nslippage turn it into a steady loss, and the 5x-margin sizing "
+           "compounds that loss to almost nothing. The ₹20,000 account was\ntoo small to buy even one share after "
+           "August 2022.")
+    fig.subplots_adjust(left=0.1, right=0.97, top=0.80, bottom=0.06, hspace=0.3)
     fig.savefig(RES / "equity_v10.png")
     plt.close(fig)
 
@@ -84,12 +99,17 @@ def variants_chart():
         ax.annotate(f"{sgn(mm)} R", xy=(b, yi), xytext=(6, 0), textcoords="offset points", va="center",
                     fontsize=8.3, color=INK)
     ax.axvline(0, color=INK, lw=0.8)
-    ax.set_yticks(y, [f"{n}  ({int(float(t))} trades)" for n, t in zip(v.index, v.trades)], fontsize=8.6)
+    short = {"N daily screen: previous close >= Rs 200 and volume >= 3 lakh": "N daily screen (₹200, 3 lakh shares)",
+             "C no sector filter or breadth sizing": "C no sector filter, no breadth sizing",
+             "F stop always at engulfing candle, full size": "F stop at engulfing candle, full size",
+             "H skip trades with VWAP over 0.5% away": "H skip if VWAP over 0.5 % away"}
+    ax.set_yticks(y, [f"{short.get(n, n)}  ({int(float(t))} trades)" for n, t in zip(v.index, v.trades)],
+                  fontsize=8.6)
     ax.set_xlabel("Mean net result per trade, in units of the amount risked (R), with 95 % interval")
     ax.grid(axis="x", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     header(fig, "Each rule of the video switched off or changed, one at a time",
-           "Dot: mean net R per trade after charges and slippage (₹10 lakh account). Line: 95 % interval from "
+           "Dot: mean net R per trade after charges and slippage (₹10 lakh, fixed size). Line: 95 % interval from "
            "resampling whole days.\nA line crossing zero means that version's edge cannot be told apart from zero.")
     fig.subplots_adjust(left=0.36, right=0.93, top=0.84, bottom=0.09)
     fig.savefig(RES / "variants_v10.png")
@@ -162,7 +182,7 @@ def gap_chart():
     ax.set_axisbelow(True)
     header(fig, "Claim V9: after a gap-up or a strong day, does the stock keep going up?",
            "The 17 stocks, January 2022 to December 2026. Grey rows are all days, for comparison.")
-    fig.subplots_adjust(left=0.36, right=0.86, top=0.84, bottom=0.12)
+    fig.subplots_adjust(left=0.33, right=0.78, top=0.84, bottom=0.12)
     fig.savefig(RES / "gap_v10.png")
     plt.close(fig)
 
