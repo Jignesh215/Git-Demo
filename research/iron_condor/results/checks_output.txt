@@ -1,0 +1,22 @@
+K1 look-ahead mismatches: 0
+K2: {(1.0, 0.0, None): {'n': 103, 'entry_out': 0, 'exit_out': 2, 'pts_out': 5, 'loss_beyond_one_wing': 1}, (1.0, 0.25, None): {'n': 103, 'entry_out': 0, 'exit_out': 2, 'pts_out': 0, 'loss_beyond_one_wing': 0}, (0.75, 0.0, None): {'n': 103, 'entry_out': 0, 'exit_out': 5, 'pts_out': 5, 'loss_beyond_one_wing': 4}, (1.25, 0.0, None): {'n': 103, 'entry_out': 0, 'exit_out': 2, 'pts_out': 2, 'loss_beyond_one_wing': 1}, (1.0, 0.0, 2.0): {'n': 103, 'entry_out': 0, 'exit_out': 1, 'pts_out': 4, 'loss_beyond_one_wing': 0}}
+K3 mismatches: 0 of 515
+
+K4 scheduled: 2025-11-26 spot 26183.65 VIX 11.83 SD 397.1 -> short 26600CE/25800PE, long 26800CE/25600PE, qty 600
+  entry LTPs sc 18.75 lc 5.95 sp 29.20 lp 14.25 -> credit 27.75
+  exit scheduled at 2025-12-02 15:10:00: sc 0.05 lc 0.05 sp 0.10 lp 0.05
+  points 27.70 gross 16,620.00 charges 235.01 net 16,384.99
+
+K4 settle: 2026-04-08 spot 23979.20 VIX 19.74 SD 554.0 -> short 24550CE/23450PE, long 24750CE/23250PE, qty 520
+  entry LTPs sc 38.05 lc 18.25 sp 61.75 lp 40.90 -> credit 40.65
+  exit settle at 2026-04-13 15:30:00: sc 0.00 lc 0.00 sp 0.00 lp 0.00 (settle close 23842.65)
+  points 40.65 gross 21,138.00 charges 207.43 net 20,930.57
+
+K4 stop: 2026-02-25 spot 25457.95 VIX 13.52 SD 402.8 -> short 25850CE/25050PE, long 26050CE/24850PE, qty 520
+  entry LTPs sc 31.35 lc 13.35 sp 36.95 lp 22.00 -> credit 32.95
+  exit stop at 2026-03-02 09:21:00: sc 1.35 lc 1.25 sp 174.10 lp 86.75
+  points -54.50 gross -28,340.00 charges 352.50 net -28,692.50
+
+K5 2024-12-11: hand 235.15 engine 235.15; NaN fields 0; stale fills 0
+summary: {'K1': True, 'K2': False, 'K3': True, 'K5': True}
+exit 0

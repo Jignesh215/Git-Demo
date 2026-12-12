@@ -63,6 +63,11 @@ def main() -> None:
                      worst5_loss=worst5, win_profit=wins, worst5_share=worst5 / wins if wins > 0 else np.nan,
                      mean_gross_noslip=float((sel.pts_noslip * sel.qty).mean()), avg_sd=float(sel.sd.mean()),
                      avg_short_dist=float(((sel.k_sc - sel.spot) + (sel.spot - sel.k_sp)).mean() / 2))
+            # descriptive for every run (the pre-registered tests are on the primary run only)
+            lo, hi = E.month_boot(sel.net.to_numpy(), sel.month.to_numpy())
+            yr = sel.groupby("year").net.sum()
+            m.update(ci_lo=lo, ci_hi=hi, year1=yr.get(1, np.nan), year2=yr.get(2, np.nan),
+                     thu_net=sel.net[sel.era == "Thursday expiry"].sum(), tue_net=sel.net[sel.era == "Tuesday expiry"].sum())
             rows.append(m)
             tag = f"{vname.split()[0]}_{'real' if slip == 0 else 'slip'}"
             sel.drop(columns=["marks"]).to_csv(RES / f"trades_{tag}.csv", index=False)

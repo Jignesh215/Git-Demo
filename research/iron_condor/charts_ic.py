@@ -42,7 +42,7 @@ def header(fig, title: str, sub: str) -> None:
 def equity_chart(S: pd.DataFrame) -> None:
     series = [("primary_real", "Iron condor, real prices", C1, 2.0),
               ("primary_slip", "Iron condor, 0.25 pt slippage", C1, 1.2),
-              ("vix_spread", "VIX-direction credit spread, real prices", C2, 1.6)]
+              ("vix_spread", "VIX-direction spread, real prices", C2, 1.6)]
     fig, ax = plt.subplots(figsize=(10, 5.2), dpi=200)
     ends = []
     for tag, lab, col, lw in series:
@@ -52,17 +52,22 @@ def equity_chart(S: pd.DataFrame) -> None:
             eq = pd.read_csv(RES / f"equity_{tag}.csv", index_col=0, parse_dates=True).equity
         ls = (0, (4, 2)) if tag == "primary_slip" else "-"
         ax.plot(eq.index, eq.to_numpy(), color=col, lw=lw, ls=ls, zorder=3)
-        ends.append([eq.index[-1], float(eq.iloc[-1]), f"{lab}: {rupees(eq.iloc[-1])}", col])
+        ends.append([eq.index[-1], float(eq.iloc[-1]), float(eq.iloc[-1]), f"{lab}: {rupees(eq.iloc[-1])}"])
+    base = pd.read_csv(RES / "equity_primary_real.csv", index_col=0, parse_dates=True).equity
+    cash = 1e6 * 1.065 ** ((base.index - base.index[0]).days / 365.0)
+    ax.plot(base.index, cash, color=INK2, lw=1.1, ls=(0, (1, 2)), zorder=2)
+    ends.append([base.index[-1], float(cash[-1]), float(cash[-1]), f"Cash at 6.5 %: {rupees(cash[-1])}"])
     ax.axhline(1e6, color=AXIS, lw=0.9, zorder=1)
-    # labels at the right end, spread apart so they do not collide
+    # labels at the right end, nudged apart so they do not collide; the line ends stay where they are
     ends.sort(key=lambda e: e[1])
     lo, hi = ax.get_ylim()
-    gap = (hi - lo) * 0.055
+    gap = (hi - lo) * 0.06
     for i in range(1, len(ends)):
-        ends[i][1] = max(ends[i][1], ends[i - 1][1] + gap)
-    for x, y, lab, col in ends:
-        ax.annotate(lab, xy=(x, y), xytext=(8, 0), textcoords="offset points", color=INK, fontsize=8.8, va="center")
-        ax.plot([x], [y], marker="s", ms=5, color=col, clip_on=False, zorder=4)
+        ends[i][2] = max(ends[i][2], ends[i - 1][2] + gap)
+    for x, y, ylab, lab in ends:
+        ax.annotate(lab, xy=(x, y), xytext=(x + pd.Timedelta(days=12), ylab), textcoords="data", color=INK,
+                    fontsize=8.8, va="center", annotation_clip=False,
+                    arrowprops=dict(arrowstyle="-", color=AXIS, lw=0.7, shrinkA=0, shrinkB=2))
     ax.yaxis.set_major_formatter(LAKH)
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     ax.grid(axis="y", color=GRID, lw=0.8)
@@ -70,7 +75,8 @@ def equity_chart(S: pd.DataFrame) -> None:
     p = S[(S.variant == "primary") & (S.fills == "real prices")].iloc[0]
     header(fig, f"₹10 lakh in the weekly iron condor, {p.trades:.0f} weeks: {rupees(p.final)} at the end",
            "Daily equity, marked to market at each close. Solid blue: fills at the traded price; dashed blue: every "
-           "fill 0.25 point worse.\nOrange: the earlier VIX-direction credit spread on the same weeks, for comparison.")
+           "fill 0.25 point worse.\nOrange: the earlier VIX-direction credit spread on the same weeks. Dotted grey: "
+           "cash at 6.5 % a year.")
     fig.subplots_adjust(left=0.08, right=0.70, top=0.80, bottom=0.08)
     fig.savefig(RES / "equity_ic.png")
     plt.close(fig)
@@ -88,9 +94,19 @@ def weekly_chart() -> None:
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
     ax.legend(loc="lower left", frameon=False, fontsize=9, labelcolor=INK)
-    for r in t.nsmallest(3, "net").itertuples():
-        ax.annotate(f"{r.d:%d %b %y}", xy=(r.d, r.net / 1e3), xytext=(0, -11), textcoords="offset points",
-                    ha="center", color=INK2, fontsize=8)
+    worst = t.nsmallest(3, "net").sort_values("d")
+    prev = None
+    for r in worst.itertuples():
+        ha, dx = "center", 0
+        if prev is not None and (r.d - prev).days < 70:
+            ha, dx = "left", 3                       # the earlier neighbour is pushed left below
+        nxt = worst[worst.d > r.d].d.min()
+        if pd.notna(nxt) and (nxt - r.d).days < 70:
+            ha, dx = "right", -3
+        ax.annotate(f"{r.d:%d %b %y}", xy=(r.d, r.net / 1e3), xytext=(dx, -11), textcoords="offset points",
+                    ha=ha, color=INK2, fontsize=8)
+        prev = r.d
+    ax.set_ylim(t.net.min() / 1e3 * 1.12, t.net.max() / 1e3 * 1.15)
     lo = t.nsmallest(5, "net").net.sum()
     header(fig, "Net profit or loss of each week (primary run, real prices)",
            f"Bars: one week each, after charges. The five worst weeks lost {rupees(-lo)} together; all "
@@ -119,7 +135,9 @@ def variants_chart(S: pd.DataFrame) -> None:
     ax.yaxis.set_major_formatter(K)
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
-    ax.legend(loc="upper right", frameon=False, fontsize=9, labelcolor=INK)
+    lo_, hi_ = ax.get_ylim()
+    ax.set_ylim(lo_ * 1.1, hi_ * 1.12)
+    ax.legend(loc="lower left", frameon=False, fontsize=9, labelcolor=INK)
     header(fig, "Net profit over two years for each version of the condor",
            "₹10 lakh, 8 units, 200-point wings, same weeks. Each version was fixed before any result was seen.")
     fig.subplots_adjust(left=0.08, right=0.97, top=0.83, bottom=0.12)
