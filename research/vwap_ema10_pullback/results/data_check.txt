@@ -1,0 +1,33 @@
+rows 2460744 instruments 27 from 2022-01-03 09:15:00 to 2026-12-11 15:35:00
+regular-session rows (09:15-15:25): 2457840 | dropped outside-session rows: 2904
+              sym  kind  days  full_days  short_days  min_bars  dup  bad_bars  zero_volume_share  median_close  min_close  median_day_volume  min_day_volume      jumps
+       BAJAJFINSV stock  1223       1218           5        12    0         0           0.001891      1677.200    1092.30          1418561.0         43791.0           
+       BAJFINANCE stock  1223       1218           5        12    0         0           0.001891       734.500     528.50          8916530.0        489140.0           
+        BRITANNIA stock  1223       1218           5        12    0         0           0.001891      4932.000    3088.45           286705.0          5894.0           
+            DIXON stock  1223       1218           5        12    0         0           0.001913     10120.000    2640.00           339526.0         27452.0           
+              DLF stock  1223       1218           5        12    0         0           0.001913       652.500     298.90          3525567.0        165518.0           
+           FORTIS stock  1223       1218           5        12    0         0           0.001902       472.850     226.65          1239917.0         30588.0           
+            GLAND stock  1223       1218           5        12    0         0           0.000142      1816.000     893.85           211136.0          6828.0 2025-04-03
+         GLENMARK stock  1223       1218           5        12    0         0           0.001913      1239.075     353.45           725161.0         49883.0           
+       GODREJPROP stock  1223       1218           5        12    0         0           0.001913      1862.800    1012.95           647985.0         38153.0           
+         HDFCBANK stock  1223       1218           5        12    0         0           0.001913       809.200     639.80         24029404.0       1030172.0           
+        HINDPETRO stock  1223       1218           5        12    0         0           0.001913       330.750     113.65          5748072.0        327072.0           
+       HINDUNILVR stock  1223       1217           6        12    0         0           0.001913      2426.300    1814.70          1478478.0         41652.0           
+           MARUTI stock  1223       1218           5        12    0         0           0.001891     11539.025    6775.95           446652.0         15721.0           
+NIFTY CONSR DURBL index  1168       1164           4        12    0         0                NaN     35044.650   22233.00                0.0             0.0           
+ NIFTY HEALTHCARE index  1168       1164           4        12    0         0                NaN     13104.000    7310.20                0.0             0.0           
+NIFTY OIL AND GAS index  1168       1164           4        12    0         0                NaN     10891.700    6933.50                0.0             0.0           
+         Nifty 50 index  1223       1219           4        12    0         0                NaN     22587.950   15330.75                0.0             0.0           
+       Nifty Auto index  1223       1218           5        12    0         0                NaN     21999.800    9492.85                0.0             0.0           
+       Nifty Bank index  1223       1218           5        12    0         0                NaN     48851.200   32573.80                0.0             0.0           
+Nifty Consumption index  1223       1218           5        12    0         0                NaN     10573.850    6268.65                0.0             0.0           
+       Nifty FMCG index  1223       1218           5        12    0         0                NaN     51776.275   33687.10                0.0             0.0           
+Nifty Fin Service index  1223       1218           5        12    0         0                NaN     22586.975   14988.65                0.0             0.0           
+     Nifty Realty index  1223       1218           5        12    0         0                NaN       816.950     369.95                0.0             0.0           
+       PHOENIXLTD stock  1223       1218           5        12    0         0           0.001935      1499.700     444.00           477838.0          6132.0           
+         RELIANCE stock  1223       1217           6        12    0         0           0.001902      1290.600    1050.80         11761639.0        410118.0           
+            TITAN stock  1223       1218           5        12    0         0           0.001902      3375.550    1930.75           902383.0         50542.0           
+            TRENT stock  1223       1218           5        12    0         0           0.001902      2669.450     673.40           967481.0         38835.0           
+Nifty 50 sessions: 1223 first 2022-01-03 last 2026-12-11
+stock sessions missing against the Nifty calendar: {}
+share of days passing the screen (prev close >= 200, prev volume >= 3 lakh): {'BAJFINANCE': 0.999, 'BAJAJFINSV': 0.994, 'RELIANCE': 0.999, 'TRENT': 0.991, 'TITAN': 0.989, 'MARUTI': 0.802, 'HINDUNILVR': 0.996, 'BRITANNIA': 0.474, 'HDFCBANK': 0.999, 'HINDPETRO': 0.616, 'DIXON': 0.576, 'PHOENIXLTD': 0.772, 'DLF': 0.996, 'GODREJPROP': 0.913, 'FORTIS': 0.97, 'GLENMARK': 0.942, 'GLAND': 0.365}
