@@ -1,0 +1,114 @@
+Oversold-40F, frozen config a4ca01704b1f, fresh Upstox pull; window 2024-12-12 to 2026-12-11
+E1 fresh pull vs stored research panel, 12 Dec 2024 to 4 Dec 2026: {'main': {'trades_old': 347, 'trades_new': 347, 'identical_trades': True, 'max_equity_diff': 2.220446049250313e-16}, 'shadow': {'trades_old': 697, 'trades_new': 697, 'identical_trades': True, 'max_equity_diff': 2.220446049250313e-16}}
+
+== Summary (all runs)
+                            Oversold-40F (filter), primary                  Oversold-40 (no filter) Oversold-40F, idle cash earns nothing Oversold-40F, 0.10 % cost, fractional
+final                                       1139910.280364                           1089494.370856                        1025961.400962                        1162398.635349
+net_profit                                   139910.280364                             89494.370856                          25961.400962                         162398.635349
+trading_profit                                28373.896508                             -2915.049483                          25961.400962                          50331.997282
+interest                                     111536.383856                             92409.420339                                  -0.0                         112066.638066
+total_ret                                          0.13991                                 0.089494                              0.025961                              0.162399
+cagr                                               0.06781                                 0.043881                              0.012924                              0.078313
+excess_cagr                                       0.007247                                -0.015325                              0.012924                              0.017154
+vol                                               0.038778                                 0.064943                              0.038906                              0.040691
+sharpe_ex                                         0.209561                                -0.209005                              0.354466                               0.44718
+sortino_ex                                        0.305601                                -0.273591                              0.524774                              0.666307
+max_dd                                           -0.037703                                -0.061248                             -0.038985                             -0.037326
+max_dd_rs                                    -39826.048351                            -61584.111114                          -39838.25185                         -39619.109187
+calmar                                            1.798528                                 0.716442                              0.331514                              2.098074
+dd_peak                                         2025-07-16                               2025-01-02                            2025-07-16                            2025-07-16
+dd_trough                                       2025-08-01                               2025-01-28                            2025-08-01                            2025-08-01
+dd_recovered                                    2025-09-05                               2025-09-09                            2025-09-10                            2025-09-03
+longest_underwater_sessions                             56                                      169                                   268                                    54
+worst_month                                      -0.015008                                -0.036651                             -0.018489                             -0.013886
+worst_month_at                                    Jul 2025                                 Jan 2025                              Jul 2025                              Jul 2025
+best_month                                        0.024558                                 0.024626                              0.020777                              0.028068
+best_month_at                                     Oct 2025                                 Oct 2025                              Oct 2025                              Oct 2025
+positive_months                                       0.84                                     0.64                                  0.36                                  0.84
+months                                                  25                                       25                                    25                                    25
+avg_exposure                                      0.108351                                 0.221071                              0.108894                              0.115595
+max_exposure                                      0.953034                                 0.959055                              0.955548                              0.994278
+max_exposure_at                                 2025-08-04                               2025-08-04                            2025-08-04                            2025-07-29
+max_positions                                           40                                       40                                    40                                    40
+days_invested                                     0.447581                                 0.887097                              0.447581                              0.455645
+max_new_in_day                                          16                                       21                                    16                                    16
+trades                                                 348                                      698                                   348                                   355
+trades_per_year                                 174.358025                               349.718107                            174.358025                            177.865226
+signals                                                819                                     1593                                   819                                   819
+skipped_full                                             6                                        6                                     6                                     6
+unaffordable                                            17                                       28                                    17                                     0
+unaffordable_syms              BOSCHLTD, PAGEIND, SHREECEM  BOSCHLTD, PAGEIND, POWERINDIA, SHREECEM           BOSCHLTD, PAGEIND, SHREECEM                                      
+win_rate                                           0.62069                                 0.594556                               0.62069                              0.639437
+avg_win_rs                                      799.765177                               779.172591                            765.987298                            873.202711
+avg_loss_rs                                   -1093.752892                             -1152.903445                           -1056.75648                          -1155.351704
+avg_win_pct                                       0.031581                                 0.032264                              0.031581                              0.032679
+avg_loss_pct                                     -0.043241                                  -0.0481                             -0.043241                             -0.042672
+payoff                                            0.731212                                 0.675835                              0.724848                               0.75579
+profit_factor                                     1.196529                                 0.991066                              1.186114                              1.340345
+expectancy_rs                                    81.534185                                -4.176289                             74.601727                            141.780274
+mean_net_pct                                        0.0032                                -0.000319                                0.0032                               0.00551
+median_net_pct                                    0.012879                                 0.010322                              0.012879                              0.015758
+mean_gross_pct                                    0.006216                                 0.002686                              0.006216                              0.006517
+mean_net_x                                        0.001623                                -0.001909                              0.003216                              0.003932
+net_x_ci_lo                                      -0.006891                                -0.010107                             -0.005207                              -0.00466
+net_x_ci_hi                                       0.011399                                 0.006499                              0.012852                              0.013581
+best_trade_rs                                  2961.817943                              4501.822433                           2869.261132                           3074.663898
+worst_trade_rs                                 -7250.76057                             -6723.325028                          -6960.730147                          -7233.733554
+best_trade_pct                                    0.118038                                 0.173244                              0.118038                              0.120279
+worst_trade_pct                                  -0.275019                                -0.275019                             -0.275019                             -0.273566
+avg_hold_sessions                                 6.574713                                 6.687679                              6.574713                              6.540845
+avg_position_rs                               25278.635827                             24211.135586                          24310.923742                          26802.379543
+max_losing_streak                                        6                                       10                                     6                                     6
+exits_rsi                                              253                                      487                                   253                                   260
+exits_time                                              92                                      208                                    92                                    92
+exits_period_end                                         3                                        3                                     3                                     3
+exits_other                                              0                                        0                                     0                                     0
+costs_rs                                      26453.343492                             50731.819483                          25438.669038                           9542.403227
+signal_days                                            122                                      246                                   122                                   125
+best5_days_share                                  1.355528                                      NaN                              1.418644                              0.868636
+
+== Context
+{'nifty_start': np.float64(24548.7), 'nifty_end': np.float64(25921.8), 'nifty_final_rs': np.float64(1055933.7154309596), 'nifty_ret': np.float64(0.055933715430959596), 'nifty_cagr': np.float64(0.027643893729130786), 'nifty_sharpe_ex': np.float64(-0.16526319703579845), 'nifty_max_dd': np.float64(-0.1556010490513149), 'nifty_max_dd_trough': datetime.date(2026, 10, 8), 'nifty_worst_month': np.float64(-0.11308191662380618), 'nifty_vol': np.float64(0.13577789962782116), 'cash_final_rs': 1123420.6418643077, 'filter_on_share': 0.4939516129032258, 'sessions': 496, 'signals_filter': 819, 'signals_no_filter': 1593}
+
+== By period
+                         track                             period      ret    excess    profit_rs  trades  win_rate  trade_pnl_rs  nifty_ret
+Oversold-40F (filter), primary Year 1 (12 Dec 2024 - 11 Dec 2025) 0.079667  0.018717 79667.246446     256  0.640625  32647.061727   0.054987
+Oversold-40F (filter), primary Year 2 (12 Dec 2025 - 11 Dec 2026) 0.055798 -0.003964 60243.033918      92  0.565217  -4273.165218   0.000898
+Oversold-40F (filter), primary                    2025 (calendar) 0.100292  0.038011 99808.516416     282  0.652482  43074.694060   0.105089
+Oversold-40F (filter), primary                     2026 to 11 Dec 0.041023 -0.014762 44919.911116      63  0.492063 -13709.959662  -0.007953
+       Oversold-40 (no filter) Year 1 (12 Dec 2024 - 11 Dec 2025) 0.024679 -0.033167 24679.267535     360  0.600000 -16477.649143   0.054987
+       Oversold-40 (no filter) Year 2 (12 Dec 2025 - 11 Dec 2026) 0.063254  0.003070 64815.103321     338  0.588757  13562.599660   0.000898
+       Oversold-40 (no filter)                    2025 (calendar) 0.045605 -0.013580 45321.901266     375  0.602667 -12473.289690   0.105089
+       Oversold-40 (no filter)                     2026 to 11 Dec 0.048487 -0.007698 50383.008251     309  0.576052   4769.377107  -0.007953
+
+== Monthly returns
+           40F  40 no filter   Nifty
+date                                
+2024-12 -0.48%        -0.62%  -3.68%
+2025-01 +1.05%        -3.67%  -0.58%
+2025-02 +0.45%        +0.01%  -5.89%
+2025-03 +0.45%        -0.01%  +6.30%
+2025-04 +0.51%        +1.06%  +3.46%
+2025-05 +0.98%        +0.99%  +1.71%
+2025-06 +1.94%        +1.94%  +3.10%
+2025-07 -1.50%        -1.45%  -2.93%
+2025-08 +0.34%        +0.40%  -1.38%
+2025-09 +1.93%        +1.92%  +0.75%
+2025-10 +2.46%        +2.46%  +4.51%
+2025-11 +0.28%        +0.23%  +1.87%
+2025-12 +0.77%        +0.74%  -0.28%
+2026-01 -1.29%        -1.15%  -3.10%
+2026-02 +0.90%        +1.44%  -0.56%
+2026-03 +0.50%        -3.23% -11.31%
+2026-04 +0.50%        +0.92%  +7.46%
+2026-05 +0.46%        +1.54%  -1.87%
+2026-06 +0.51%        -0.17%  +1.35%
+2026-07 +0.50%        +1.07%  +2.17%
+2026-08 +0.50%        +1.33%  -1.24%
+2026-09 +0.48%        -0.46%  -6.06%
+2026-10 +0.48%        +2.13%  +1.91%
+2026-11 +0.71%        +1.66% +13.44%
+2026-12 -0.20%        -0.20%  -0.87%
+
+== Design yardsticks (descriptive)
+{'F1': False, 'F3': True, 'K1_breached': False, 'K2_min_rolling12': -0.01618059272931638, 'K2_min_at': '2026-11-12', 'K2_sessions_below': 0, 'K2_threshold': -0.0324}
