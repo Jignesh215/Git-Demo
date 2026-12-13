@@ -1,0 +1,11 @@
+,value
+expectancy,1130.9855598456668
+ci,"(-5956.999275032144, 9162.786486739677)"
+effective,False
+months_positive,3 of 5
+index_r,0.27318249027721647
+null_mean,0.0618649630549849
+null_p95,0.8401167619724461
+percentile,0.693
+beats_null,False
+tp_rate,0.2
