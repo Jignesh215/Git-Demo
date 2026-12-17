@@ -1,0 +1,53 @@
+versions under test: 6
+    both | BB20 | squeeze q0.05/L125 within 5d | RSI14>50 | stop 2% | no time exit | P10
+    long | BB30 | squeeze q0.1/L250 within 10d | RSI9>55 | stop 1.5ATR | H20 | P5 | vol 1.5x | Nifty>200d
+    short | BB10 | squeeze q0.02/L50 within 1d | RSI21>60 | no stop | H10 | P20 | Nifty>200d
+    both | BB40 | squeeze q0.1/L250 within 3d | RSI7>55 | no stop | no time exit | P20 | vol 1.5x
+    short | BB50 | squeeze q0.15/L50 within 1d | RSI7>60 | stop 3ATR | H40 | P10 | Nifty>200d
+    both | BB10 | squeeze q0.1/L100 within 20d | RSI7>55 | stop 1.5ATR | no time exit | P5
+[PASS] K1 look-ahead: signals on data cut at 5 random dates equal the full-data signals  (5 cuts x 6 versions, 0 differences; cuts 2007-02-27, 2010-09-20, 2012-04-11, 2022-03-23, 2023-06-09)
+[PASS] K1 look-ahead: daily equity up to each cut is unchanged by later data  (0 differences)
+[PASS] K2 liquidity filter equals the one stored by data_bb.py  (570,646 liquid stock-days; 125 warm-up cells differ, last on 2003-07-01: data_bb.py also saw pre-2003 rows)
+[PASS] K2 signals: numpy windows + np.quantile + production RSI reproduce the engine for five stocks  (stocks DELHIVERY, JSWSTEEL, IRFC, CUB, DRREDDY; 1664 signals, 0 series differ)
+[PASS] K2 simulator: a plain-Python simulator on independent signals reproduces the baseline, 2019-2020  (554 engine trades, 554 independent; equity equal: True)
+[PASS] K2 simulator: a plain-Python simulator on independent signals reproduces the long version with ATR stop, time exit and both filters, 2019-2020  (128 engine trades, 128 independent; equity equal: True)
+
+K3 long trade in ZYDUSLIFE: signal 2019-01-01, entry 2019-01-02 at the open 348.50, exit 2019-01-04 at 345.00 (middle band), qty 286.2849, net -1,299.81
+   date        open      high      low       close     mid20     bw%     rank/125  RSI14
+   2018-12-21    345.15    347.85    340.20    341.90    349.97   3.65    14       42.5
+   2018-12-24    342.20    344.45    340.40    341.65    349.37   3.77    15       42.3
+   2018-12-26    342.00    342.35    336.20    339.40    349.05   3.95    17       40.8
+   2018-12-27    342.95    343.00    338.00    338.80    348.80   4.11    22       40.4
+   2018-12-28    340.25    347.60    339.35    345.30    348.22   3.99    19       46.7
+   2018-12-31    350.00    350.40    346.50    348.45    347.38   3.31     0       49.4
+   2019-01-01    348.65    352.90    348.35    350.05    347.04   3.09     0       50.8
+   2019-01-02    348.50    350.00    342.55    346.75    346.72   2.98     0       47.9
+   2019-01-03    345.05    348.80    342.00    343.65    345.97   2.57     0       45.2
+   2019-01-04    345.00    345.00    339.00    344.20    345.39   2.23     0       45.8
+   by hand: squeeze = rank <= floor(0.05*124) = 6 within the 5 sessions to the signal; first close beyond the middle band 2019-01-03 -> exit at the next open; 2% stop 341.53 never touched; net = side*qty*(exit-entry) - 0.15%*qty*(entry+exit) = -1,299.81
+[PASS] K3 hand check of a long trade (signal, entry, exit, stop, P&L)  (signal True, entry True, exit True, stop untouched True)
+
+K3 short trade in DIVISLAB: signal 2019-01-01, entry 2019-01-02 at the open 1476.90, exit 2019-01-08 at 1488.80 (middle band), qty 67.5539, net -1,104.41
+   date        open      high      low       close     mid20     bw%     rank/125  RSI14
+   2018-12-21   1514.95   1519.00   1470.20   1474.80   1488.13   3.25     1       48.6
+   2018-12-24   1489.50   1490.00   1433.55   1447.15   1485.19   3.42     2       44.3
+   2018-12-26   1438.40   1459.00   1428.05   1455.80   1481.82   3.32     2       45.9
+   2018-12-27   1465.00   1480.00   1448.15   1471.15   1481.37   3.33     3       48.8
+   2018-12-28   1475.10   1482.00   1462.05   1467.20   1481.91   3.28     2       48.1
+   2018-12-31   1475.00   1493.50   1465.00   1482.65   1484.07   2.99     1       51.0
+   2019-01-01   1485.00   1491.05   1469.05   1475.45   1485.01   2.89     0       49.6
+   2019-01-02   1476.90   1483.60   1461.40   1470.90   1483.90   2.91     1       48.7
+   2019-01-03   1479.60   1482.80   1432.10   1437.90   1481.77   3.21     4       42.5
+   2019-01-04   1437.90   1471.20   1428.25   1460.50   1481.83   3.20     4       47.4
+   2019-01-07   1470.00   1495.00   1461.35   1486.00   1481.54   3.19     4       52.4
+   2019-01-08   1488.80   1490.00   1455.10   1458.85   1480.85   3.25     8       47.3
+   by hand: squeeze = rank <= floor(0.05*124) = 6 within the 5 sessions to the signal; first close beyond the middle band 2019-01-07 -> exit at the next open; 2% stop 1506.44 never touched; net = side*qty*(exit-entry) - 0.15%*qty*(entry+exit) = -1,104.41
+[PASS] K3 hand check of a short trade (signal, entry, exit, stop, P&L)  (signal True, entry True, exit True, stop untouched True)
+[PASS] K4 equity: final equity - Rs 10 lakh = sum of trade net P&L  (33 versions x 2 periods, 0 mismatches)
+[PASS] K4 trades: net P&L = side*qty*(exit-entry) - 0.15%*qty*(entry+exit)  
+[PASS] K4 never more than P positions; no overlapping trades in one stock  (slots 0, overlaps 0)
+[PASS] K4 every entry is the session after a signal of that stock and side  (0 without a signal)
+[PASS] K4 stop exits fill at or beyond the stop level (gap fills at the open)  
+[PASS] K5 null runs: never more entries than the real version per day and side, only eligible stocks, ATR stops at the right level, seeds differ  (real 823 trades; null 796/793; over 0, ineligible 0, bad stops 0)
+
+14/14 checks pass
