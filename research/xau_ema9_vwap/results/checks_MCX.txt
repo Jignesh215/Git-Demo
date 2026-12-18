@@ -1,0 +1,54 @@
+
+== MCX: 28,274 one-minute bars with volume, 35 sessions
+[PASS] K1 MCX look-ahead: data cut at 5 random minutes gives the same signals and trades before the cut  (25 cut x version runs, 20,775 signals and 7,169 trades compared; signal diffs 0, trade diffs 0)
+[PASS] K2 MCX version A: plain-loop re-implementation reproduces the trades  (113 engine trades, 113 independent, 9,000 bars)
+[PASS] K2 MCX version B: plain-loop re-implementation reproduces the trades  (117 engine trades, 117 independent, 9,000 bars)
+[PASS] K2 MCX version C: plain-loop re-implementation reproduces the trades  (37 engine trades, 37 independent, 9,000 bars)
+[PASS] K2 MCX version F: plain-loop re-implementation reproduces the trades  (89 engine trades, 89 independent, 9,000 bars)
+[PASS] K2 MCX version I: plain-loop re-implementation reproduces the trades  (103 engine trades, 103 independent, 9,000 bars)
+[PASS] K2 MCX version N: plain-loop re-implementation reproduces the trades  (192 engine trades, 192 independent, 9,000 bars)
+
+K3 MCX long: signal 2026-12-02 15:52:00+05:30, entry 2026-12-02 15:54:00+05:30 at 125041.00, stop 124929.00, target 125265.00, exit 2026-12-02 15:58:00+05:30 at 125265.00 (target)
+   5-min context at signal: close 125014.00, VWAP 124536.53, EMA9 125087.32, crosses in last hour 0
+   time              open      high      low       close     ema9(1m)  atr
+   12-02 15:47  124989.00 125026.00 124983.00 125000.00 125043.01  48.47
+   12-02 15:48  124981.00 125000.00 124930.00 124938.00 125022.01  50.00
+   12-02 15:49  124950.00 125014.00 124946.00 125014.00 125020.41  51.86
+   12-02 15:50  124999.00 125014.00 124973.00 124973.00 125010.93  51.09
+   12-02 15:51  125013.00 125065.00 124978.00 125000.00 125008.74  54.01
+   12-02 15:52  125030.00 125038.00 125001.00 125034.00 125013.79  52.86 <signal
+   12-02 15:53  125011.00 125030.00 124993.00 125029.00 125016.83  52.02
+   12-02 15:54  125030.00 125050.00 125019.00 125050.00 125023.47  50.52 <entry
+   12-02 15:55  125049.00 125090.00 125028.00 125084.00 125035.57  51.34
+   12-02 15:56  125089.00 125162.00 125089.00 125148.00 125058.06  53.24
+   12-02 15:57  125147.00 125240.00 125147.00 125240.00 125094.45  56.08
+   12-02 15:58  125252.00 125275.00 125220.00 125275.00 125130.56  56.00 <exit
+   12-02 15:59  125270.00 125283.00 125200.00 125234.00 125151.25  57.93
+[PASS] K3 MCX hand check of a long (trend, stop, entry, target)  (trend True, stop True, entry True, target True)
+
+K3 MCX short: signal 2026-11-26 16:04:00+05:30, entry 2026-11-26 16:05:00+05:30 at 123082.00, stop 123288.00, target 122670.00, exit 2026-11-26 16:12:00+05:30 at 122670.00 (target)
+   5-min context at signal: close 123100.00, VWAP 123982.11, EMA9 123302.10, crosses in last hour 0
+   time              open      high      low       close     ema9(1m)  atr
+   11-26 15:59  123015.00 123015.00 122950.00 122984.00 123027.29  92.37
+   11-26 16:00  122985.00 123095.00 122976.00 123095.00 123040.84  94.28
+   11-26 16:01  123064.00 123129.00 123050.00 123129.00 123058.47  93.19
+   11-26 16:02  123095.00 123229.00 123094.00 123184.00 123083.57  96.17
+   11-26 16:03  123186.00 123287.00 123160.00 123208.00 123108.46  98.37
+   11-26 16:04  123219.00 123219.00 123085.00 123100.00 123106.77 100.92 <signal
+   11-26 16:05  123085.00 123164.00 122937.00 122937.00 123072.81 109.92 <entry
+   11-26 16:06  122943.00 122966.00 122863.00 122966.00 123051.45 109.43
+   11-26 16:07  122923.00 122975.00 122908.00 122970.00 123035.16 106.40
+   11-26 16:08  122935.00 123020.00 122935.00 122977.00 123023.53 104.87
+   11-26 16:09  122900.00 122900.00 122820.00 122832.00 122985.22 108.59
+   11-26 16:10  122842.00 122853.00 122760.00 122800.00 122948.18 107.48
+   11-26 16:11  122796.00 122835.00 122711.00 122777.00 122913.94 108.66
+   11-26 16:12  122778.00 122778.00 122660.00 122720.00 122875.15 109.33 <exit
+   11-26 16:13  122699.00 122710.00 122592.00 122616.00 122823.32 110.66
+[PASS] K3 MCX hand check of a short (trend, stop, entry, target)  (trend True, stop True, entry True, target True)
+[PASS] K4 MCX R = (side x (exit - fill) - costs) / risk, for all 15 versions  
+[PASS] K4 MCX every exit inside its candle's range; stops at or beyond the stop; targets at the target  (outside 0, level errors 0)
+[PASS] K4 MCX one position at a time  
+[PASS] K4 MCX charges by hand equal the engine's for the first trade  (Rs 288.35 per lot)
+[PASS] K5 random walk, no costs: random 1:2 brackets average about 0 R  (mean -0.026 R over 1200 trades x 200 runs; run-to-run sd 0.038)
+
+14/14 checks pass
