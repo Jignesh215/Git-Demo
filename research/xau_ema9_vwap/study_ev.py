@@ -146,6 +146,16 @@ def main(market):
             for px, name in ((4468.21, "sell_price"), (4416.83, "buy_back_price")):
                 hit = np.flatnonzero(w & (P["l"] <= px) & (P["h"] >= px))
                 claim[name] = [str(ts[i]) for i in hit[:3]] + (["..."] if len(hit) > 3 else [])
+            # the screenshot shows only the close time: find the last minute before it with 4468.21 inside the range
+            before = np.flatnonzero((ts < pd.Timestamp("2026-09-07 12:00", tz="UTC")) &
+                                    (np.minimum(P["l"], P["al"]) <= 4468.21) & (np.maximum(P["h"], P["ah"]) >= 4468.21))
+            if len(before):
+                k = before[-1]
+                claim["last_time_at_4468_21_before_close"] = str(ts[k])
+                after = np.flatnonzero((np.arange(len(ts)) > k) & (np.minimum(P["l"], P["al"]) <= 4416.83) &
+                                       (np.maximum(P["h"], P["ah"]) >= 4416.83))
+                claim["first_time_at_4416_83_after_that"] = str(ts[after[0]]) if len(after) else None
+                claim["move_low_between"] = float(P["l"][k:after[0] + 1].min()) if len(after) else None
             day_t = t[(t.ts_in >= pd.Timestamp("2026-09-06 21:00", tz="UTC")) &
                       (t.ts_in < pd.Timestamp("2026-09-08 00:00", tz="UTC"))]
             claim["strategy_trades"] = clean(day_t[["ts_in", "side", "fill", "stop", "target", "exit", "why", "R"]]

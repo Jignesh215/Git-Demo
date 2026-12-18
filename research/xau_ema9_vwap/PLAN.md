@@ -79,3 +79,12 @@ The variants show how sensitive the result is. They are not used to pick a "best
    - Is a 51-dollar move consistent with a 1:2 scalp from a one-minute swing stop?
 2. **The example trade (stop $5 below a $4,200 entry):** are stops of this size typical under the rules?
 3. **"1:2 risk-reward":** what win rate is needed after costs, and what win rate the rules achieve.
+
+## Addendum, 18 December 2026, before any XAUUSD result: a forced data change
+- **The problem:** Dukascopy's feed rate-limits this session. It answered "429 Too Many Requests" after the first few
+  dozen files, then held requests open for about a minute each. At that pace the four years (2,534 files) cannot be
+  downloaded.
+- **The fix:** the downloader now fetches the newest days first, politely and one at a time, for up to about two hours.
+  - The test uses the longest unbroken run of downloaded days that ends on 17 December 2026.
+  - The "both halves" rule of the verdict applies to the two halves of that run.
+- **Nothing else changes.** The run's length will be stated in the report.
