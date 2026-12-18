@@ -37,28 +37,35 @@ def available():
 
 def cum_chart(markets):
     fig, axes = plt.subplots(len(markets), 1, figsize=(10, 3.6 * len(markets) + 1.2), dpi=200, squeeze=False)
-    fig.subplots_adjust(left=0.08, right=0.8, top=0.86 if len(markets) == 1 else 0.88, bottom=0.07, hspace=0.35)
+    fig.subplots_adjust(left=0.08, right=0.8, top=0.76 if len(markets) == 1 else 0.81, bottom=0.07, hspace=0.35)
     for ax, m in zip(axes[:, 0], markets):
         t = pd.read_csv(RES / f"{m}_trades_A.csv", parse_dates=["ts_out"])
-        gross = (t.gross / t.risk).cumsum()
+        if m == "XAU":
+            z = pd.read_csv(RES / "XAU_trades_A_zero_cost.csv", parse_dates=["ts_out"])
+            xg, gross = z.ts_out, z.R.cumsum()
+            glab = "No spread, no\ncommission"
+        else:
+            xg, gross = t.ts_out, (t.gross / t.risk).cumsum()
+            glab = "Before charges"
         net = t.R.cumsum()
         x = t.ts_out
-        ax.plot(x, gross, color=INK2, lw=1.3, ls=(0, (4, 2)))
+        ax.plot(xg, gross, color=INK2, lw=1.3, ls=(0, (4, 2)))
         ax.plot(x, net, color=C1, lw=2.0)
         ax.axhline(0, color=INK, lw=0.7)
-        for y, lab, col in ((gross.iloc[-1], f"Before costs\n{minus(gross.iloc[-1], '{:.0f}')}R", INK2),
-                            (net.iloc[-1], f"After costs\n{minus(net.iloc[-1], '{:.0f}')}R", C1)):
-            ax.annotate(lab, xy=(x.iloc[-1], y), xytext=(8, 0), textcoords="offset points", va="center",
+        for xx, y, lab, col in ((xg.iloc[-1], gross.iloc[-1], f"{glab}\n{minus(gross.iloc[-1], '{:.0f}')}R", INK2),
+                                (x.iloc[-1], net.iloc[-1], f"After all costs\n{minus(net.iloc[-1], '{:.0f}')}R", C1)):
+            ax.annotate(lab, xy=(xx, y), xytext=(8, 0), textcoords="offset points", va="center",
                         fontsize=8.5, color=INK, annotation_clip=False)
         ax.set_title(f"{NAMES[m]}: {len(t):,} trades", fontsize=9.5, color=INK, loc="left")
         ax.yaxis.set_major_formatter(RFMT)
         ax.set_ylabel("Cumulative result per unit risk")
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-    header(fig, "The rules taken literally: cumulative result in risk units (R), before and after trading costs",
-           "1R = the distance from entry to stop on each trade. The dashed line is what the rules earn before spread "
-           "and commissions (XAUUSD: spread is in the fills,\nso 'before costs' removes only commission); the solid "
-           "line is after them. Flat or falling before costs means no edge to pay costs from.")
+    header(fig, "Before costs the rules hover around zero; costs turn that into a steady loss",
+           "Cumulative result in risk units (1R = entry-to-stop distance of each trade). Solid: after all costs.\n"
+           "Dashed: XAUUSD on a market with no spread and no commission; MCX before exchange charges, taxes and "
+           "brokerage (the 2-tick\nslippage stays in). A line near zero before costs means there is no edge to pay "
+           "costs from.")
     fig.savefig(RES / "cum_R.png")
     plt.close(fig)
 
@@ -84,7 +91,6 @@ def variants_chart(markets):
         ax.set_title(NAMES[m], fontsize=9.5, color=INK, loc="left")
         ax.grid(axis="x", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-        ax.text(s["null"]["p95"], y[0] + 0.9, " random entries\n 5–95%", color=INK2, fontsize=7.5, va="bottom")
     header(fig, "Every version of the rules loses after costs",
            "Dot: average R per trade; line: 95% interval from resampling whole days. Grey band: where random entries "
            "with the same stops, targets and\ncosts land (5th–95th percentile). Each version changes one thing from "
@@ -120,9 +126,9 @@ def null_chart(markets):
 
 def breakdown_chart(m="XAU"):
     s = json.load(open(RES / f"{m}_summary.json"))
-    parts = [("window", "Time of day (entry)"), ("risk_bucket", "Stop distance"), ("year", "Year")]
-    fig, axes = plt.subplots(1, 3, figsize=(11, 4.2), dpi=200)
-    fig.subplots_adjust(left=0.07, right=0.98, top=0.74, bottom=0.2, wspace=0.35)
+    parts = [("window", "Time of day (entry)"), ("risk_bucket", "Stop distance"), ("side_name", "Direction")]
+    fig, axes = plt.subplots(1, 3, figsize=(12, 4.6), dpi=200)
+    fig.subplots_adjust(left=0.07, right=0.98, top=0.76, bottom=0.22, wspace=0.35)
     for ax, (k, title) in zip(axes, parts):
         d = s["by"][k]
         labels = list(d.keys())
@@ -131,13 +137,15 @@ def breakdown_chart(m="XAU"):
         x = np.arange(len(labels))
         ax.bar(x, vals, color=[C1 if v >= 0 else C2 for v in vals], width=0.62)
         ax.axhline(0, color=INK, lw=0.7)
-        ax.set_xticks(x, [f"{lab}\n{n:,} trades" for lab, n in zip(labels, ns)], fontsize=7.5)
+        ax.set_xticks(x, [f"{str(lab).replace(' (', chr(10) + '(')}\nn = {n:,}" for lab, n in zip(labels, ns)],
+                      fontsize=7.5)
         ax.yaxis.set_major_formatter(RFMT)
         ax.set_title(title, fontsize=9.5, color=INK, loc="left")
         ax.grid(axis="y", color=GRID, lw=0.8)
         ax.set_axisbelow(True)
-    header(fig, f"{NAMES[m]}: no time of day, stop size or year where the primary rules make money after costs",
-           "Average R per trade after costs, primary version.")
+    header(fig, "XAUUSD: no session, stop size or direction where the rules make money after costs",
+           "Average R per trade after costs, primary version, 5 Oct to 17 Dec 2026. Only the rare stops wider than "
+           "$8 (100 trades) break even.")
     fig.savefig(RES / f"{m}_breakdown.png")
     plt.close(fig)
 

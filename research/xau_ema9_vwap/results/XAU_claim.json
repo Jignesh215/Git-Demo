@@ -1,0 +1,26 @@
+{
+ "days": [
+  "2026-09-02",
+  "2026-09-03",
+  "2026-09-04",
+  "2026-09-06",
+  "2026-09-07",
+  "2026-09-08"
+ ],
+ "last_time_at_sell_price": "2026-09-04 12:30:00+00:00",
+ "first_time_at_buy_price_after": "2026-09-04 13:30:00+00:00",
+ "lowest_bid_between": 4365.305,
+ "highest_ask_between": 4477.815,
+ "hours_between_sell_price_and_close": 70.74194444444444,
+ "sep7_bid_range": [
+  4380.935,
+  4434.925
+ ],
+ "rules_trades_3_to_8_sep": {
+  "trades": 146,
+  "avg_R": -0.31230641978035795,
+  "shorts_near_sell_price": 17,
+  "biggest_target_move": 155.96000000000095,
+  "median_stop_distance": 3.1900000000005093
+ }
+}

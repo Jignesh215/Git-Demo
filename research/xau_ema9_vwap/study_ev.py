@@ -16,7 +16,6 @@ import engine_ev as E  # noqa: E402
 
 OUT = HERE / "results"
 FILES = {"MCX": "goldm_1m.parquet", "XAU": "xauusd_1m.parquet"}
-SPLIT = pd.Timestamp("2024-12-01")
 
 
 def sessions_in(P, lo=None, hi=None):
@@ -54,7 +53,11 @@ def main(market):
                first=str(pd.to_datetime(P["ts"][0], utc=True)), last=str(pd.to_datetime(P["ts"][-1], utc=True)))
     periods = {"full": (None, None)}
     if market == "XAU":
-        periods.update(first_half=(None, SPLIT), second_half=(SPLIT, None))
+        # PLAN.md addendum: the halves are the two halves (by session) of the downloaded unbroken span
+        days = pd.to_datetime(pd.Series(P["sess_day"])).drop_duplicates().sort_values().reset_index(drop=True)
+        split = days.iloc[len(days) // 2]
+        res["split"] = str(split.date())
+        periods.update(first_half=(None, split), second_half=(split, None))
 
     # ---- all versions --------------------------------------------------------------------------------------------
     rows, trades = [], {}
@@ -76,7 +79,8 @@ def main(market):
             "R", "minutes"]
     out_t = t[keep].copy()
     out_t["why"] = out_t.why.map(E.REASONS)
-    out_t.round(5).to_csv(OUT / f"{market}_trades_A.csv", index=False)
+    out_t.round({c: 5 for c in out_t.columns if c not in ("ts_in", "ts_out", "why")}).to_csv(
+        OUT / f"{market}_trades_A.csv", index=False)
 
     # ---- breakdowns of the primary ---------------------------------------------------------------------------------
     tz = E.MARKETS[market]["tz"]
@@ -113,7 +117,12 @@ def main(market):
         res["account"] = {}
         eq_frames = []
         for per, (lo, hi) in periods.items():
-            sel = t[((t.day >= lo) if lo is not None else True) & ((t.day < hi) if hi is not None else True)]
+            mask = np.ones(len(t), bool)
+            if lo is not None:
+                mask &= (t.day >= lo).to_numpy()
+            if hi is not None:
+                mask &= (t.day < hi).to_numpy()
+            sel = t[mask]
             path, capped = E.account(sel)
             start_d = sel.day.min() if lo is None else lo
             end_d = sel.ts_out.max().tz_convert(None)
@@ -127,6 +136,21 @@ def main(market):
         pd.concat(eq_frames).to_csv(OUT / "XAU_equity.csv", index=False, float_format="%.2f")
         st = E.run(P, "A", stress=0.10)
         res["stress"] = clean(E.summary(st, res["sessions"]))
+        # diagnostic (not one of the 15 versions): the same rules on a market with no spread and no commission
+        z = df.copy()
+        for k in ("o", "h", "l", "c"):
+            z["a" + k] = z[k]
+        saved = E.MARKETS["XAU"]["commission"]
+        E.MARKETS["XAU"]["commission"] = 0.0
+        try:
+            Pz = E.prepare(z, "XAU")
+            res["zero_cost"] = {code: clean(E.summary(E.run(Pz, code), res["sessions"])) for code in ("A", "N")}
+            E.run(Pz, "A")[["ts_out", "R"]].to_csv(OUT / "XAU_trades_A_zero_cost.csv", index=False,
+                                                   float_format="%.5f")
+        finally:
+            E.MARKETS["XAU"]["commission"] = saved
+        sp = (P["ao"] - P["o"])[t.i_in.to_numpy()]
+        res["spread_at_entry"] = clean(dict(median=np.median(sp), median_R=np.median(sp / t.risk.to_numpy())))
     else:
         rs = t.net * E.MARKETS["MCX"]["unit_value"]
         cum = rs.cumsum()
